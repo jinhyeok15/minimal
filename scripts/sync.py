@@ -7,6 +7,9 @@ Usage:
   python3 scripts/sync.py --check         # report changes, write nothing, exit 1 if out of date
   python3 scripts/sync.py --force         # also overwrite generated files that were edited by hand
 
+Exit codes: 0 done (or up to date with --check), 1 conflicts or out of date
+(--check), 2 bad input (unknown provider, unreadable definition).
+
 Safety:
   - Each adapter records the files it generated, with their SHA-256, in a
     manifest (e.g. .claude/.sync-manifest.json).
@@ -16,6 +19,11 @@ Safety:
   - Files that are in the manifest but no longer generated are removed, again
     only if unchanged.
   - Running twice gives the same result; unchanged files are not rewritten.
+  - Some adapters manage only one setting inside a file you own (adapter
+    MERGED/merge(), e.g. .gemini/settings.json). Such a file is changed only
+    when the merge is safe, is never listed in the manifest, never deleted and
+    never rewritten by --force. If it cannot be merged safely, it is left
+    untouched and reported as a conflict with how to fix it.
 """
 from __future__ import annotations
 
@@ -31,7 +39,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from adapters.base import Repo  # noqa: E402
+from adapters.base import FrontmatterError, Repo  # noqa: E402
 
 
 def sha(b: bytes) -> str:
@@ -77,9 +85,21 @@ def plan(adapter, repo: Repo, force: bool) -> Tuple[List[Tuple[str, str, bytes]]
             actions.append(("create", rel, content))
             new[rel] = h
 
+    merged = set(getattr(adapter, "MERGED", ()))
+    for rel in sorted(merged):
+        target = ROOT / rel
+        current = target.read_bytes() if target.exists() else None
+        result = adapter.merge(rel, current)
+        if result.problem:
+            conflicts.append(f"{rel} (not merged: {result.problem})")
+        elif result.content is not None and result.content != current:
+            actions.append(("merge", rel, result.content))
+
     for rel, h in sorted(old.items()):
         if rel in wanted:
             continue
+        if rel in merged:
+            continue  # now a merged user file: drop it from the manifest, never delete it
         target = ROOT / rel
         if not target.exists():
             continue
@@ -126,24 +146,31 @@ def main(argv=None) -> int:
         print(f"unknown provider: {', '.join(unknown)} (available: {', '.join(available)})", file=sys.stderr)
         return 2
 
-    repo = Repo.load(ROOT)
+    try:
+        repo = Repo.load(ROOT)
+    except FrontmatterError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
 
     # Two adapters must never generate the same path.
     seen: Dict[str, str] = {}
     for name in available:
-        for rel in load_adapter(name).generate(repo):
+        adapter = load_adapter(name)
+        for rel in list(adapter.generate(repo)) + list(getattr(adapter, "MERGED", ())):
             if rel in seen:
                 print(f"adapters {seen[rel]} and {name} both generate {rel}", file=sys.stderr)
                 return 2
             seen[rel] = name
 
-    dirty = False
+    dirty = conflicted = False
     for name in names:
         adapter = load_adapter(name)
         actions, _, conflicts = plan(adapter, repo, args.force)
         changes = [a for a in actions if a[0] != "manifest"]
         if changes or conflicts or [a for a in actions if a[0] == "manifest"]:
             dirty = True
+        if conflicts:
+            conflicted = True
         if not args.quiet or changes or conflicts:
             print(f"[{name}] {len(changes)} change(s), {len(conflicts)} conflict(s)")
         for kind, rel, _ in changes:
@@ -155,6 +182,9 @@ def main(argv=None) -> int:
 
     if args.check and dirty:
         print("out of date: run `python3 scripts/sync.py`", file=sys.stderr)
+        return 1
+    if conflicted:
+        print("conflicts: the files marked skip were left untouched; resolve them and run sync again", file=sys.stderr)
         return 1
     return 0
 

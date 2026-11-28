@@ -1,53 +1,49 @@
 #!/usr/bin/env python3
 """SubagentStart hook: put an agent's rules into its context.
 
-Reads the hook input (JSON on stdin), takes `agent_type`, finds that agent's
-row in the "에이전트별 rules" table of .agents/rules/index.md, and returns the
-listed rule files as `additionalContext`.
+Reads the hook input (JSON on stdin), takes `agent_type`, reads
+`metadata.rules` from that agent's definition (.agents/agents/<name>.md), and
+returns the listed rule files as `additionalContext`.
 
 Claude Code caps additionalContext at 10,000 characters. Files that do not fit
 under LIMIT are not cut in the middle; they are listed by path instead so the
-agent reads them itself (each agent definition already says to do so).
+agent reads them itself (each generated agent file already says to do so).
 
-Agents without a row (built-in agents such as Explore) get nothing.
+Agents without a definition (built-in agents such as Explore) get nothing.
+A definition that cannot be parsed is reported on stderr with exit code 1
+(a non-blocking hook error), never ignored silently.
 """
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
 LIMIT = 9500
-SECTION = "## 에이전트별 rules"
+SKIPPED_NOTE = "Rules this hook could not include. Read them yourself before you start: "
 
 
-def rules_for(index_text, agent):
-    lines = index_text.splitlines()
-    try:
-        start = next(i for i, l in enumerate(lines) if l.strip() == SECTION)
-    except StopIteration:
-        return []
-    for line in lines[start + 1:]:
-        if line.startswith("## "):
-            break
-        if not line.startswith("|"):
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 2 or cells[0].strip("`") != agent:
-            continue
-        return re.findall(r"`([^`]+\.md)`", cells[1])
-    return []
+def _root():
+    return Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
 
 
 def build(root, agent):
-    rules_dir = root / ".agents" / "rules"
-    index = rules_dir / "index.md"
-    if not index.is_file():
+    """Return the rules text for `agent` (raises adapters.base.FrontmatterError)."""
+    sys.path.insert(0, str(root))
+    from adapters.base import read_definition, rule_names, Definition  # noqa: E402
+
+    if not agent or not all(c.isalnum() or c in "-_" for c in agent):
         return ""
+    path = root / ".agents" / "agents" / f"{agent}.md"
+    if not path.is_file():
+        return ""
+    meta, body = read_definition(root, path)
+    names = rule_names(Definition(name=agent, path="", meta=meta, body=body))
+    rules_dir = root / ".agents" / "rules"
     parts, skipped, size = [], [], 0
-    for name in rules_for(index.read_text(encoding="utf-8"), agent):
+    for name in names:
         p = rules_dir / name
         if not p.is_file():
+            skipped.append(f".agents/rules/{name}")
             continue
         chunk = f"<!-- .agents/rules/{name} -->\n{p.read_text(encoding='utf-8')}\n"
         if size + len(chunk) > LIMIT:
@@ -56,7 +52,7 @@ def build(root, agent):
         parts.append(chunk)
         size += len(chunk)
     if skipped:
-        parts.append("이 hook에 담지 못한 rules다. 작업 전에 직접 읽는다: " + ", ".join(skipped) + "\n")
+        parts.append(SKIPPED_NOTE + ", ".join(skipped) + "\n")
     return "".join(parts)
 
 
@@ -67,12 +63,16 @@ def main():
         data = {}
     agent = str(data.get("agent_type") or (sys.argv[1] if len(sys.argv) > 1 else ""))
     agent = agent.split(":")[-1]  # plugin agents: "<plugin>:<name>"
-    root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
-    text = build(root, agent)
+    try:
+        text = build(_root(), agent)
+    except Exception as e:  # report every failure; the agent still starts
+        print(f"inject-rules: {e}", file=sys.stderr)
+        return 1
     if text:
         json.dump({"hookSpecificOutput": {"hookEventName": "SubagentStart", "additionalContext": text}},
                   sys.stdout, ensure_ascii=False)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
