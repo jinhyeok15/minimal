@@ -1,28 +1,28 @@
 ---
 paths:
-  - "<소스 디렉터리>/**"
+  - "<source directory>/**"
 ---
 
-# 구현 순서
+# Implementation order
 
-> 예시 템플릿이다. `.agents/rules/`로 복사한 뒤 `<...>`를 프로젝트에 맞게 바꾸고, `index.md`의 "rules" 표와 implementer 행에 더한다.
+> An example template. Copy it into `.agents/rules/`, replace `<...>` for your project, and add it to the rules table of `index.md` and to `metadata.rules` of `.agents/agents/implementer.md`.
 
-스펙의 작업 하나를 구현할 때 따르는 순서다. 스펙 단계(plan.md 작성)에서는 이 순서를 따르지 않는다.
+The order followed when implementing one work item of a spec. Do not follow this order in the spec step (writing plan.md).
 
-작업 브랜치의 첫 커밋은 실패하는 단위 테스트(레드)다. 단계마다 커밋해서 커밋 기록만 보고도 레드 → 그린 → 구현 순서가 드러나게 한다.
+The first commit of a work branch is a failing unit test (red). Commit at each step so the commit history alone shows the order red → green → implementation.
 
-1. **레드**: 명세로 입력·출력 타입과 의존 인터페이스를 정의하고, 대상 함수는 0값이나 미구현 오류만 반환하게 만든다. 가짜 의존 객체로 단위 테스트를 쓴다. 케이스는 `plan.md`의 "테스트"에서 뽑는다. `<단위 테스트 명령>`으로 실패를 확인하고 커밋한다. 커밋 메시지 본문에 실패한 테스트 이름을 적는다.
-2. **그린**: 구현해 단위 테스트를 통과시키고 커밋한다.
-3. **나머지 계층**: `<저장소 계층, 핸들러 등 프로젝트의 계층 순서>`를 차례로 쓰고 계층마다 커밋한다. 생성 코드는 나머지와 나눠 커밋한다.
-4. **검증 테스트**: `verification-test.md`대로 검증 테스트를 쓴다. 실행하지 않고 `<컴파일·정적 검사 명령>`으로 확인만 한다.
-5. **자체 점검**: 아래를 모두 실행한다.
-   - `<포맷 검사 명령>`, `<정적 분석 명령>`
-   - `plan.md`의 "수정할 파일"에 없는 파일을 바꾸지 않았는지 `git status`로 확인한다.
+1. **Red**: define input and output types and the interfaces of dependencies from the specification, and make the target function return only a zero value or a not-implemented error. Write unit tests with fake dependencies. Take the cases from "Tests" of `plan.md`. Check the failure with `<unit test command>` and commit. Write the names of the failing tests in the body of the commit message.
+2. **Green**: implement until the unit tests pass, and commit.
+3. **Remaining layers**: write `<the project's layer order, such as the storage layer and handlers>` in turn, committing per layer. Commit generated code separately from the rest.
+4. **Verification tests**: write verification tests as in `verification-test.md`. Do not run them; only check them with `<compile or static check command>`.
+5. **Self-checks**: run all of the following.
+   - `<format check command>`, `<static analysis command>`
+   - Check with `git status` that you changed no file missing from "Files to change" in `plan.md`.
 
-## 변경량
+## Size of change
 
-변경량은 생성 코드와 `specs/`를 빼고 센다. `plan.md`의 예상 변경량은 판단 기준일 뿐이므로 넘어도 멈추지 않는다. 크게 넘었으면 이유를 PR 본문에 적는다.
+Count the size of change excluding generated code and `specs/`. The expected size of change in `plan.md` is only a guide, so do not stop even if it is exceeded. If it is exceeded by a lot, write the reason in the PR body.
 
 ```bash
-git diff --numstat <PR 대상 브랜치>...HEAD -- . ':(exclude)<생성 코드 경로>' ':(exclude)specs'
+git diff --numstat <PR target branch>...HEAD -- . ':(exclude)<generated code path>' ':(exclude)specs'
 ```

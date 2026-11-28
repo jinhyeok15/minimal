@@ -41,15 +41,18 @@ python3 minimal/scripts/install.py <path to your project>
 
 - With `--dry-run`, it only lists the files it would copy or skip, and changes nothing.
 - Copied: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/`
-- Not copied: README, `docs/`, `examples/`, `LICENSE`, CI. They describe this boilerplate.
+- Not copied: README, `docs/`, `examples/`, `LICENSE`, CI, `scripts/install.py`, `scripts/check_docs.py` and the documentation rule `.agents/rules/docs.md`. They serve only this boilerplate, so your README and docs keep their own rules.
+- If your project has `.gemini/settings.json`, sync adds `AGENTS.md` to `context.fileName` and keeps every other setting. If the file has comments or cannot be read, sync leaves it untouched and tells you what to add ([chapter 10](10-platforms.md#gemini-cli)).
 - After copying, it runs `scripts/sync.py` in your project to create the generated files ([chapter 11](11-sync.md)).
 
-If `AGENTS.md` or `CLAUDE.md` already exists, it is skipped. In that case add the two lines below to your existing `CLAUDE.md`, and merge the content of this boilerplate's `AGENTS.md` into your existing `AGENTS.md`.
+If `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json` already exists, it is skipped, and the script prints what to merge. Add the two lines below to your existing `CLAUDE.md`, merge the content of this boilerplate's `AGENTS.md` into your `AGENTS.md`, and merge `hooks.SubagentStart` and the `permissions` entries into your `.claude/settings.json`.
 
 ```text
 @AGENTS.md
 @.agents/rules/git.md
 ```
+
+Updating is not automatic. Running `install.py` again copies only files your project does not have yet, and never changes existing files. Compare changed files with the new boilerplate yourself, for example with `diff -r`.
 
 ## Trust the repository
 
@@ -57,7 +60,7 @@ Claude Code asks whether you trust the folder the first time you open it. The ho
 
 ## Set up GitHub
 
-The AI needs a few GitHub settings to open issues and merge PRs. You only need to set them once.
+The AI needs a few GitHub settings to open issues and merge PRs. You only need to set them once. Skip this section if you do not use the GitHub way of working ([chapter 12](12-extending.md#i-want-to-use-it-without-github)).
 
 First, add the Project scope to GitHub CLI. It needs browser authentication, so run it yourself.
 
@@ -81,7 +84,7 @@ git switch -c dev && git push -u origin dev
 
 ## Check the installation
 
-The validation script checks the common definitions, links, translations and generated files at once. When it prints `ok`, you are ready.
+The validation script checks the common definitions, the rules they reference and the generated files at once. It does not check your README or docs. When it prints `ok`, you are ready.
 
 ```bash
 python3 scripts/validate.py

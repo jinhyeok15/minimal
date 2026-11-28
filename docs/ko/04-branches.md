@@ -2,7 +2,7 @@
 
 # 04. 브랜치 전략이 궁금해요
 
-작업 하나는 브랜치 두 개로 진행해요. 스펙을 쓰는 `spec/<작업>` 브랜치와 구현하는 `<type>/<작업>` 브랜치예요. 브랜치를 만들고 작업 PR을 머지하는 일은 AI가 해요. 그래도 AI가 올린 이슈와 PR을 읽으려면 이 규칙을 알아 두면 좋아요. 원문은 [.agents/rules/git.md](../../.agents/rules/git.md)에 있어요.
+작업 하나는 브랜치 두 개로 진행해요. 스펙을 쓰는 `spec/<작업>` 브랜치와 구현하는 `<type>/<작업>` 브랜치예요. 브랜치를 만들고 작업 PR을 머지하는 일은 AI가 해요. 그래도 AI가 올린 이슈와 PR을 읽으려면 이 규칙을 알아 두면 좋아요. 원문은 브랜치와 커밋이 [.agents/rules/git.md](../../.agents/rules/git.md), PR이 [.agents/rules/github.md](../../.agents/rules/github.md)에 있어요.
 
 ## 기본 브랜치
 
@@ -29,6 +29,7 @@ README, `docs/`와 에이전트 정의(`AGENTS.md`, `CLAUDE.md`, `.agents/`, `.c
 - "README 고쳐 줘", "이 규칙 바꾸고 싶어"처럼 요청하면 `write-docs` 스킬이 실행돼요.
 - AI가 바꿀 내용을 제안하고, 확정되면 `dev`에서 `docs/<작업>` 브랜치를 만들어 반영한 뒤 PR을 열어요.
 - 구현을 맡는 implementer는 이 파일들을 고치지 않아요.
+- 커밋 종류는 바뀐 내용에 맞춰요. 문서와 에이전트 정의는 `docs`, `adapters/`와 `scripts/`의 코드는 `fix`, `feat`, `refactor`, `chore` 중 하나예요.
 
 ## 스택 작업과 번호
 
@@ -63,7 +64,7 @@ PR:   dev ← 01, 01 ← 02, 02 ← 03
 
 ## 다른 작업을 가리킬 때
 
-PR, 코멘트, 커밋 메시지에서는 "37번 작업"처럼 번호로 쓰지 않아요. GitHub가 링크를 걸 수 있게 `#89` 같은 PR 번호나 커밋 SHA를 써요. 저장소 파일 안에서는 전체 URL을 써요. 자세한 표기는 [git.md의 작업 참조](../../.agents/rules/git.md#작업-참조)를 보세요.
+PR, 코멘트, 커밋 메시지에서는 "37번 작업"처럼 번호로 쓰지 않아요. GitHub가 링크를 걸 수 있게 `#89` 같은 PR 번호나 커밋 SHA를 써요. 저장소 파일 안에서는 전체 URL을 써요. 자세한 표기는 [github.md의 작업 참조](../../.agents/rules/github.md#referring-to-work)를 보세요.
 
 ---
 

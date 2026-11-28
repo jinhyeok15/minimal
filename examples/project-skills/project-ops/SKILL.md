@@ -1,31 +1,33 @@
 ---
 name: project-ops
-description: 이 프로젝트의 로컬 실행 환경 작업(실행·종료·상태 확인, 재초기화, 데이터 적재, 정리)을 안내하고, 단계에 따라 실행한다. 관리자가 이런 작업의 방법을 묻거나 실행을 요청했을 때 사용한다.
+description: Explains this project's local runtime environment tasks (start, stop, status, re-initialize, load data, clean up) and runs them according to their level. Use when the maintainer asks how to do such a task or asks to run it.
+metadata:
+  rules: ""
 ---
 
-# 프로젝트 작업 안내
+# Project task guide
 
-> 예시 템플릿이다. `.agents/skills/project-ops/`로 복사한 뒤 상황 표와 보조 파일을 프로젝트에 맞게 채우고, `index.md`의 "스킬별 rules"에 행을 더한다.
+> An example template. Copy it into `.agents/skills/project-ops/`, fill in the situation table and supporting files for your project, and list the rules this skill reads in `metadata.rules` of the frontmatter.
 
-관리자의 질문에 맞는 상황을 골라 그 보조 파일만 읽고, 명령과 순서, 영향(삭제되는 데이터 등)을 안내한다. 실행 여부는 아래 단계를 따른다.
+Pick the situation that matches the maintainer's question, read only its supporting file, and explain the commands, order and impact (data that gets deleted, etc.). Whether to run follows the levels below.
 
-시작할 때 `.agents/rules/index.md`를 읽고, "스킬별 rules"의 `project-ops` 행에 적힌 rules를 읽는다. 명령은 모두 프로젝트 루트에서 실행한다.
+When you start, read the rules (in `.agents/rules/`) listed in `metadata.rules` of this skill's frontmatter (`.agents/skills/project-ops/SKILL.md`). Run all commands from the project root.
 
-## 상황
+## Situations
 
-| 상황 | 보조 파일 | 단계 |
+| Situation | Supporting file | Level |
 |---|---|---|
-| 실행 환경 켜기, 끄기 | `references/<파일>.md` | 일반 |
-| 실행 환경 상태 확인 | `references/<파일>.md` | 읽기 |
-| 재초기화 | `references/<파일>.md` | 일반 |
-| 전체 정리 | `references/<파일>.md` | 위험. 조회는 읽기 |
+| Turning the runtime environment on or off | `references/<file>.md` | Normal |
+| Checking the runtime environment's status | `references/<file>.md` | Read |
+| Re-initializing | `references/<file>.md` | Normal |
+| Full clean-up | `references/<file>.md` | Dangerous. Lookups are Read |
 
-## 단계
+## Levels
 
-- **읽기**: 파일이나 상태를 읽기만 한다. 묻지 않고 바로 수행하고 결과를 보여 준다.
-- **일반**: 명령, 순서, 영향을 보여 준 뒤 "제가 실행할까요?"라고 묻는다. 승인을 받으면 보조 파일의 순서대로 끝까지 실행하고, 중간에 다시 묻지 않는다. 거절하면 명령만 남긴다.
-- **위험**: 명령, 순서, 영향만 제안하고 실행하지 않는다. "이 명령은 직접 실행해 주세요"라고 안내한다. 이 명령은 실행 환경의 권한 설정(deny)으로 막아 둔다.
+- **Read**: only read files or state. Do it right away without asking, and show the result.
+- **Normal**: show the commands, order and impact, then ask "Shall I run it?". Once approved, run it to the end in the order of the supporting file without asking again midway. If declined, leave only the commands.
+- **Dangerous**: only propose the commands, order and impact; do not run them. Say "Please run this command yourself". Block these commands in the tool's permission settings (deny).
 
-여러 상황이 이어지면(예: 재초기화 후 적재) 한 번에 안내하고 단계별로 위 규칙을 따른다.
+When several situations follow one another (example: load data after re-initializing), explain them at once and follow the rules above per level.
 
-실행 중 오류가 나면 다시 시도하지 말고 오류 내용과 보조 파일의 대응 방법을 안내한다.
+If an error occurs while running, do not retry; explain the error and the remedy in the supporting file.

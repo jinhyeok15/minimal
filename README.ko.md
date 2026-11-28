@@ -11,7 +11,9 @@
 - **단일 원본**: 공통 정의는 `.agents/`에만 있어요. 실행 환경별 파일은 `scripts/sync.py`가 만들어요.
 - **공개 표준**: 지침은 [AGENTS.md](https://agents.md/), 스킬은 [Agent Skills](https://agentskills.io/specification) 규격을 따라요.
 - **네이티브 기능 활용**: Claude Code의 hook과 도구 제한, Codex의 스킬 정책처럼 각 실행 환경의 기능은 `adapters/`에서 살려요.
-- **내 설정 보호**: 동기화는 여러 번 실행해도 결과가 같고, 내가 만들거나 고친 파일은 덮어쓰지 않아요.
+- **내 설정 보호**: 동기화는 여러 번 실행해도 결과가 같고, 내가 만들거나 고친 파일은 덮어쓰지 않아요. 내 `.gemini/settings.json`에서는 안전할 때만 `context.fileName`에 `AGENTS.md`를 더해요.
+- **GitHub 업무 체계는 별도 층**: 공통 정의, 동기화, 검증은 GitHub 없이도 동작해요. GitHub 업무 방식(PR, 이슈, Milestone, Project)은 지울 수 있는 스킬, 에이전트, 규칙 묶음이에요.
+- **코멘트는 계정으로 확인**: GitHub 코멘트로 일하는 스킬은 코멘트의 문구가 아니라 GitHub 계정과 저장소 권한으로 작성자를 판단해요.
 - **의존성 없음**: Python 3.9 표준 라이브러리만 써요.
 
 ## 빠르게 시작하기
@@ -32,9 +34,9 @@ python3 scripts/validate.py
 
 | 실행 환경 | 호환 계층 | 확인 |
 |---|---|---|
-| Claude Code | `CLAUDE.md`, `.claude/` | 실행 확인 |
-| OpenAI Codex | `.codex/`, `.agents/skills/` | 공식 문서 확인 |
-| Gemini CLI | `.gemini/`, `.agents/skills/` | 공식 문서 확인 |
+| Claude Code | `CLAUDE.md`, `.claude/` | 실행 확인(Claude Code 2.1.140) |
+| OpenAI Codex | `.codex/`, `.agents/skills/` | 공식 문서로만 확인, 실행하지 않음 |
+| Gemini CLI | `.gemini/`, `.agents/skills/` | 공식 문서로만 확인, 실행하지 않음 |
 
 Cursor, GitHub Copilot, OpenCode는 앞으로 더할 예정이에요. 자세한 확인 결과는 [10장](docs/ko/10-platforms.md)에 있어요.
 

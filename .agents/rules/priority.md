@@ -1,59 +1,59 @@
-# 중요도와 결정 규칙
+# Priority and decision rules
 
-리뷰에서 나온 판단 사항의 중요도와, 에이전트가 정하는 사항을 고르는 기준이다. 프로젝트와 관계없이 같은 기준을 쓴다.
+The priority of decision items raised in reviews, and the criteria for choosing what the agent decides. The same criteria are used in every project.
 
-중요도는 아래 질문으로 정한다.
+Decide the priority with the question below.
 
-> 이 변경을 이대로 내보내면, 쓰는 사람이 기대한 대로 동작하는가?
+> If this change ships as is, does it behave as its users expect?
 
-쓰는 사람은 프로젝트마다 다르다. API를 호출하는 클라이언트, 화면을 쓰는 사용자, 라이브러리를 호출하는 개발자, 도구를 실행하는 운영자 등이다.
+Who the users are differs by project: clients that call an API, users of a screen, developers who call a library, operators who run a tool, and so on.
 
-## 중요도
+## Priority
 
-| 수준 | 기준 | 정하는 쪽 | 처리 |
+| Level | Criterion | Decided by | Handling |
 |---|---|---|---|
-| P1 | 내보내면 정상 동작하지 않는다. 기능이 실패하거나 멈춤, 틀린 결과를 정상처럼 보여 줌, 데이터 손실·손상, 보안 문제 | 관리자 | 이슈 |
-| P2 | 동작은 하지만 관리자가 정해야 한다. 쓰는 사람이 보는 동작·형식을 근거 없이 정함, 스펙끼리 어긋나 어느 쪽을 따를지 정해야 함, 되돌리기 어려운 결정, 검증이나 측정이 필요한 항목 | 관리자 | 이슈 |
-| P3 | 쓰는 사람에게 보이지 않는 내부 결정. 중복, 이름, 구조 예외, 테스트 공백, 로그 형식 | 에이전트 | 결정 기준으로 정한다 |
-| P4 | 개선 제안. 기한이 없다 | 에이전트 | 기록한다 |
-| P5 | 기록만 한다. 문서 표기 차이, 이미 해결된 것 | 에이전트 | 기록한다 |
+| P1 | It does not work correctly if shipped. A function fails or hangs, a wrong result is shown as if correct, data is lost or corrupted, a security problem | Maintainer | Issue |
+| P2 | It works, but the maintainer must decide. A behaviour or format users see was decided without a basis, specs disagree and one must be chosen, a decision hard to reverse, an item that needs verification or measurement | Maintainer | Issue |
+| P3 | An internal decision invisible to users. Duplication, names, structural exceptions, test gaps, log formats | Agent | Decided by the decision criteria |
+| P4 | An improvement suggestion. No deadline | Agent | Recorded |
+| P5 | Recorded only. Differences in document notation, things already resolved | Agent | Recorded |
 
-- 두 수준 사이에서 애매하면 높은 쪽으로 정한다.
-- P1은 재현 조건(어떤 입력이나 상황에서 실패하는지)이 있을 때만 붙인다.
-- 검증이나 측정이 필요한 항목은 P2다. 측정하지 못해도 작업은 멈추지 않는다.
-- 스펙이나 관리자 확정 사항과 어긋나는 구현은 판단 사항이 아니라 지적 사항이다.
+- When unsure between two levels, choose the higher one.
+- Attach P1 only when there is a reproduction condition (the input or situation in which it fails).
+- An item that needs verification or measurement is P2. Work does not stop even if it cannot be measured.
+- An implementation that disagrees with the spec or with what the maintainer confirmed is not a decision item but a required fix.
 
-## 라벨
+## Labels
 
-이슈에는 중요도 라벨을 붙인다.
+Issues get a priority label.
 
-| 수준 | 라벨 |
+| Level | Label |
 |---|---|
 | P1 | `blocker` |
 | P2 | `critical` |
 
-P3~P5는 이슈를 열지 않으므로 중요도 라벨이 없다. P3~P5 판단 사항이 하나라도 있는 PR에는 `agent-decision` 라벨을 붙인다.
+P3–P5 do not open issues, so they have no priority label. A PR with at least one P3–P5 decision item gets the `agent-decision` label.
 
-## 결정 기준
+## Decision criteria
 
-P3~P5를 정할 때 선택지가 부딪치면 앞 번호를 먼저 지킨다.
+When options conflict in deciding P3–P5, keep the lower number first.
 
-1. 스펙과 관리자 확정 사항
-2. 정확성: 틀린 결과를 조용히 주는 것보다 오류를 알리는 쪽
-3. 호환: 쓰는 사람이 이미 기대하는 동작을 유지하는 쪽
-4. 운영 안정성: 장애와 잘못된 알림을 줄이는 쪽
-5. 성능
-6. 변경 범위: 덜 바꾸는 쪽
-7. 유지보수성: 중복을 줄이고 이름과 구조를 일관되게 하는 쪽
+1. The spec and what the maintainer confirmed
+2. Correctness: reporting an error rather than silently giving a wrong result
+3. Compatibility: keeping the behaviour users already expect
+4. Operational stability: fewer failures and false alerts
+5. Performance
+6. Scope of change: changing less
+7. Maintainability: less duplication, consistent names and structure
 
-위 기준으로 정해지지 않으면 되돌리기 쉬운 쪽, 기존 방식, 단순한 쪽 순서로 고른다.
+If the criteria above do not decide it, choose in this order: easier to reverse, the existing way, simpler.
 
-결정을 기록할 때는 적용한 기준의 번호와 이름을 쓴다(예: 결정 기준 6(변경 범위)).
+When recording a decision, write the number and name of the criterion you applied (example: decision criterion 6 (scope of change)).
 
-## 올려 보낼 조건
+## When to escalate
 
-P3~P5라도 아래에 해당하면 정하지 않고 P2로 올린다.
+Even for P3–P5, do not decide and raise it to P2 in these cases.
 
-- 정하려면 스펙이나 관리자 확정 사항을 바꿔야 한다.
-- 결정 기준 1~3번 중 둘이 서로 부딪친다.
-- 되돌리려면 쓰는 사람 쪽의 변경이 필요하다.
+- Deciding requires changing the spec or what the maintainer confirmed.
+- Two of decision criteria 1–3 conflict with each other.
+- Reversing it requires a change on the users' side.

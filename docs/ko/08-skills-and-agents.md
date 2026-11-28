@@ -26,8 +26,8 @@
 | 실행 환경 | 직접 실행 | 자동 실행을 막는 방법 |
 |---|---|---|
 | Claude Code | `/orchestrate all`처럼 `/` 뒤에 이름과 인자를 써요 | `disable-model-invocation: true`. AI는 이 스킬을 목록에서 보지 못해요(확인함) |
-| Codex | 스킬 이름과 인자를 넣어 요청해요 | `agents/openai.yaml`의 `policy.allow_implicit_invocation: false`(공식 문서 기준) |
-| Gemini CLI | 스킬 이름과 인자를 넣어 요청해요 | 문서화된 스킬별 설정이 없어요. 스킬 설명의 "관리자가 직접 실행할 때만 쓴다"에 의존해요 |
+| Codex | 스킬 이름과 인자를 넣어 요청해요 | `agents/openai.yaml`의 `policy.allow_implicit_invocation: false`(공식 문서 기준, 실행하지 않음) |
+| Gemini CLI | 스킬 이름과 인자를 넣어 요청해요 | 문서화된 스킬별 설정이 없어요. 스킬 설명의 "Use only when the maintainer runs it directly"에 의존해요 |
 
 ## 에이전트
 
@@ -40,7 +40,7 @@
 | reviewer | 명세, 인수 조건, 규칙을 기준으로 리뷰하고 판정을 남겨요. 판단 사항마다 중요도를 붙이고, P3~P5는 직접 정해 답글로 남겨요 | 파일 수정, 테스트 실행, 승인·머지 |
 | issuer | reviewer가 P1·P2로 표시한 판단 사항을 묶어 같은 feature의 이슈로 올려요 | 파일 수정, 중요도 바꾸기, 승인·머지 |
 
-에이전트가 시작할 때 읽을 규칙은 [.agents/rules/index.md](../../.agents/rules/index.md)의 "에이전트별 rules" 표에 있어요. 에이전트 본문에는 "시작할 때 자기 행의 규칙을 읽는다"고 적혀 있어서, 어느 실행 환경에서나 같은 규칙을 읽어요. Claude Code에서는 hook이 규칙을 미리 넣어 줘요([10장](10-platforms.md#claude-code)).
+에이전트가 시작할 때 읽을 규칙은 `.agents/agents/`의 정의마다 `metadata.rules`에 있어요. 동기화가 이 목록을 생성 파일마다 "Rules" 절로 넣어서, 어느 실행 환경에서나 같은 규칙을 읽어요. Claude Code에서는 hook이 규칙을 미리 넣어 줘요([10장](10-platforms.md#claude-code)). 전체 규칙 목록은 [.agents/rules/index.md](../../.agents/rules/index.md)에 있어요.
 
 ## 프로젝트 담당 스킬
 

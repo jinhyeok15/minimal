@@ -11,7 +11,9 @@ Repositories that use this boilerplate run everything from creating branches to 
 - **Single source of truth**: common definitions live only in `.agents/`. `scripts/sync.py` generates the files each tool needs.
 - **Open standards**: instructions follow [AGENTS.md](https://agents.md/), skills follow the [Agent Skills](https://agentskills.io/specification) specification.
 - **Native features**: each tool's own features, such as Claude Code hooks and tool restrictions or Codex skill policies, are kept through `adapters/`.
-- **Your settings are safe**: sync gives the same result however often you run it, and never overwrites files you created or edited.
+- **Your settings are safe**: sync gives the same result however often you run it, and never overwrites files you created or edited. In your `.gemini/settings.json` it only adds `AGENTS.md` to `context.fileName`, and only when that is safe.
+- **GitHub workflow is a separate layer**: the common definitions, sync and validation work without GitHub. The GitHub way of working (PRs, issues, Milestones, Projects) is a set of skills, agents and rules you can remove.
+- **Comments are checked by account**: skills that act on GitHub comments decide the author by the GitHub account and its repository permission, never by the text of the comment.
 - **No dependencies**: only the Python 3.9 standard library.
 
 ## Quick start
@@ -32,9 +34,9 @@ python3 scripts/validate.py
 
 | Tool | Compatibility layer | Verified |
 |---|---|---|
-| Claude Code | `CLAUDE.md`, `.claude/` | Run locally |
-| OpenAI Codex | `.codex/`, `.agents/skills/` | Official docs |
-| Gemini CLI | `.gemini/`, `.agents/skills/` | Official docs |
+| Claude Code | `CLAUDE.md`, `.claude/` | Run locally (Claude Code 2.1.140) |
+| OpenAI Codex | `.codex/`, `.agents/skills/` | Official docs only, not run |
+| Gemini CLI | `.gemini/`, `.agents/skills/` | Official docs only, not run |
 
 Cursor, GitHub Copilot and OpenCode are planned. See [chapter 10](docs/en/10-platforms.md) for the detailed results.
 

@@ -26,6 +26,12 @@ The output lists changed and skipped files per adapter.
 [gemini] 0 change(s), 0 conflict(s)
 ```
 
+| Exit code | Meaning |
+|---|---|
+| 0 | Done. With `--check`, everything is up to date |
+| 1 | A conflict left some files untouched. With `--check`, something is out of date |
+| 2 | Bad input: an unknown adapter, a definition whose frontmatter cannot be read, or two adapters generating the same path |
+
 ## How your files are protected
 
 `sync.py` records the files it creates, with their hashes, in a manifest per adapter.
@@ -47,9 +53,25 @@ The output lists changed and skipped files per adapter.
 
 If two adapters try to generate the same path, it stops without writing anything.
 
+One file is managed differently: `.gemini/settings.json` stays your file. Sync only adds `AGENTS.md` to its `context.fileName` when that is safe. The file is never listed in a manifest, never deleted, and never rewritten by `--force`. If it cannot be changed safely, sync reports `not merged` with what to add by hand ([chapter 10](10-platforms.md#gemini-cli)).
+
+## Frontmatter it can read
+
+Common definitions are read with a small parser, not a full YAML parser. It reads the forms below and stops with the file path, line and reason for anything else, so nothing is dropped or changed silently.
+
+| Form | Example |
+|---|---|
+| `key: value` | `name: spec` |
+| Quoted values | `description: "Use when: ..."` |
+| Lists | `paths:` followed by `  - "specs/**"` |
+| One-level maps | `metadata:` followed by `  rules: "git.md"` |
+| Block text | `description: >` or `|`, also `>-` and `|-`, followed by indented lines |
+
+Flow collections (`[a, b]`, `{a: b}`), anchors, tags, comments after a value, and maps deeper than one level are not supported. Quote a plain value that contains `: ` or ` #`.
+
 ## Validate
 
-The validation script checks the whole repository, including sync state. Run it before opening a PR; CI (`.github/workflows/validate.yml`) runs it too.
+The validation script checks the common definitions and the generated files. It runs in this boilerplate and in every project it is installed into. It does not look at your README or docs.
 
 ```bash
 python3 scripts/validate.py
@@ -57,13 +79,27 @@ python3 scripts/validate.py
 
 | Check | What it covers |
 |---|---|
-| Common definitions | Frontmatter format, skill name equals folder name, description length (1–1,024 characters), `SKILL.md` at most 500 lines, no tool-only fields in common definitions |
-| Rule tables | Every rule is listed in `index.md`; every rule, skill and agent in the tables exists |
+| Common definitions | Frontmatter format, skill name equals folder name, description length (1–1,024 characters), `SKILL.md` at most 500 lines, `metadata` values are strings, no tool-only fields in common definitions |
+| Rule assignment | Every name in `metadata.rules` of agents and skills is an existing file in `.agents/rules/` |
+| Rule list | `index.md` mentions every rule; every rule in its tables exists |
 | Mappings | `mapping.json` names only existing skills and agents |
-| Links | Relative Markdown links and `#anchors` exist |
-| Languages | Every document exists in every language, the first-line language switch, body links stay in the same language |
-| Hook | Rules injected per agent are at most 10,000 characters |
+| File references | Relative links and `#anchors` inside `AGENTS.md` and `.agents/`, and `@` imports in `CLAUDE.md` |
+| Hook | Rules injected per agent are at most 10,000 characters. Rules listed by path instead are reported as a note |
+| Syntax | Generated JSON and Markdown frontmatter parse. TOML is parsed with Python 3.11 or later; with older Python it is reported as skipped. This checks syntax only, not whether a tool accepts the fields |
 | Sync | Generated files match the source (`sync.py --check`) |
+
+This boilerplate also checks its own documentation. This script is not installed into other projects.
+
+```bash
+python3 scripts/check_docs.py
+```
+
+| Check | What it covers |
+|---|---|
+| Links | Relative Markdown links and `#anchors` in `README*.md`, `docs/` and `examples/` |
+| Languages | Every document exists in every language, the first-line language switch, body links stay in the same language |
+
+Run both before opening a PR; CI (`.github/workflows/validate.yml`) runs `sync.py --check`, `validate.py` and `check_docs.py`.
 
 ---
 

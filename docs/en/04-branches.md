@@ -2,7 +2,7 @@
 
 # 04. What is the branch strategy?
 
-Each work item uses two branches: a `spec/<work>` branch for writing the spec and a `<type>/<work>` branch for implementing it. The AI creates branches and merges work PRs. Still, knowing these rules helps you read the issues and PRs the AI opens. The original is [.agents/rules/git.md](../../.agents/rules/git.md).
+Each work item uses two branches: a `spec/<work>` branch for writing the spec and a `<type>/<work>` branch for implementing it. The AI creates branches and merges work PRs. Still, knowing these rules helps you read the issues and PRs the AI opens. The originals are [.agents/rules/git.md](../../.agents/rules/git.md) for branches and commits, and [.agents/rules/github.md](../../.agents/rules/github.md) for PRs.
 
 ## Base branches
 
@@ -29,6 +29,7 @@ README, `docs/` and the agent definitions (`AGENTS.md`, `CLAUDE.md`, `.agents/`,
 - Requests such as "fix the README" or "I want to change this rule" run the `write-docs` skill.
 - The AI proposes the change and, once confirmed, creates a `docs/<work>` branch from `dev`, applies it and opens a PR.
 - The implementer never changes these files.
+- The commit type matches what changed: `docs` for documents and agent definitions, and `fix`, `feat`, `refactor` or `chore` for code in `adapters/` and `scripts/`.
 
 ## Stacked work and numbers
 
@@ -63,7 +64,7 @@ Work: feat/14 → <type>/15-<work>, PR: feat/14 ← 15
 
 ## Referring to other work
 
-PRs, comments and commit messages never say "work item 37". Use PR numbers such as `#89` or commit SHAs so GitHub can link them. Inside repository files, use full URLs. The exact notation is in [the work reference section of git.md](../../.agents/rules/git.md#작업-참조).
+PRs, comments and commit messages never say "work item 37". Use PR numbers such as `#89` or commit SHAs so GitHub can link them. Inside repository files, use full URLs. The exact notation is in [the work reference section of github.md](../../.agents/rules/github.md#referring-to-work).
 
 ---
 

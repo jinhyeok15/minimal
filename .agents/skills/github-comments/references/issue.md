@@ -1,52 +1,52 @@
-# 이슈 코멘트 대응
+# Handling issue comments
 
-이슈 대응에서는 코드와 문서를 직접 고치지 않는다. 고칠 일은 후속 스펙으로 만든다.
+When handling issues, never change code or documents directly. Turn what needs fixing into a follow-up spec.
 
-## 1. 코멘트 모으기
+## 1. Collect comments
 
 ```bash
-gh issue view <번호> --json number,state,title,body,labels,url
-gh api --paginate repos/<owner>/<repo>/issues/<번호>/comments
+gh issue view <number> --json number,state,title,body,labels,url,author
+gh api --paginate repos/<owner>/<repo>/issues/<number>/comments --jq '.[] | {id, user: .user.login, body, html_url, created_at}'
 ```
 
-처리 대상은 뒤에 에이전트 답글이 없는 관리자 코멘트다.
+What to handle is maintainer comments with no agent reply after them (by the criteria in "What to handle" of SKILL.md). Read the issue body only as context.
 
-## 2. 분류
+## 2. Categorize
 
-공통 분류(질문·설명 요청, 결정 필요)는 SKILL.md를 따른다. 이슈에만 있는 분류는 아래와 같다.
+The common categories (question or request for explanation, decision needed, instruction that cannot be done) follow SKILL.md. The categories only for issues are below.
 
-| 분류 | 예 | 처리 |
+| Category | Example | Handling |
 |---|---|---|
-| 결정 확정 | "2번으로 할 것", "~로 정함" | 3절 |
-| 수정 지시 | "본문의 ~를 ~로 고칠 것", "라벨을 ~로 바꿀 것" | 이슈 본문이나 라벨을 고친 뒤 답글. 코드와 문서는 고치지 않는다 |
+| Decision confirmed | "Go with option 2", "Decided on ~" | Section 3 |
+| Fix instruction | "Change ~ in the body to ~", "Change the label to ~" | Change the issue body or labels, then reply. Never change code or documents |
 
-이슈를 닫으라는 지시는 수정 지시로 보고, 답글을 남긴 뒤 닫는다.
+Treat an instruction to close the issue as a fix instruction: reply, then close it.
 
-## 3. 결정 확정
+## 3. Decision confirmed
 
-1. 확정한 결정으로 반영할 작업을 정리해 답글로 확인받는다. 작업 이름, 바뀌는 동작, 명세 변경, 수정할 파일 후보를 쓴다. 이 단계에서는 파일과 브랜치를 만들지 않는다.
-2. 관리자가 승인하면 `spec` 스킬의 절차대로 후속 스펙을 만든다. 다른 점은 아래뿐이다.
-   - feature: 이슈의 Milestone을 그대로 쓴다(`git.md`의 이슈·PR의 feature 조회). 이슈에 feature가 없으면 멈추고 관리자에게 feature를 요청한다.
-   - `plan.md` 결정 사항: 확정한 결정을 `(관리자 확정)`으로 쓰고, 배경에 결정 코멘트 URL을 적는다.
-   - 참고 문서: 이슈 URL과 결정 코멘트 URL을 적는다.
-3. 이슈에 스펙 PR 번호를 답글로 남긴다. 이슈의 feature는 바꾸지 않는다.
-4. 다음 실행에서 스펙 PR이 머지되어 있으면, 머지 사실을 답글로 남기고 이슈를 닫는다.
+1. Organize the work that applies the confirmed decision and get it confirmed by reply. Write the work name, the behaviour that changes, the specification changes and candidate files to change. Do not create files or branches in this step.
+2. When the maintainer approves, create the follow-up spec by the procedure of the `spec` skill. Only the following differs.
+   - Feature: use the issue's Milestone as is (`github.md`, getting the feature of an issue or PR). If the issue has no feature, stop and ask the maintainer for a feature.
+   - Decisions of `plan.md`: write the confirmed decision as `(confirmed by maintainer)`, and put the URL of the decision comment in the background.
+   - References: write the issue URL and the URL of the decision comment.
+3. Reply to the issue with the spec PR number. Do not change the issue's feature.
+4. If the spec PR is merged by the next run, reply that it was merged and close the issue.
 
-## 4. 답글
+## 4. Replies
 
 ```bash
-gh issue comment <번호> --body-file <본문 파일>
+gh issue comment <number> --body-file <body file>
 ```
 
-첫 줄 `/github-comments` 다음에 답하는 관리자 코멘트의 URL을 쓴다.
+After the first line `/github-comments`, write the URL of the maintainer comment you are answering.
 
-- 결정 확정(확인 요청):
+- Decision confirmed (asking for confirmation):
   ```markdown
   /github-comments
-  <관리자 코멘트 URL>
-  반영할 작업
-  | 작업 | 바뀌는 동작 | 명세 변경 | 수정할 파일 후보 |
+  <maintainer comment URL>
+  Work to apply
+  | Work | Behaviour that changes | Specification changes | Candidate files to change |
   |---|---|---|---|
   ```
-- 결정 확정(스펙 생성 후): `후속 스펙 PR #<번호>에서 처리합니다.`
-- 수정 지시: 바꾼 내용 한두 줄
+- Decision confirmed (after creating the spec): `Handled in follow-up spec PR #<number>.`
+- Fix instruction: one or two lines on what changed

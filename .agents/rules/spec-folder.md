@@ -3,48 +3,48 @@ paths:
   - "specs/**"
 ---
 
-# 스펙 폴더 규칙
+# Spec folder rules
 
-작업 스펙을 두는 `specs/` 폴더의 규칙이다. 구현은 항상 이 폴더의 문서를 기준으로 한다.
+Rules for the `specs/` folder that holds work specs. Implementation is always based on the documents in this folder.
 
-## 구성
+## Layout
 
 ```text
 specs/
-  PLAN_TEMPLATE.md              # plan.md 템플릿
-  <YYYY-MM-DD>_<작업>/          # 작업 스펙 폴더
-    plan.md                     # 필수
-    (참고 문서)                  # 선택
+  PLAN_TEMPLATE.md              # plan.md template
+  <YYYY-MM-DD>_<work>/          # spec folder of a work item
+    plan.md                     # required
+    (reference documents)       # optional
 ```
 
-- `specs/PLAN_TEMPLATE.md`가 없으면 `spec` 스킬의 `assets/PLAN_TEMPLATE.md`를 `specs/`에 복사해 쓴다. 복사한 뒤에는 프로젝트에 맞게 고쳐 쓴다.
-- 프로젝트에 API 명세 등 스펙과 함께 관리하는 계약 파일(이하 명세)이 있으면 `specs/`에 두고, 그 작성 규칙은 프로젝트 rules에 둔다.
+- If `specs/PLAN_TEMPLATE.md` does not exist, copy `assets/PLAN_TEMPLATE.md` of the `spec` skill into `specs/`. After copying, adapt it to the project.
+- If the project has contract files managed together with specs, such as an API specification (hereafter the specification), put them in `specs/`; their writing rules go in project rules.
 
-## 스펙 폴더
+## Spec folders
 
-- 이름은 `<YYYY-MM-DD>_<작업>`이다. 날짜는 스펙 작성일이다. `<작업>`은 `git.md`의 브랜치 규칙과 같다.
-- `plan.md`는 필수이며, 작업을 시작할 때 가장 먼저 읽는 문서다. `specs/PLAN_TEMPLATE.md`로 작성한다.
-- 작업에 필요한 참고 문서를 같은 폴더에 더 둘 수 있다. 참고 문서는 `plan.md`의 "참고 문서"에 적는다.
-- 작업이 끝나면 작업 브랜치에서 해당 스펙 폴더를 지운다. 남아 있는 스펙 폴더는 아직 구현하지 않은 작업이다.
+- The name is `<YYYY-MM-DD>_<work>`. The date is the date the spec was written. `<work>` is the same as in the branch rules of `git.md`.
+- `plan.md` is required and is the first document to read when starting work. Write it from `specs/PLAN_TEMPLATE.md`.
+- More reference documents needed for the work may be placed in the same folder. List reference documents under "References" in `plan.md`.
+- When the work is done, delete its spec folder on the work branch. A spec folder that remains is work not implemented yet.
 
-## 작업 단위
+## Work units
 
-- 함께 배포되고 함께 롤백되어야 하는 변경을 하나의 작업으로 묶는다.
-- 예상 변경량이 300줄 안팎이고 관심사가 하나면 하나의 작업이다. 300줄은 판단 기준일 뿐이다. 변경량에서 빼는 파일(생성 코드 등)은 프로젝트 rules를 따른다.
-- 앞 작업의 결과에 의존하는 작업은 스택 작업으로 둔다(`git.md`의 작업 브랜치).
-- `plan.md`의 "수정할 파일"에는 `git.md`의 문서·규칙 변경 대상(README, `docs/`, 에이전트 정의)을 넣지 않는다. 이 파일들은 문서·규칙 변경 절차로 따로 바꾼다.
+- Group changes that must be released together and rolled back together into one work item.
+- If the expected size of change is around 300 lines and there is one concern, it is one work item. 300 lines is only a guide. Which files are excluded from the size (generated code, etc.) follows project rules.
+- Work that depends on the result of earlier work is stacked work (`git.md`, work branches).
+- Do not put the docs and rules change targets of `git.md` (README, `docs/`, agent definitions) in "Files to change" of `plan.md`. Those files are changed separately through the docs and rules change procedure.
 
-## plan.md의 결정 사항
+## Decisions in plan.md
 
-명세에 없어 스펙을 쓰며 정한 값과 동작을 적는다. 왜 그렇게 정했는지 나중에 읽어도 알 수 있어야 한다.
+Write the values and behaviours decided while writing the spec because the specification does not have them. It must be possible to tell later why they were decided that way.
 
-- 결정 사항에는 관리자가 확정한 결정만 쓴다. 결정마다 `(관리자 확정)`을 붙인다.
-- 스펙 작성자는 결정을 직접 정하지 않는다. 정할 값이나 동작이 생기면 스펙 PR을 열기 전에 관리자에게 선택지와 영향을 제시하고 확정받는다.
-- 결정마다 배경(어떤 상황에서 문제가 되는지)과 이유를 쓴다. 다른 선택지가 있었으면 함께 쓴다. 코멘트로 확정했으면 배경에 코멘트 URL을 적는다.
-- "구현 메모"는 확정한 결정과 rules를 어떻게 구현할지만 쓰는 참고 사항이므로 출처를 붙이지 않는다. 구현 메모에 새 결정을 넣지 않는다.
+- Write only decisions the maintainer confirmed. Mark each decision `(confirmed by maintainer)`.
+- The spec writer does not decide on their own. When a value or behaviour needs deciding, present the options and their impact to the maintainer and get it confirmed before opening the spec PR.
+- For each decision, write the background (in what situation it matters) and the reason. If there were other options, write them too. If it was confirmed in a comment, put the comment URL in the background.
+- "Implementation notes" are reference notes only on how to implement confirmed decisions and rules, so they carry no source. Do not put new decisions in implementation notes.
 
 ```markdown
-- 목록은 생성일 내림차순으로 정렬한다. (관리자 확정)
-  - 배경: 목록의 응답 순서가 명세에 없다.
-  - 이유: 순서를 고정해 같은 요청에 같은 응답을 준다.
+- Lists are sorted by creation date, newest first. (confirmed by maintainer)
+  - Background: the specification does not define the order of the list response.
+  - Reason: a fixed order gives the same response to the same request.
 ```

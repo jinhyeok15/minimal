@@ -12,11 +12,18 @@ The implementer needs an implementation order and the tester needs a verificatio
    - `workflow.md`: implementation order, self-checks, size of change
    - `verification-test.md`: the verification test command and writing rules
 2. Replace the `<...>` placeholders for your project. You can add more rules, such as code rules or specification rules.
-3. Edit [.agents/rules/index.md](../../.agents/rules/index.md).
-   - Add rows to the "rules" table with the category `프로젝트` (project).
-   - In "에이전트별 rules" (rules per agent), add the implementation order and code/test rules to the implementer, code/test rules to the reviewer, and the verification test rule to the tester.
-   - If a skill needs the rules, add them to "스킬별 rules" (rules per skill) too.
-4. To load a rule automatically when files under certain paths are handled, put `paths` at the top of the rule. In Claude Code it is copied into `.claude/rules/` and loaded for those paths. Rules that are essential also go in the tables of step 3.
+3. Add a row for each rule to the rules table of [.agents/rules/index.md](../../.agents/rules/index.md) with the scope `Project`.
+4. Add the rule names to `metadata.rules` of the definitions that need them.
+   - `.agents/agents/implementer.md`: the implementation order and code/test rules
+   - `.agents/agents/reviewer.md`: code/test rules
+   - `.agents/agents/tester.md`: the verification test rule
+   - A skill that needs a rule: its `SKILL.md`
+
+   ```yaml
+   metadata:
+     rules: "git.md github.md spec-folder.md workflow.md"
+   ```
+5. To load a rule automatically when files under certain paths are handled, put `paths` at the top of the rule. In Claude Code it is copied into `.claude/rules/` and loaded for those paths. Codex and Gemini CLI do not use `paths`, so rules that are essential also go in `metadata.rules` (step 4).
 
 ```markdown
 ---
@@ -31,7 +38,7 @@ Also add the verification test command to the tool's permission settings so the 
 
 Work needed only by one project, such as starting the local environment or loading data, belongs in a project skill. [examples/project-skills/project-ops/SKILL.md](../../examples/project-skills/project-ops/SKILL.md) is a template that sorts actions into three levels (read, normal, dangerous) to decide whether to run them.
 
-1. Copy the template into `.agents/skills/project-ops/` and fill in the situation table.
+1. Copy the template into `.agents/skills/project-ops/`, fill in the situation table, and list the rules it reads in `metadata.rules`.
 2. Put one supporting file per situation in `references/`. Keep `SKILL.md` at most 500 lines.
 3. If the skill changes the repository, block automatic invocation under `skills` in `adapters/claude/mapping.json` and `adapters/codex/mapping.json`.
 
@@ -39,8 +46,8 @@ Work needed only by one project, such as starting the local environment or loadi
 
 | Add | Source | Also edit |
 |---|---|---|
-| Skill | `.agents/skills/<name>/SKILL.md`. `name` equals the folder name and uses only lowercase letters, digits and `-` | "스킬별 rules" in `index.md`, and `mapping.json` if needed |
-| Agent | `.agents/agents/<name>.md`. Frontmatter has only `name` and `description` | "에이전트별 rules" in `index.md`; tool restrictions go under `agents` in `mapping.json` |
+| Skill | `.agents/skills/<name>/SKILL.md`. `name` equals the folder name and uses only lowercase letters, digits and `-`. List its rules in `metadata.rules` | `mapping.json` if needed |
+| Agent | `.agents/agents/<name>.md`. Frontmatter has only `name`, `description` and `metadata.rules` | Tool restrictions go under `agents` in `mapping.json` |
 | Workflow | `.agents/workflows/<name>.md` | The skill that runs the flow |
 
 - Common definitions never contain tool-only values (tool names, models, substitution syntax such as `$ARGUMENTS`). The validation script rejects them.
@@ -64,6 +71,8 @@ One tool is one adapter. The common definitions do not change.
    - `generate` writes no files; it only returns the paths and contents to create. The same input always gives the same result.
    - `repo.agents`, `repo.skills` and `repo.rules` hold the common definitions. Use the functions in `adapters/base.py` to read and write frontmatter.
    - Tool-only values go in `adapters/<name>/mapping.json`.
+   - Use `adapters.base.with_preamble(agent)` for agent bodies, so the generated file lists the agent's rules.
+   - If the tool needs one setting inside a file the user owns, do not generate the whole file. Define `MERGED` (the paths) and `merge(rel, current)`, which returns the merged content or a problem that tells the user what to add by hand. `.gemini/settings.json` in `adapters/gemini/adapter.py` is an example.
 2. Run `python3 scripts/sync.py`. `sync.py` finds and runs every `adapters/*/adapter.py`. It handles writing files, the manifest and protecting your files.
 3. Do not generate what the tool reads natively. For example, if the tool reads `.agents/skills/` directly, do not copy the skills.
 4. Check with the tool's CLI that it actually reads the files, then add it to the verification table in [chapter 10](10-platforms.md). Never claim support for a feature you have not checked.
@@ -86,13 +95,23 @@ Today the main session acts as the Orchestrator and runs the implementer, tester
 - If you need to keep run state, results or logs, put them in `.runtime/`, which `.gitignore` excludes.
 - No scheduler, database, message queue or MCP server is included. Add them as options when you need them.
 
+## I want to use it without GitHub
+
+The common definitions, sync and validation do not need GitHub. The GitHub way of working is a separate layer you can remove ([chapter 02](02-architecture.md#common-core-and-the-github-workflow)).
+
+1. Delete the GitHub skills: `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`.
+2. Delete the agents tester, reviewer and issuer, the workflows in `.agents/workflows/`, and the rules `github.md` and `issue.md`. Delete `priority.md` too if nothing else lists it.
+3. Remove the deleted names from `index.md`, from `skills` and `agents` in `adapters/claude/mapping.json` and `adapters/codex/mapping.json`, and from `metadata.rules` of the remaining definitions.
+4. The implementer and `write-docs` open PRs with `gh`. Change that step, or delete them too.
+5. Run `python3 scripts/sync.py` and `python3 scripts/validate.py`. Sync deletes the generated files of the removed definitions, and validation reports any name you missed.
+
 ## I want to add a language
 
 1. Add a row to the language table in [.agents/rules/docs.md](../../.agents/rules/docs.md).
 2. Create `README.<code>.md` and `docs/<code>/`, and translate every document under the same file names.
 3. Add the new language to the first line (language switch) of every document.
-4. Add `"<code>": ("<language name>", "README.<code>.md", "docs/<code>")` to `LANGUAGES` in `scripts/validate.py`.
-5. Run `python3 scripts/validate.py` to find missing translations and broken links.
+4. Add `"<code>": ("<language name>", "README.<code>.md", "docs/<code>")` to `LANGUAGES` in `scripts/check_docs.py`.
+5. Run `python3 scripts/check_docs.py` to find missing translations and broken links.
 
 ---
 
