@@ -1,0 +1,23 @@
+{
+  "generator": "scripts/sync.py",
+  "adapter": "claude",
+  "files": {
+    ".claude/agents/implementer.md": "c2f53fbc9c505a01699d8fe794f4c8e1b4843946b338deb4ae09745e2d9f2596",
+    ".claude/agents/issuer.md": "1a1beffc82d20639a9d693de454665b55fb795a854ffb12579b3c3bd82e07c7f",
+    ".claude/agents/reviewer.md": "8816c1213a49c8da20b743b1516a81fec5a61a728ad81602a45f1d22b8d83190",
+    ".claude/agents/tester.md": "1f50d3c72d58d833c2ef60e40cd4a32e9855649ad1f76ac3cf03ed1055b35077",
+    ".claude/rules/docs.md": "1e42a3b2fb168ca28ebd9dec1e42114ffdf6e5c699d7425a7036146b1d44db0b",
+    ".claude/rules/spec-folder.md": "7bee9d423602c15950fe5acf445d8370dcedeaa8c06993e166bf0c1224f21a4e",
+    ".claude/skills/feature-close/SKILL.md": "6c7511c47dc0c0673941a28b45f10adcc978a7457c2f5e1154175e6a18a4403f",
+    ".claude/skills/feature-open/SKILL.md": "db53827769ce2d979c9d873a3853ff3d3cb0485b07c6700df804a4ec53ca0f91",
+    ".claude/skills/github-comments/SKILL.md": "b730a37bb31b644b9f9c7ef6ef6829d1fbde089463224fc8f72c5a209c1db440",
+    ".claude/skills/github-comments/references/issue.md": "e75022f77577b6165cf1dda402a207e1efc97fc327dedda74a3a8bab05d1c6f4",
+    ".claude/skills/github-comments/references/pr.md": "b4b2f4e39c80f58954603ca194af926b8edb8389fca00f81f688e4e47d4690e6",
+    ".claude/skills/github-setup/SKILL.md": "795e5ab8131214795ad2628cdaef46557eff6379bf230f0828fd243e48c2ec4f",
+    ".claude/skills/orchestrate/SKILL.md": "60e5a714d66769a90276f7bd763d77020e94f11f2bbff2610ee0823640fd17ab",
+    ".claude/skills/prepare-spec/SKILL.md": "8b8b578cd097fd5220ce0ea3bc8b0de6d6154053515d01febca9661693190425",
+    ".claude/skills/spec/SKILL.md": "8d195154e306db0c04aa5a66be88a28bd7e8801d6d72e32b7a92a60a28da3bf9",
+    ".claude/skills/spec/assets/PLAN_TEMPLATE.md": "6ba3f0d0f9d0a8ae5e850f6c87978dab636353c50ccbc99c6e358c057fefde09",
+    ".claude/skills/write-docs/SKILL.md": "f8b5d0ba6a9cb075cb16993d073c713d5d6606c165aab783033f0a5eaec556f8"
+  }
+}

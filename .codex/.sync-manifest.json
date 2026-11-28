@@ -1,0 +1,16 @@
+{
+  "generator": "scripts/sync.py",
+  "adapter": "codex",
+  "files": {
+    ".agents/skills/feature-close/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
+    ".agents/skills/feature-open/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
+    ".agents/skills/github-comments/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
+    ".agents/skills/github-setup/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
+    ".agents/skills/orchestrate/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
+    ".agents/skills/spec/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
+    ".codex/agents/implementer.toml": "3a68fea7bd57a92c46e1c3baa233dd0d715ce8fb73329f6fb1c6f8d3b44845a3",
+    ".codex/agents/issuer.toml": "9560927e0cd7252077d73457f5af9601aa6b3498820e6b5b78d11985b1b87e3f",
+    ".codex/agents/reviewer.toml": "6216891fe9ca0001263c62ab1c3c66e809f2fdf15ce37a91392fe425dd31ab93",
+    ".codex/agents/tester.toml": "891d28159f3d6ed4f4686637307b5ed37dc8021865697d2c79b5798fb28547fb"
+  }
+}

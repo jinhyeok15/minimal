@@ -1,0 +1,17 @@
+{
+  "$comment": "Claude Code-only frontmatter merged into generated files. Keys under agents/skills are common definition names. Values are copied as frontmatter fields.",
+  "agents": {
+    "implementer": { "tools": "Read, Write, Edit, Glob, Grep, Bash", "model": "inherit" },
+    "reviewer": { "tools": "Read, Glob, Grep, Bash", "disallowedTools": "Write, Edit", "model": "inherit" },
+    "tester": { "tools": "Read, Glob, Grep, Bash", "disallowedTools": "Write, Edit", "model": "inherit" },
+    "issuer": { "tools": "Read, Glob, Grep, Bash", "disallowedTools": "Write, Edit", "model": "inherit" }
+  },
+  "skills": {
+    "orchestrate": { "disable-model-invocation": true, "argument-hint": "[작업 | all]" },
+    "spec": { "disable-model-invocation": true, "argument-hint": "<feature id 또는 제목> [작업]" },
+    "feature-open": { "disable-model-invocation": true, "argument-hint": "<feature 제목> [목표]" },
+    "feature-close": { "disable-model-invocation": true, "argument-hint": "<feature id 또는 제목>" },
+    "github-comments": { "disable-model-invocation": true, "argument-hint": "<PR 또는 이슈 번호>" },
+    "github-setup": { "disable-model-invocation": true }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth status)",
+      "Bash(git push)",
+      "Bash(gh project list *)",
+      "Bash(gh project view *)",
+      "Bash(gh project field-list *)",
+      "Bash(gh project item-list *)",
+      "Bash(gh project item-add *)",
+      "Bash(python3 scripts/sync.py)",
+      "Bash(python3 scripts/sync.py --check)",
+      "Bash(python3 scripts/validate.py)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(cat .env)",
+      "Bash(* .env)",
+      "Bash(* ./.env)"
+    ]
+  },
+  "hooks": {
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/inject-rules.py"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$comment": "Gemini CLI-only settings. 'settings' is written as .gemini/settings.json (edit it here, not in .gemini/). agents.<name> fields are merged into .gemini/agents/<name>.md frontmatter.",
+  "settings": {
+    "context": {
+      "fileName": ["AGENTS.md"]
+    }
+  },
+  "agents": {}
+}
