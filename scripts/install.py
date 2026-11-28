@@ -11,12 +11,19 @@ Copies the agent definitions and the compatibility layer into <target-dir>:
 
 Rules:
   - An existing file in the target is never overwritten. It is reported as
-    "skip" so you can merge it by hand.
+    "skip" with what to merge by hand.
   - Generated files (listed in the sync manifests) are not copied. After
     copying, the target's own scripts/sync.py generates them, so the target
-    gets its own manifests.
-  - README, docs/, examples/, LICENSE and CI are not copied: they describe this
-    boilerplate, not your project.
+    gets its own manifests. sync.py also adds AGENTS.md to an existing
+    .gemini/settings.json when that is safe, keeping everything else.
+  - Files that only serve this boilerplate are not copied: README, docs/,
+    examples/, LICENSE, CI, this script, scripts/check_docs.py and the
+    boilerplate's documentation rule (.agents/rules/docs.md).
+  - Updating is not automatic. Running this script again copies only files
+    the target does not have yet; compare changed files by hand.
+
+Exit code: the target sync's exit code (0, or 1 when it reports conflicts),
+2 for a bad target.
 """
 from __future__ import annotations
 
@@ -30,7 +37,15 @@ from typing import List, Set
 
 ROOT = Path(__file__).resolve().parent.parent
 INCLUDE = ["AGENTS.md", "CLAUDE.md", ".agents", ".claude/settings.json", ".claude/hooks", "adapters", "scripts"]
+EXCLUDE = {"scripts/install.py", "scripts/check_docs.py", ".agents/rules/docs.md"}
 IGNORE_NAMES = {"__pycache__", ".DS_Store"}
+
+# What to merge by hand when one of these files already exists in the target.
+MERGE_HINTS = {
+    "AGENTS.md": "merge the sections of this AGENTS.md into yours; every skill and agent relies on them",
+    "CLAUDE.md": "add the lines `@AGENTS.md` and `@.agents/rules/git.md` to your CLAUDE.md",
+    ".claude/settings.json": "merge `hooks.SubagentStart` (rule injection for agents) and the `permissions` entries from this file into yours",
+}
 
 
 def generated_paths() -> Set[str]:
@@ -42,7 +57,7 @@ def generated_paths() -> Set[str]:
 
 
 def sources() -> List[Path]:
-    skip = generated_paths()
+    skip = generated_paths() | EXCLUDE
     files: List[Path] = []
     for item in INCLUDE:
         p = ROOT / item
@@ -83,7 +98,8 @@ def main(argv=None) -> int:
     for c in copied:
         print(f"copy   {c}")
     for s in skipped:
-        print(f"skip   {s} (exists; merge by hand)")
+        hint = MERGE_HINTS.get(s, f"compare it with {ROOT / s} and merge by hand")
+        print(f"skip   {s} (exists; {hint})")
     print(f"{len(copied)} copied, {len(skipped)} skipped{' (dry run)' if args.dry_run else ''}")
 
     if args.dry_run:

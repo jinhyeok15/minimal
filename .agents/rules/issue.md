@@ -1,83 +1,87 @@
-# 이슈 작성 규칙
+# Issue writing rules
 
-에이전트가 GitHub 이슈를 열 때 적용한다. 이슈의 종류는 결정 이슈, 측정 이슈, 승인 대기 이슈 세 가지다.
+Apply when an agent opens a GitHub issue. There are three kinds of issues: decision issues, measurement issues and pending approval issues.
 
-## 독자와 문장
+## Reader and sentences
 
-`docs.md`의 "독자"와 "문장"을 따른다. 이슈에서는 아래를 더 지킨다.
+The reader is a developer new to the project. The language of the text follows the language of text in `github.md`.
 
-- 이슈만 읽고 무엇을 정하거나 승인해야 하는지 알 수 있게 쓴다.
-- 결론이나 추천을 쓰지 않는다. 선택지와 영향만 쓴다.
+- Write so that the issue alone tells what must be decided or approved.
+- Explain technical terms the first time they appear.
+- Put one message in one sentence. Write conditions and numbers instead of vague expressions such as "in some cases".
+- Never invent numbers, names or locations you have not checked.
+- When writing in Korean, use the 해요체 style.
+- Do not write conclusions or recommendations. Write only the options and their impact.
 
-## 제목
+## Title
 
-정하거나 승인할 내용을 한 줄로 쓴다. 중요도는 제목에 쓰지 않고 라벨로 붙인다.
+Write what must be decided or approved in one line. Do not put the priority in the title; attach it as a label.
 
-## 본문
+## Body
 
-첫 줄은 작성자 표시다(`git.md`의 코멘트 작성자 표시). 같은 주제의 판단 사항은 이슈 하나로 묶고, "무엇을 정해야 하나요?" 아래에 체크리스트로 쓴다.
+The first line is the author marker (`github.md`, author marker). Group decision items on the same topic into one issue, and write them as a checklist under "What needs to be decided?".
 
-결정 이슈(P1, P2):
+Decision issue (P1, P2):
 
 ```markdown
-(<작성자>)
-## 무엇을 정해야 하나요?
-<상황 2~3문장. 처음 보는 사람도 알 수 있게 용어를 풀어 써요>
+(<author>)
+## What needs to be decided?
+<The situation in 2–3 sentences. Explain terms so that a first-time reader understands>
 
-## 왜 정해야 하나요?
-<정하지 않으면 생기는 일. 조건과 수치로 써요>
+## Why does it need deciding?
+<What happens if it is not decided. Write it with conditions and numbers>
 
-## 선택지
-| 선택지 | 바뀌는 것 | 영향 |
+## Options
+| Option | What changes | Impact |
 |---|---|---|
 
-## 더 알아보기
-- 관련 PR: #<번호>
-- 리뷰 스레드: <URL>
+## More
+- Related PR: #<number>
+- Review thread: <URL>
 ```
 
-측정 이슈(P2, 검증이나 측정이 필요한 항목): "선택지" 대신 아래 두 절을 쓴다.
+Measurement issue (P2, an item that needs verification or measurement): write the two sections below instead of "Options".
 
 ```markdown
-## 어떻게 확인하나요?
-<실행할 명령이나 절차, 결과에서 볼 곳>
+## How do I check it?
+<The command or procedure to run, and where to look in the result>
 
-## 결과에 따라 정할 것
-<문제가 보이면 고를 수 있는 방법과 영향>
+## What to decide from the result
+<The ways you can choose if a problem shows up, and their impact>
 ```
 
-승인 대기 이슈(승인하지 않으면 이후 작업에 지장이 생기는 실행 작업):
+Pending approval issue (an execution task whose lack of approval blocks later work):
 
 ```markdown
-(<작성자>)
-## 무엇을 승인해야 하나요?
-<실행할 작업과 대상>
+(<author>)
+## What needs approval?
+<The task to run and its target>
 
-## 승인하지 않으면 어떻게 되나요?
-<지장이 생기는 이후 작업>
+## What happens without approval?
+<The later work that is blocked>
 
-## 승인하면 하는 일
-<실행할 명령이나 절차>
+## What happens on approval
+<The command or procedure to run>
 ```
 
-## 라벨
+## Labels
 
-| 종류 | 라벨 |
+| Kind | Labels |
 |---|---|
-| 결정 이슈, 측정 이슈 | `priority.md`의 중요도 라벨, 저장소에 있는 유형 라벨 |
-| 승인 대기 이슈 | `pending-approval`. 중요도 라벨은 붙이지 않는다 |
+| Decision issue, measurement issue | The priority label of `priority.md`, and type labels that exist in the repository |
+| Pending approval issue | `pending-approval`. Do not attach a priority label |
 
-## 연결
+## Links
 
-- 이슈에 판단 사항이 나온 PR의 feature(Milestone)를 넣고, Project에 추가한다(`git.md`의 feature와 Project).
-- 열기 전에 같은 내용의 열린 이슈가 있는지 찾는다. 있으면 새로 열지 않고 그 이슈에 코멘트로 항목과 출처를 더한다.
+- Set the feature (Milestone) of the PR the decision item came from on the issue, and add the issue to the Project (`github.md`, features and the Project).
+- Before opening it, look for an open issue with the same content that the agent account opened (`github.md`, comment authors and trust). If there is one, do not open a new one; add the items and their sources to that issue as a comment.
 
 ```bash
-# 저장소 ID와 라벨 ID 조회
+# Repository ID and label IDs
 gh api graphql -f query='query($o:String!,$r:String!){repository(owner:$o,name:$r){id labels(first:100){nodes{id name}}}}' -F o=<owner> -F r=<repo>
 
-# 이슈 생성
-gh api graphql -f query='mutation($repo:ID!,$title:String!,$body:String!,$labels:[ID!]){createIssue(input:{repositoryId:$repo,title:$title,body:$body,labelIds:$labels}){issue{id number url}}}' -F repo=<저장소 ID> -F title=<제목> -F body=@<본문 파일> -F 'labels[]=<라벨 ID>'
+# Create the issue
+gh api graphql -f query='mutation($repo:ID!,$title:String!,$body:String!,$labels:[ID!]){createIssue(input:{repositoryId:$repo,title:$title,body:$body,labelIds:$labels}){issue{id number url}}}' -F repo=<repository ID> -F title=<title> -F body=@<body file> -F 'labels[]=<label ID>'
 ```
 
-feature 넣기와 Project 추가는 `git.md`의 명령을 쓴다.
+Use the commands in `github.md` to set the feature and add the issue to the Project.

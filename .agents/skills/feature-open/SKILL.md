@@ -1,36 +1,38 @@
 ---
 name: feature-open
-description: 작업 묶음(feature)을 저장소의 Milestone으로 만들고, 다른 스킬에 넘길 feature 제목과 id(Milestone 번호)를 보고한다. 관리자가 직접 실행할 때만 쓴다. 인자는 <feature 제목> [목표]이다.
+description: Creates a bundle of work (feature) as a repository Milestone and reports the feature title and id (Milestone number) to pass to other skills. Use only when the maintainer runs it directly. The arguments are <feature title> [goal].
+metadata:
+  rules: "github.md"
 ---
 
-# feature 만들기
+# Creating a feature
 
-호출 인자: `<feature 제목> [목표]`
+Arguments: `<feature title> [goal]`
 
-feature 하나를 만든다. feature는 저장소의 Milestone 하나다(`git.md`의 feature와 Project). 스펙, 브랜치, PR, 이슈는 만들지 않는다.
+Creates one feature. A feature is one Milestone of the repository (`github.md`, features and the Project). Does not create specs, branches, PRs or issues.
 
-시작할 때 `.agents/rules/index.md`를 읽고, "스킬별 rules"의 `feature-open` 행에 적힌 rules를 읽는다. 행이 없거나 적힌 파일이 없으면 이 문서의 절차만 따른다.
+When you start, read the rules (in `.agents/rules/`) listed in `metadata.rules` of this skill's frontmatter (`.agents/skills/feature-open/SKILL.md`). If no rules are listed or a listed file does not exist, follow only the procedure in this document.
 
-## 1. 입력 확인
+## 1. Check the input
 
-- feature 제목이 없으면 멈추고 관리자에게 요청한다.
-- 목표는 선택이다. 받으면 Milestone 설명에 넣는다.
+- If there is no feature title, stop and ask the maintainer for it.
+- The goal is optional. If received, put it in the Milestone description.
 
-## 2. 같은 제목 확인
+## 2. Check for the same title
 
-`git.md`의 feature 목록 명령으로 조회한다. 닫힌 Milestone도 포함한다.
+Look it up with the feature list command of `github.md`. Include closed Milestones.
 
-- 같은 제목의 feature가 있으면 만들지 않고, 그 feature의 제목, id, 상태를 보고하고 끝낸다.
+- If a feature with the same title exists, do not create one; report that feature's title, id and state, and finish.
 
-## 3. 만들기
+## 3. Create it
 
 ```bash
-gh api --method POST repos/<owner>/<repo>/milestones -f title=<feature 제목> -f description=<목표 또는 빈 문자열> --jq '{number, title, html_url}'
+gh api --method POST repos/<owner>/<repo>/milestones -f title=<feature title> -f description=<goal or empty string> --jq '{number, title, html_url}'
 ```
 
-마감일(`due_on`)은 넣지 않는다.
+Do not set a due date (`due_on`).
 
-## 4. 보고
+## 4. Report
 
-- feature 제목, id(Milestone 번호), Milestone URL
-- 다음 단계: `/spec <feature id 또는 제목> [작업]`
+- Feature title, id (Milestone number), Milestone URL
+- Next step: `/spec <feature id or title> [work]`

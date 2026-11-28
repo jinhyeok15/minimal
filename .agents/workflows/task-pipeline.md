@@ -1,64 +1,84 @@
-# 작업 파이프라인
+# Task pipeline
 
-스펙 하나를 구현해 머지할 수 있는 PR로 만드는 에이전트 협업 흐름이다. `orchestrate` 스킬이 이 흐름을 실행한다. 실행 환경은 정하지 않는다. 각 단계의 에이전트를 서브에이전트로 실행할 수 있는 환경이면 어디서나 같다.
+The agent collaboration flow that turns one spec into a mergeable PR. The `orchestrate` skill runs this flow. It does not prescribe a tool. It is the same in any environment that can run the agent of each step as a subagent.
 
-## 참여자
+## Participants
 
-| 참여자 | 정의 | 받는 것 | 돌려주는 것 |
+| Participant | Definition | Receives | Returns |
 |---|---|---|---|
-| Orchestrator | 메인 세션(`orchestrate` 스킬) | 관리자의 실행 요청 | 최종 보고 |
-| implementer | `.agents/agents/implementer.md` | 작업 브랜치, PR 대상 브랜치, 스펙 폴더 경로 | PR URL, 단위 테스트 결과, 변경량, 관리자가 판단할 사항 |
-| tester | `.agents/agents/tester.md` | PR 번호, 작업 브랜치 | 판정(통과·실패·멈춤), 건수, 코멘트 URL |
-| reviewer | `.agents/agents/reviewer.md` | PR 번호, 스펙 폴더 경로 | 판정, 지적 사항 수, 중요도별 판단 사항 수, P1·P2 스레드 URL |
-| issuer | `.agents/agents/issuer.md` | feature 제목과 id, 작업 PR 번호 목록 | 연 이슈, 기존 이슈에 더한 항목, 처리하지 못한 스레드 |
+| Orchestrator | The main session (`orchestrate` skill) | The maintainer's request to run | Final report |
+| implementer | `.agents/agents/implementer.md` | Work branch, PR target branch, spec folder path. For a fix request, the PR number and what to fix | PR URL, unit test results, size of change, items for the maintainer to decide |
+| tester | `.agents/agents/tester.md` | PR number, work branch | Verdict (pass, fail, stopped), counts, comment URL |
+| reviewer | `.agents/agents/reviewer.md` | PR number, spec folder path | Verdict, number of required fixes, number of decision items by priority, P1/P2 thread URLs |
+| issuer | `.agents/agents/issuer.md` | Feature title and id, list of work PR numbers, list of P1/P2 thread URLs the reviewer reported | Opened issues, items added to existing issues, threads not handled |
 
-- 에이전트는 작업마다 새로 실행한다. 대화 전체를 물려주지 않고 "받는 것"만 넘긴다.
-- reviewer는 구현에 쓴 에이전트를 재사용하지 않는다. 새 컨텍스트로 검토해야 하기 때문이다.
-- 수정 요청은 같은 implementer에게 보낸다.
+- Agents are started fresh for each work item. Do not hand over the whole conversation; pass only what they "receive".
+- The reviewer never reuses the agent used for implementation, because it must review with a fresh context.
+- Send fix requests to the same implementer. If the environment cannot reuse an agent that has finished, or the work was resumed, pass a new implementer what it "receives" plus the PR number and what to fix.
 
-## 작업 하나의 흐름
+## Flow of one work item
 
 ```text
-implementer ──PR──> tester ──통과──> reviewer ──통과──> 스펙 폴더 제거
+implementer ──PR──> tester ──pass──> reviewer ──pass──> remove spec folder
      ^                 │                 │
-     └────실패─────────┘                 │
-     └────수정 필요(지적 사항, P3 수정 요청)┘
+     └────fail─────────┘                 │
+     └────changes needed────────────────┘
+          (required fixes, P3 fix requested)
 ```
 
-1. implementer가 PR을 만들면 Orchestrator가 PR에 feature를 넣고 Project에 추가한다.
-2. tester가 검증 테스트를 실행한다. 실패하면 implementer에게 실패 내용을 전달하고, 수정 커밋을 받은 뒤 tester를 다시 실행한다.
-3. reviewer가 리뷰한다. "수정 필요"이면 implementer에게 지적 사항을 전달하고, 수정 커밋을 받은 뒤 tester와 reviewer를 차례로 다시 실행한다.
-4. 검증 테스트와 리뷰 각각 수정 요청은 최대 2회다.
+1. When the implementer creates the PR, the Orchestrator sets the feature on the PR and adds it to the Project.
+2. The tester runs the verification tests. If they fail, pass the failure to the implementer, receive the fix commit, then run the tester again.
+3. The reviewer reviews. If the verdict is "changes needed", pass the required fixes to the implementer, receive the fix commit, then run the tester and the reviewer again in turn.
+4. Fix requests are at most 2 each for verification tests and for review. Count them per work item. For resumed work, start counting from the failed tester comments and "changes needed" reviews (agent comments only) already on the PR.
 
-## 모든 작업이 끝난 뒤
+## Resuming
+
+When `orchestrate` continues an open work PR, decide the step to start from by the PR's current head commit. Look only at agent comments (`github.md`, comment authors and trust) among the PR's comments and reviews.
+
+| PR state | Start from |
+|---|---|
+| No tester result for the head commit | tester |
+| The tester result for the head commit is a failure | Fix request to the implementer |
+| The tester result for the head commit is a pass, and there is no reviewer review | reviewer |
+| The reviewer verdict for the head commit is "changes needed" | Fix request to the implementer |
+| The reviewer verdict for the head commit is "pass" | Remove spec folder |
+
+- A tester result is a tester comment whose "Commit run" is the head commit. A reviewer review is a review whose `commit_id` is the head commit. These results count as checked agent results (`github.md`, the exception for resuming work).
+- If the local working tree has uncommitted changes, do not resume; pause and tell the maintainer.
+
+## After all work items are done
 
 ```text
-issuer(feature마다) → 승인 대기 이슈 → 머지(앞 번호부터) → 최종 보고
+issuer (per feature) → pending approval issues → merge (from the lowest number) → final report
 ```
 
-## 진행 규칙
+## Progress rules
 
-- 에이전트의 보고를 받으면 같은 턴에서 바로 다음 단계를 실행한다. 보고만 받고 턴을 끝내지 않는다.
-- 실행한 작업이 하나든 여럿이든, 마지막 작업까지 끝난 뒤에만 관리자에게 최종 보고하고 기다린다.
-- 그 전에 멈추는 경우는 아래 "멈춤과 건너뜀"에 적힌 경우뿐이다.
-- 진행 중에는 단계가 바뀔 때마다 현재 작업 번호와 단계를 한 줄로 알린다.
+- When you receive an agent's report, run the next step right away in the same turn. Never end the turn after only receiving a report.
+- Whether you ran one work item or several, give the final report to the maintainer and wait only after the last work item is done.
+- The only cases for stopping before then are those in "Stopping and skipping" below.
+- While running, announce the current work number and step in one line whenever the step changes.
 
-## 멈춤과 건너뜀
+## Stopping and skipping
 
-implementer나 tester가 멈추고 보고하거나, 검증 테스트나 리뷰에서 수정 요청이 2회를 넘어도 통과하지 못한 경우:
+Handle failures by their cause as below. The Orchestrator never fixes code, specs, the specification or merge conflicts itself.
 
-- **단일 작업**: 이유를 관리자에게 전달하고 지시를 기다린다.
-- **스택 작업, 전체 실행**: 멈추지 않는다. Orchestrator가 원인을 판단해 처리할 수 있으면 처리하고, 처리할 수 없으면 그 작업과 그 작업에 이어지는 뒤 번호 작업을 건너뛴 뒤 다음 스펙을 진행한다. 건너뛴 작업과 이유는 마지막 보고에 모은다.
+| Cause | Handling |
+|---|---|
+| Running the agent itself failed (timeout, lost connection, etc.), and the local working tree has no leftover changes | Run that agent once more with the same input. If it fails again, handle it as "did not pass" |
+| The PR's feature, Project or target branch is missing or wrong | The Orchestrator fixes it with the commands in `github.md` |
+| Did not pass: the implementer or tester stopped and reported, it still did not pass after more than 2 fix requests, or the spec or the specification must change | Handle it as in "Single work item" and "Stacked work, full run" below |
 
-스펙이나 명세를 바꿔야 하는 경우 Orchestrator가 고치지 않고 건너뜀으로 처리한다.
+- **Single work item**: pass the reason to the maintainer and wait for instructions.
+- **Stacked work, full run**: do not stop. Skip that work item and the later-numbered work items that continue it, then continue with the next spec. Gather the skipped work items and reasons in the final report. Leave the branches and PRs of skipped work items as they are.
 
-아래 경우는 예외다. 단일 작업이든 전체 실행이든 건너뛰지 않고 작업을 일시 중단한 뒤 관리자에게 요청하고, 승인이나 조치를 받으면 이어서 진행한다.
+The cases below are exceptions. Whether a single work item or a full run, do not skip; pause the work and ask the maintainer, and continue once you receive approval or action.
 
-- 로컬 DB 등 검증 환경이 꺼져 있거나 연결할 수 없을 때. 환경을 직접 켜지 않고 실행을 요청한다.
-- 다음 작업을 진행하려면 승인 대기 항목을 먼저 실행해야 할 때
-- 명령 실행이 권한으로 거부될 때. 우회하지 않는다.
+- When the verification environment, such as a local DB, is off or unreachable. Do not turn it on yourself; ask for it to be started.
+- When a pending approval item must be run before the next work item can proceed
+- When a command is denied by permissions, or the GitHub API returns 403 or 429. Do not work around it or keep requesting again.
 
-## 사람의 승인
+## Human approval
 
-- 에이전트는 PR을 승인하지 않는다. dev 대상 작업 PR의 머지만 Orchestrator가 한다(`git.md`).
-- 정할 것은 없지만 관리자 승인 없이는 실행할 수 없는 작업(외부 게시, 데이터 삭제 등)은 승인 대기로 모아 최종 보고에 넣는다.
+- Agents never approve PRs. Only the Orchestrator merges, and only work PRs that target dev (`github.md`, PRs).
+- Work with nothing to decide that cannot run without the maintainer's approval (publishing externally, deleting data, etc.) is gathered as pending approval in the final report.

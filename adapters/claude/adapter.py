@@ -1,7 +1,9 @@
 """Claude Code adapter.
 
 Generates:
-  .claude/agents/<name>.md          from .agents/agents/<name>.md
+  .claude/agents/<name>.md          from .agents/agents/<name>.md, with a "Rules"
+                                    section built from metadata.rules (the
+                                    SubagentStart hook also injects their text)
   .claude/skills/<name>/...         from .agents/skills/<name>/ (SKILL.md + resources)
   .claude/rules/<name>.md           from .agents/rules/<name>.md, only rules with `paths`
 
@@ -16,7 +18,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict
 
-from adapters.base import GENERATED_NOTE, Repo, dump_frontmatter, load_mapping
+from adapters.base import GENERATED_NOTE, Repo, dump_frontmatter, load_mapping, with_preamble
 
 NAME = "claude"
 MANIFEST = ".claude/.sync-manifest.json"
@@ -41,7 +43,7 @@ def generate(repo: Repo) -> Dict[str, bytes]:
     for a in repo.agents:
         meta = {"name": a.name, "description": a.meta.get("description", "")}
         meta.update(agent_map.get(a.name, {}))
-        out[f".claude/agents/{a.name}.md"] = _md(meta, a.path, a.body)
+        out[f".claude/agents/{a.name}.md"] = _md(meta, a.path, with_preamble(a))
 
     for s in repo.skills:
         meta = dict(s.meta)
@@ -55,7 +57,7 @@ def generate(repo: Repo) -> Dict[str, bytes]:
     for r in repo.rules:
         paths = r.meta.get("paths")
         if not paths:
-            continue  # loaded through index.md / hooks / CLAUDE.md instead
+            continue  # read through metadata.rules, the hook or CLAUDE.md instead
         out[f".claude/rules/{Path(r.path).name}"] = _md({"paths": paths}, r.path, r.body)
 
     return out

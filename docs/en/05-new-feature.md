@@ -21,7 +21,7 @@ Skip this step when adding work to an existing feature.
 3. The AI shows a table with each work item's name, branch type, branch origin, target, spec changes and open questions.
 4. Answer the open questions and confirm the work list.
 
-No files or branches are created in this step. The criteria for splitting work are in [the work unit section of spec-folder.md](../../.agents/rules/spec-folder.md#작업-단위). Changes that must be released and rolled back together form one work item, with about 300 lines as a guide.
+No files or branches are created in this step. The criteria for splitting work are in [the work unit section of spec-folder.md](../../.agents/rules/spec-folder.md#work-units). Changes that must be released and rolled back together form one work item, with about 300 lines as a guide.
 
 ## 3. Create the specs
 
@@ -34,7 +34,7 @@ Run `spec <feature id or title>`. For each work item the AI creates the followin
 
 `plan.md` is written from `specs/PLAN_TEMPLATE.md`. If that file does not exist, the AI copies [assets/PLAN_TEMPLATE.md](../../.agents/skills/spec/assets/PLAN_TEMPLATE.md) of the `spec` skill into `specs/`.
 
-If a value or behaviour needs deciding while writing the spec, the AI stops and shows the options. Only decisions you made go into "결정 사항" (decisions) of `plan.md`, marked `(관리자 확정)` (confirmed by the maintainer). Check the decisions and spec changes in the spec PR, then merge it.
+If a value or behaviour needs deciding while writing the spec, the AI stops and shows the options. Only decisions you made go into "Decisions" of `plan.md`, marked `(confirmed by maintainer)`. Check the decisions and spec changes in the spec PR, then merge it.
 
 ## 4. Hand over the implementation
 
@@ -65,7 +65,7 @@ When all work items are done, it continues like this.
 → report
 ```
 
-- If a test fails or the review verdict is "수정 필요" (changes needed), the implementer fixes it, up to two times.
+- If a test fails or the review verdict is "changes needed", the implementer fixes it, up to two times.
 - At the end it reports merged PRs, new issues, the number of PRs with AI decisions, and pending approvals.
 - When running several work items, it reports once at the end. Work items it could not finish are skipped, with reasons.
 

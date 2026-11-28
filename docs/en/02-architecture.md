@@ -12,7 +12,7 @@ This boilerplate separates agent definitions from the tools that run them. What 
 ├── CLAUDE.md            Entry point for Claude Code. Imports AGENTS.md
 ├── .agents/             Common definitions (single source of truth)
 │   ├── agents/          Roles, responsibilities and constraints of agents
-│   ├── rules/           Rules. index.md decides who reads what
+│   ├── rules/           Rules. index.md lists them
 │   ├── skills/          Skills (Agent Skills specification)
 │   └── workflows/       Flows that chain several skills and agents
 ├── .claude/             Claude Code compatibility layer
@@ -30,12 +30,13 @@ This boilerplate separates agent definitions from the tools that run them. What 
 |---|---|---|---|
 | Instructions | `AGENTS.md` | Markdown | [AGENTS.md](https://agents.md/) |
 | Skills | `.agents/skills/<name>/SKILL.md` | Markdown + YAML frontmatter | [Agent Skills](https://agentskills.io/specification) |
-| Agents | `.agents/agents/<name>.md` | Markdown + YAML frontmatter (`name`, `description`) | Defined by this boilerplate |
+| Agents | `.agents/agents/<name>.md` | Markdown + YAML frontmatter (`name`, `description`, `metadata.rules`) | Defined by this boilerplate |
 | Rules | `.agents/rules/<name>.md` | Markdown. Optional `paths` frontmatter | Defined by this boilerplate |
 | Workflows | `.agents/workflows/<name>.md` | Markdown | Defined by this boilerplate |
 
 - Common definitions never contain values for a specific model or tool. Values such as tool restrictions, models and blocking automatic invocation live in `adapters/<tool>/mapping.json`.
 - A repeatable single procedure is a skill; a flow that chains several tasks and agents is a workflow. For example, the `orchestrate` skill owns the repository procedure, while the `task-pipeline` workflow defines the collaboration order implementer → tester → reviewer.
+- Which rules a skill or agent reads is written in `metadata.rules` of its own frontmatter, as a string of rule file names separated by spaces (for example `"git.md spec-folder.md"`). Agent Skills allows `metadata` with string values, so skills stay within the specification.
 - Rules do not repeat `AGENTS.md`. `AGENTS.md` holds the constraints that always apply; rules are the criteria read for each task.
 
 ## Three kinds of files
@@ -43,8 +44,8 @@ This boilerplate separates agent definitions from the tools that run them. What 
 | Kind | Examples | Who edits them |
 |---|---|---|
 | Source | `AGENTS.md`, `.agents/**`, `adapters/*/mapping.json` | You |
-| Hand-written tool settings | `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/` | You |
-| Generated files | `.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/settings.json`, `.gemini/agents/` | `scripts/sync.py` |
+| Hand-written tool settings | `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json` | You. Sync only adds `AGENTS.md` to `context.fileName` of `.gemini/settings.json` |
+| Generated files | `.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/agents/` | `scripts/sync.py` |
 
 Each generated file starts with its source path and a "do not edit" note. The sync script records the files it creates, with their hashes, in a manifest (`.<tool>/.sync-manifest.json`), and never overwrites files that are not in the record or that were edited by hand ([chapter 11](11-sync.md)).
 
@@ -58,7 +59,7 @@ This boilerplate was built by splitting up a Claude Code setup (`.claude/`, `AGE
 | Provider-specific | Agents' `tools` and `model`, skills' `disable-model-invocation` and `argument-hint`, permissions and hooks in `settings.json` | Split into `adapters/claude/mapping.json` and `.claude/` |
 | Project-specific | Language, database and API spec rules, the local database skill, project data | Not taken. Only the shape of rules and skills is kept as templates in `examples/` |
 | Runtime | Conversation history, connection secrets | Not taken. If you need run state, keep it in `.runtime/`, which Git ignores |
-| Redundant | Rule lists repeated as hook arguments per agent, the one-line import in `.claude/CLAUDE.md` | Merged into the single "에이전트별 rules" (rules per agent) table in `index.md`. The import moved to the root `CLAUDE.md` |
+| Redundant | Rule lists repeated as hook arguments per agent, the one-line import in `.claude/CLAUDE.md` | Merged into `metadata.rules` of each definition. The import moved to the root `CLAUDE.md` |
 
 ## How each tool reads the common definitions
 
@@ -67,9 +68,20 @@ This boilerplate was built by splitting up a Claude Code setup (`.claude/`, `AGE
 | `AGENTS.md` | `@AGENTS.md` in `CLAUDE.md` | Read directly | `context.fileName` in `.gemini/settings.json` |
 | Skills | Generated into `.claude/skills/` | Reads `.agents/skills/` directly | Reads `.agents/skills/` directly |
 | Agents | Generated into `.claude/agents/*.md` | Generated into `.codex/agents/*.toml` | Generated into `.gemini/agents/*.md` |
-| Rules | Generated into `.claude/rules/` when they have `paths`. A hook injects them into agents | Skills and agents read them via `index.md` | Skills and agents read them via `index.md` |
+| Rules | Generated into `.claude/rules/` when they have `paths`. A hook injects agents' rules | Skills and agents read the rules in `metadata.rules` | Skills and agents read the rules in `metadata.rules` |
 
 Details and verification results per tool are in [chapter 10](10-platforms.md).
+
+## Common core and the GitHub workflow
+
+The boilerplate has two layers.
+
+| Layer | What it contains | Needs GitHub |
+|---|---|---|
+| Common core | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, the adapters, `sync.py`, `validate.py` | No |
+| GitHub workflow | `github.md`, `issue.md`, the skills `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`, the agents tester, reviewer, issuer, and the workflows | Yes (`gh`, PRs, issues, Milestones, Projects) |
+
+GitHub rules are read only by the skills and agents that list them in `metadata.rules`. To use only the common core, see [chapter 12](12-extending.md#i-want-to-use-it-without-github).
 
 ---
 

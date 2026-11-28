@@ -2,10 +2,9 @@
   "generator": "scripts/sync.py",
   "adapter": "gemini",
   "files": {
-    ".gemini/agents/implementer.md": "5d2a129ec70a49eb769b68b1dd1deab398d94785a3ac65a546a5a0474a21592d",
-    ".gemini/agents/issuer.md": "c52f301a6ff4a1933efcdeaaa64055fe6edc4be7ad744f45e3bf6d430384f1b1",
-    ".gemini/agents/reviewer.md": "94434d6fc4a3925f49d711eb83b95e381dc67ba95ffca513f3ecc1e747eb18d7",
-    ".gemini/agents/tester.md": "65bba98f760ea6c6eae29234eb0948a7e5a9762e416ed3c685afaf1cdc32b913",
-    ".gemini/settings.json": "7b8b6ffcbc620569ad9c0df7dc278d3e41c5dafb9065a8578827241defd4e886"
+    ".gemini/agents/implementer.md": "1208974b8e212e12e35c46e796f2a3643250067bae54f4a961c8926b3f782f51",
+    ".gemini/agents/issuer.md": "60f8262be42651eb1d2f78594ea8a85f1cd3a4acfe5e03330a6278c819346ffd",
+    ".gemini/agents/reviewer.md": "3913e2bfbde95638047a5f0803cc7de44b6c0b4ce55505a78373b5f12915d9ce",
+    ".gemini/agents/tester.md": "27ba0c2888810809ebbfc5cf17e1478f51cae2125ba55f7ca7d76876db41c462"
   }
 }

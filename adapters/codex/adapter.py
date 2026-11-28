@@ -9,6 +9,9 @@ Generates:
 
 Custom agent fields (name, description, developer_instructions; optional
 model, model_reasoning_effort) follow the Codex subagents documentation.
+developer_instructions is the agent body with a "Rules" section built from
+metadata.rules. sandbox_mode is not generated: a read-only sandbox would also
+block the gh and test commands these agents need (see docs/*/10-platforms.md).
 `agents/openai.yaml` is the Codex location for per-skill policy
 (`policy.allow_implicit_invocation`). The `agents/` folder is reserved for
 provider metadata and is never copied to other providers.
@@ -19,7 +22,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict
 
-from adapters.base import GENERATED_NOTE, Repo, load_mapping
+from adapters.base import GENERATED_NOTE, Repo, load_mapping, with_preamble
 
 NAME = "codex"
 MANIFEST = ".codex/.sync-manifest.json"
@@ -64,7 +67,7 @@ def generate(repo: Repo) -> Dict[str, bytes]:
         for k in _AGENT_FIELDS:
             if k in agent_map.get(a.name, {}):
                 lines.append(f"{k} = {_toml_value(agent_map[a.name][k])}")
-        lines.append(f"developer_instructions = {_toml_multiline(a.body.strip())}")
+        lines.append(f"developer_instructions = {_toml_multiline(with_preamble(a).strip())}")
         out[f".codex/agents/{a.name}.toml"] = ("\n".join(lines) + "\n").encode("utf-8")
 
     skills = {s.name: s for s in repo.skills}

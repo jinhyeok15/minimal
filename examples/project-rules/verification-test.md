@@ -1,28 +1,28 @@
 ---
 paths:
-  - "<검증 테스트 디렉터리>/**"
+  - "<verification test directory>/**"
 ---
 
-# 검증 테스트 규칙
+# Verification test rules
 
-> 예시 템플릿이다. `.agents/rules/`로 복사한 뒤 `<...>`를 프로젝트에 맞게 바꾸고, `index.md`의 "rules" 표와 implementer, reviewer, tester 행에 더한다.
+> An example template. Copy it into `.agents/rules/`, replace `<...>` for your project, and add it to the rules table of `index.md` and to `metadata.rules` of the implementer, reviewer and tester definitions.
 
-검증 테스트는 실제 실행 환경(로컬 DB, 에뮬레이터 등)에 연결해 외부에서 보이는 동작을 끝까지 검증한다. PR을 검토할 때 검증 테스트만 읽어도 어떤 입력에 어떤 결과를 주는지 알 수 있게 쓴다.
+Verification tests connect to a real runtime environment (a local DB, an emulator, etc.) and verify externally visible behaviour end to end. Write them so that, when reviewing a PR, the verification tests alone show which input gives which result.
 
-## 실행
+## Running
 
 ```bash
-<검증 테스트 명령>
+<verification test command>
 ```
 
-- tester는 이 명령을 그대로 단독으로 실행한다. 실행 환경의 권한 설정(allow)에 같은 명령을 넣어 확인 없이 실행되게 한다.
-- 실패한 테스트만 다시 실행하려면 `<테스트 이름 지정 옵션>`을 붙인다.
-- 실행 전에 `<실행 환경>`이 켜져 있고 필요한 데이터가 준비되어 있어야 한다. 연결할 수 없으면 테스트는 건너뛰지 않고 실패한다.
-- 접속 정보는 `<비밀 값 위치>`에서 테스트가 직접 읽는다. 셸에서 비밀 값을 출력하지 않는다.
-- CI에서 실행하지 않으면 그렇게 적는다. 작업마다 tester가 로컬에서 실행하고 결과를 PR에 남긴다.
+- The tester runs this command as is, on its own. Put the same command in the tool's permission settings (allow) so it runs without a prompt.
+- To rerun only failed tests, add `<option that selects test names>`.
+- Before running, `<runtime environment>` must be on and the needed data prepared. If it cannot connect, a test fails instead of being skipped.
+- Tests read connection details from `<location of secret values>` themselves. Never print secret values in the shell.
+- If they do not run in CI, say so. The tester runs them locally for every work item and leaves the result on the PR.
 
-## 작성 규칙
+## Writing rules
 
-- 테스트 하나는 상황 하나만 검증한다.
-- 모든 테스트 바로 위에 `상황:`, `검증:`, `입력:`, `결과:` 네 줄을 쓴다. 내부 구현 이름은 쓰지 않고, 명세의 이름과 값으로 쓴다.
-- 테스트가 데이터를 만들어야 하면 되돌릴 수 있게 만든다(트랜잭션 롤백 등). 준비된 데이터를 바꾸지 않는다.
+- One test verifies only one situation.
+- Directly above every test, write four lines: `Situation:`, `Verifies:`, `Input:`, `Result:`. Do not write internal implementation names; write the names and values of the specification.
+- If a test must create data, create it so it can be reverted (transaction rollback, etc.). Never change prepared data.

@@ -1,50 +1,50 @@
-# <작업>
+# <work>
 
-## 개요
+## Overview
 
-- 작업 브랜치: `<type>/<작업>`
-- 분기 원점: `dev` 또는 앞 번호 작업 브랜치
-- 작성일: YYYY-MM-DD
+- Work branch: `<type>/<work>`
+- Branch origin: `dev` or the previous number's work branch
+- Written: YYYY-MM-DD
 
-## 목표
+## Goal
 
-무엇을, 왜 하는지 2~3문장으로 씁니다.
+Write what is done and why, in 2–3 sentences.
 
-## 범위
+## Scope
 
-- 포함:
-- 제외:
+- Included:
+- Excluded:
 
-## 대상
+## Targets
 
-- 명세가 있는 작업: 명세의 대상 항목(API operation 등) 목록
-- 그 외: 대상 모듈이나 기능
+- Work with a specification: list of target items of the specification (API operations, etc.)
+- Otherwise: target modules or features
 
-## 수정할 파일
+## Files to change
 
-| 파일 | 변경 |
+| File | Change |
 |---|---|
 | | |
 
-## 인수 조건
+## Acceptance criteria
 
 - [ ]
 
-## 테스트
+## Tests
 
-테스트 작성 규칙은 프로젝트 rules를 따릅니다. 아래에는 테스트할 상황만 씁니다. 검증 테스트는 상황마다 입력과 기대 결과를 씁니다.
+Test writing rules follow the project rules. Write only the situations to test below. For verification tests, write the input and expected result of each situation.
 
-- 단위 테스트:
-- 검증 테스트:
+- Unit tests:
+- Verification tests:
 
-## 결정 사항
+## Decisions
 
-명세에 없어 스펙을 쓰며 정한 값과 동작을 씁니다. 관리자가 확정한 결정만 쓰고, 결정마다 `(관리자 확정)`과 배경, 이유를 씁니다. 형식은 `.agents/rules/spec-folder.md`의 "plan.md의 결정 사항"을 따릅니다. 없으면 "없음"으로 씁니다.
+Write the values and behaviours decided while writing the spec because the specification does not have them. Write only decisions the maintainer confirmed, each with `(confirmed by maintainer)`, background and reason. The format follows "Decisions in plan.md" of `.agents/rules/spec-folder.md`. If none, write "None".
 
-## 예상 변경량
+## Expected size of change
 
-생성 코드와 명세를 제외한 줄 수. 판단 기준일 뿐입니다.
+Number of lines, excluding generated code and the specification. It is only a guide.
 
-## 참고 문서
+## References
 
-같은 폴더의 추가 문서 목록. 없으면 "없음"으로 씁니다.
+List of additional documents in the same folder. If none, write "None".

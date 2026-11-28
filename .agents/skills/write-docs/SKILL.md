@@ -1,66 +1,70 @@
 ---
 name: write-docs
-description: README, docs와 에이전트 정의(AGENTS.md, .agents의 rules·스킬·에이전트·workflows, 실행 환경별 설정, adapters, scripts)를 고치는 작업을 맡는다. 관리자와 수정 범위와 내용을 논의해 확정한 뒤 dev에서 분기한 docs/<작업> 브랜치에서 반영하고 PR을 연다. 관리자가 문서 수정, 규칙·워크플로우 변경, 스킬·에이전트 수정을 요청했을 때 사용한다.
+description: Handles changes to README, docs and agent definitions (AGENTS.md; rules, skills, agents and workflows in .agents; per-tool settings; adapters; scripts). Discusses and confirms the scope and content of the change with the maintainer, then applies it on a docs/<work> branch created from dev and opens a PR. Use when the maintainer asks to change docs, change rules or workflows, or change skills or agents.
+metadata:
+  rules: "git.md github.md"
 ---
 
-# 문서·규칙 변경
+# Docs and rules changes
 
-README, `docs/`와 에이전트 정의(`git.md`의 문서·규칙 변경 대상)를 바꾼다. 이 파일들은 작업 브랜치에 섞지 않고 이 스킬로만 바꾼다.
+Changes README, `docs/` and agent definitions (the docs and rules change targets of `git.md`). These files are never mixed into work branches and are changed only with this skill.
 
-시작할 때 `.agents/rules/index.md`를 읽고, "스킬별 rules"의 `write-docs` 행에 적힌 rules를 읽는다. 행이 없거나 적힌 파일이 없으면 이 문서의 절차만 따른다.
+When you start, read the rules (in `.agents/rules/`) listed in `metadata.rules` of this skill's frontmatter (`.agents/skills/write-docs/SKILL.md`). If no rules are listed or a listed file does not exist, follow only the procedure in this document.
 
-## 1. 논의와 확정
+## 1. Discuss and confirm
 
-- 요청에 맞는 현재 파일을 읽고, 바꿀 파일과 내용을 제시한다.
-- 선택지가 갈리면 선택지와 장단점만 제시하고 결론을 내지 않는다. 관리자가 정한다.
-- 관리자가 확정하기 전에는 파일을 고치거나 브랜치를 만들지 않는다.
+- Read the current files relevant to the request, and present the files to change and their content.
+- When options diverge, present only the options and their trade-offs; do not conclude. The maintainer decides.
+- Do not change files or create branches before the maintainer confirms.
 
-## 2. 브랜치
+## 2. Branch
 
-작업 중인 브랜치에 변경이 남아 있으면 브랜치를 바꾸기 전에 관리자에게 알린다.
+If the current branch has leftover changes, tell the maintainer before switching branches.
 
 ```bash
 git switch dev && git pull --ff-only
-git switch -c docs/<작업>
+git switch -c docs/<work>
 ```
 
-`<작업>`은 변경 내용을 나타내는 kebab-case 이름이다. 이미 만든 `docs/<작업>` 브랜치에서 이어서 할 때도 rules의 작업 전 확인을 먼저 하고, 그 PR이 열려 있을 때만 이어서 한다.
+`<work>` is a kebab-case name describing the change. When continuing on a `docs/<work>` branch already created, also do the check before working of the rules first, and continue only if its PR is open.
 
-## 3. 반영
+## 3. Apply
 
-- 확정한 내용만 고친다.
-- README와 docs를 쓸 때는 rules의 문서 작성 규칙을 따른다. 사용자 문서는 지원하는 모든 언어에 같이 반영한다(rules의 언어).
-- 에이전트 정의는 원본만 고친다. 원본은 `.agents/`, `AGENTS.md`, 실행 환경별 직접 작성 파일(`CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`), `adapters/*/mapping.json`이다. 생성 파일(`AGENTS.md`의 공통 정의 절에 적힌 경로)은 직접 고치지 않는다.
-- 원본을 바꾸면 그 내용을 요약하거나 가리키는 곳을 함께 고친다.
-  - `.agents/rules/index.md`의 목록과 스킬별·에이전트별 rules 표
-  - docs에서 그 내용을 설명하는 장(규칙, 스킬과 에이전트, 실행 환경 장 등)
-  - 다른 스킬·에이전트·workflow가 그 이름이나 절을 참조하는 곳
-- 원본을 바꾼 뒤 생성 파일을 다시 만든다.
+- Change only what was confirmed.
+- When writing README and docs, follow `.agents/rules/docs.md` if it exists. It is the documentation rule of the boilerplate repository and includes applying changes to every supported language together. In a project without this file, follow the format of the existing documents.
+- Change only the sources of agent definitions. The sources are `.agents/`, `AGENTS.md`, the hand-written per-tool files (`CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json`), `adapters/` and `scripts/`. Never edit generated files (the paths listed in the common definitions section of `AGENTS.md`) directly.
+- When you change a source, also change the places that summarize or point to its content.
+  - The list of rules in `.agents/rules/index.md`, and `metadata.rules` of the skills and agents that read those rules
+  - Chapters of docs that explain that content (the rules, skills and agents, and tools chapters, etc.)
+  - Places where other skills, agents or workflows refer to its name or section
+- After changing sources, regenerate the generated files.
 
   ```bash
   python3 scripts/sync.py
   ```
 
-## 4. 점검
+## 4. Check
 
 ```bash
 python3 scripts/validate.py
+python3 scripts/check_docs.py   # only in a repository that has this file (the boilerplate)
 ```
 
-- 공통 정의의 형식, 상대 링크, 언어별 문서 짝과 언어 전환 링크, rules 표의 파일 이름, 에이전트에 넣는 rules의 글자 수, 생성 파일이 원본과 같은지를 확인한다.
-- 지우거나 이름을 바꾼 파일·절·스킬을 참조하는 곳이 남아 있지 않은지 `grep`으로 확인한다.
+- `validate.py` checks the format of common definitions, `metadata.rules` and the list of rules, relative links inside definitions, the number of characters of rules injected into agents, and the syntax of generated files and their match with the sources.
+- `check_docs.py` checks links in README and docs, document pairs per language, and language switch links.
+- Check with `grep` that nothing still refers to deleted or renamed files, sections or skills.
 
-## 5. 커밋과 PR
+## 5. Commit and PR
 
-rules대로 커밋하고, dev로 PR을 연다. 원본과 다시 만든 생성 파일을 같은 커밋에 넣는다.
+Commit as the rules say and open a PR to dev. Match the `<type>` of the commit and the PR title to what changed, by the docs and rules change criteria of the rules. Put the sources and the regenerated files in the same commit.
 
 ```bash
-git push -u origin docs/<작업>
-gh pr create --base dev --title "docs: <요약>" --body-file <본문 파일>
+git push -u origin docs/<work>
+gh pr create --base dev --title "<type>: <summary>" --body-file <body file>
 ```
 
-PR 본문에는 바꾼 내용, 논의에서 확정한 사항, 점검 결과를 쓴다.
+In the PR body, write what changed, what was confirmed in the discussion, and the check results.
 
-## 6. 보고
+## 6. Report
 
-PR URL과 바꾼 파일 목록을 짧게 보고한다.
+Report briefly the PR URL and the list of changed files.

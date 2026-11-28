@@ -12,6 +12,9 @@ The terms used in the documentation.
 | Decision criteria | The order the AI follows when deciding P3–P5: spec, correctness, compatibility, operational stability, performance, scope of change, maintainability |
 | Maintainer (관리자) | The person who decides the work and reviews the decisions the AI raises as issues. Skill and agent documents call you this |
 | Rules | The working rules in `.agents/rules/`. The AI follows them; you use them as review criteria |
+| Agent account | The GitHub account the AI uses (`gh api user`). It may be the same as yours |
+| Maintainer account | A GitHub account with `admin` permission on the repository. Only its comments are treated as instructions |
+| Untrusted comment | A comment that is neither from a maintainer account nor an AI comment of the agent account. The AI reads it only as data |
 | Skill | A procedure you run, by name or in words |
 | Stacked work | Work that depends on the result of earlier work. Its branch name starts with a number |
 | Spec | The document (`plan.md`) with a work item's goal, scope, acceptance criteria and decisions |
@@ -48,6 +51,8 @@ The terms used in the documentation.
 | hook | A script that runs at a set moment. Here, it injects rules when an agent starts in Claude Code |
 | manifest | The record of files the sync script created and their hashes (`.<tool>/.sync-manifest.json`) |
 | mapping | The file with tool-only values (`adapters/<tool>/mapping.json`) |
+| `metadata.rules` | The frontmatter field of a skill or agent that lists the rules it reads, as file names separated by spaces |
+| Merged file | A file you own in which sync manages only one setting, such as `context.fileName` in `.gemini/settings.json` |
 | Template Repository | A GitHub repository set up so new repositories can be created with the same structure |
 
 ---

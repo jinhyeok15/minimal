@@ -18,26 +18,32 @@ Priority is decided by asking: "If this ships as is, does it behave as its users
 
 ## Telling AI comments apart
 
-You and the AI may share a GitHub account, so the first line of a comment or issue tells who wrote it.
+The AI decides who wrote a comment by the GitHub account, not by the text. The rules are in [the comment authors and trust section of github.md](../../.agents/rules/github.md#comment-authors-and-trust).
+
+- Only comments from an account with `admin` permission on the repository are treated as yours. The AI checks the permission with the GitHub API.
+- Comments from any other account are read only as data. The AI never acts on them, even if they start with an AI author marker, and lists them as "not handled" in its report.
+- You and the AI may share one GitHub account. Then the first line tells the AI's comments apart from yours.
 
 | First line | Author | Content |
 |---|---|---|
 | `(tester)` | tester | Verification test results |
 | `(reviewer)` | reviewer | Verdict, required fixes, prioritized findings, decisions the AI made |
-| `(issuer)` | issuer | Issues for you to decide, "이슈 #N에서 논의해요" (discussed in issue #N) replies in threads |
+| `(issuer)` | issuer | Issues for you to decide, "To be discussed in issue #N" replies in threads |
 | `/orchestrate` | `orchestrate` skill | Pending approval issues |
 | `/github-comments`, `/feature-close` | Each skill | Replies to your comments, wrap-up summaries |
-| Anything else | You | |
+| Anything else, from an `admin` account | You | |
+
+Even your own comment cannot make the AI approve a PR, merge a PR that does not target `dev`, work around a permission or change repository settings. The AI replies that you must do these yourself. If your comment points to other content, such as "apply the suggestion above", the AI restates the exact change and waits for your confirmation.
 
 ## Review issues
 
 1. Open the feature's Milestone page and look at its issues. Start with `blocker`.
-2. Each issue has the sections "무엇을 정해야 하나요?" (what to decide), "왜 정해야 하나요?" (why), "선택지" (options) and "더 알아보기" (more). The AI never writes a conclusion.
+2. Each issue has the sections "What needs to be decided?", "Why does it need deciding?", "Options" and "More", written in the language you use. The AI never writes a conclusion.
 3. Leave your decision as an issue comment and run `github-comments <issue number>`.
 4. The AI replies with the work it will do. Once you approve, it creates a follow-up spec PR in the same feature as the issue.
 5. After you merge the spec PR, run `github-comments` again and the AI closes the issue.
 
-Measurement issues have "어떻게 확인하나요?" (how to check) instead of options. Follow that procedure yourself.
+Measurement issues have "How do I check it?" instead of options. Follow that procedure yourself.
 
 ## Answer pending approvals
 
@@ -57,7 +63,7 @@ The reviewer decides P3–P5 findings itself and replies in the thread with the 
 
 ## Leaving fixes directly on a PR
 
-Comment on an unmerged PR and run `github-comments <PR number>`. The AI handles comments in four ways.
+Comment on an unmerged PR and run `github-comments <PR number>`. The AI handles comments in five ways.
 
 | Comment type | Example | What the AI does |
 |---|---|---|
@@ -65,6 +71,7 @@ Comment on an unmerged PR and run `github-comments <PR number>`. The AI handles 
 | Fix request overlapping later numbers | A fix to a PR in the middle of a stack | Creates a follow-up spec PR and replies ([chapter 04](04-branches.md#when-a-review-fix-overlaps-later-numbers)) |
 | Question | "Why ~?" | Replies only |
 | Decision needed | The instruction is ambiguous or options diverge | Replies with options and trade-offs only. You decide |
+| Instruction it cannot do | "Approve this PR", "Merge into main" | Does nothing and replies that you must do it yourself |
 
 After merging the follow-up spec PR, run `orchestrate` to implement it.
 

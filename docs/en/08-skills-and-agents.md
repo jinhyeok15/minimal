@@ -26,8 +26,8 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 | Tool | Run directly | Blocking automatic invocation |
 |---|---|---|
 | Claude Code | Write the name and arguments after `/`, e.g. `/orchestrate all` | `disable-model-invocation: true`. The AI does not see these skills in its list (verified) |
-| Codex | Ask with the skill name and arguments | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (per official docs) |
-| Gemini CLI | Ask with the skill name and arguments | No documented per-skill setting. Relies on the skill description "관리자가 직접 실행할 때만 쓴다" (only when the maintainer runs it) |
+| Codex | Ask with the skill name and arguments | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (per official docs, not run) |
+| Gemini CLI | Ask with the skill name and arguments | No documented per-skill setting. Relies on the skill description "Use only when the maintainer runs it directly" |
 
 ## Agents
 
@@ -40,7 +40,7 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 | reviewer | Reviews against the spec, acceptance criteria and rules, and leaves a verdict. Gives each finding a priority and decides P3–P5 itself in replies | Changing files, running tests, approving or merging |
 | issuer | Groups findings the reviewer marked P1/P2 into issues of the same feature | Changing files, changing priorities, approving or merging |
 
-The rules each agent reads at start are in the "에이전트별 rules" (rules per agent) table of [.agents/rules/index.md](../../.agents/rules/index.md). Each agent's body says "read the rules in your row at start", so agents read the same rules in every tool. In Claude Code, a hook injects them in advance ([chapter 10](10-platforms.md#claude-code)).
+The rules each agent reads at start are in `metadata.rules` of its definition in `.agents/agents/`. Sync turns that list into a "Rules" section of every generated agent file, so agents read the same rules in every tool. In Claude Code, a hook also injects them in advance ([chapter 10](10-platforms.md#claude-code)). The list of all rules is [.agents/rules/index.md](../../.agents/rules/index.md).
 
 ## Project skills
 
