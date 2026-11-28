@@ -14,9 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
+      # Standard library only: the runner's system Python 3 is enough.
+      - run: python3 --version
 
       - name: Generated files are up to date
         run: python3 scripts/sync.py --check
