@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1500" viewBox="0 0 720 1500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', Inter, -apple-system, 'Segoe UI', sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="390.1" y="40" width="273.9" height="40" rx="16" fill="#111111"/>
+<text x="406.1" y="66" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">feature-open &lt;feature title&gt;</tspan></text>
+<text x="60" y="116" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="124" width="364.5" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="150" font-size="15" fill="#111111" xml:space="preserve"><tspan>Create the feature as a Milestone → title and id</tspan></text>
+<rect x="235.4" y="190" width="428.6" height="40" rx="16" fill="#111111"/>
+<text x="251.4" y="216" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>Put a to-do document in </tspan><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">specs/</tspan><tspan> and say &quot;plan the work&quot;</tspan></text>
+<text x="60" y="266" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="274" width="406.0" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="300" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">prepare-spec</tspan><tspan>  Propose work units, names and order</tspan></text>
+<rect x="576.9" y="340" width="87.1" height="40" rx="16" fill="#111111"/>
+<text x="592.9" y="366" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>Confirm</tspan></text>
+<rect x="407.4" y="388" width="256.6" height="40" rx="16" fill="#111111"/>
+<text x="423.4" y="414" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">spec &lt;feature id or title&gt;</tspan></text>
+<text x="60" y="464" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="472" width="432.3" height="62" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="498" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">spec/&lt;work&gt;</tspan><tspan> branch, </tspan><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">plan.md</tspan><tspan>, spec changes → spec PR</tspan></text>
+<text x="72.0" y="520" font-size="15" fill="#111111" xml:space="preserve"><tspan>(added to the feature)</tspan></text>
+<rect x="412.7" y="560" width="251.3" height="40" rx="16" fill="#111111"/>
+<text x="428.7" y="586" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>Review and merge the spec PR</tspan></text>
+<rect x="537.0" y="608" width="127.0" height="40" rx="16" fill="#111111"/>
+<text x="553.0" y="634" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">orchestrate</tspan></text>
+<text x="60" y="684" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="692" width="166.6" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="718" font-size="15" fill="#111111" xml:space="preserve"><tspan>For each work item</tspan></text>
+<rect x="80.0" y="740" width="289.2" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="766" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">implementer</tspan><tspan>  Implement → work PR</tspan></text>
+<rect x="80.0" y="788" width="325.6" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="814" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">tester</tspan><tspan>  Verification tests → PR comment</tspan></text>
+<rect x="80.0" y="836" width="336.7" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="862" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">reviewer</tspan><tspan>  Review → P1–P5 for each finding</tspan></text>
+<rect x="56.0" y="884" width="239.1" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="910" font-size="15" fill="#111111" xml:space="preserve"><tspan>When all work items are done</tspan></text>
+<rect x="80.0" y="932" width="402.1" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="958" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">issuer</tspan><tspan>  Group P1/P2 into issues of the same feature</tspan></text>
+<rect x="80.0" y="980" width="375.7" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="1006" font-size="15" fill="#111111" xml:space="preserve"><tspan>merge  In order, starting from the lowest number</tspan></text>
+<rect x="80.0" y="1028" width="392.1" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="1054" font-size="15" fill="#111111" xml:space="preserve"><tspan>report  Merged PRs, new issues, pending approvals</tspan></text>
+<rect x="246.4" y="1094" width="417.6" height="40" rx="16" fill="#111111"/>
+<text x="262.4" y="1120" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>Read the issues and decide, answer pending approvals</tspan></text>
+<rect x="372.8" y="1142" width="291.2" height="40" rx="16" fill="#111111"/>
+<text x="388.8" y="1168" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">github-comments &lt;issue number&gt;</tspan></text>
+<text x="60" y="1218" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="1226" width="414.5" height="62" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="1252" font-size="15" fill="#111111" xml:space="preserve"><tspan>Turn the decision into a follow-up spec PR in the same</tspan></text>
+<text x="72.0" y="1274" font-size="15" fill="#111111" xml:space="preserve"><tspan>feature as the issue</tspan></text>
+<rect x="329.6" y="1314" width="334.4" height="40" rx="16" fill="#111111"/>
+<text x="345.6" y="1340" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">feature-close &lt;feature id or title&gt;</tspan></text>
+<text x="60" y="1390" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="1398" width="451.2" height="62" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="1424" font-size="15" fill="#111111" xml:space="preserve"><tspan>Show the decisions the AI made (P3–P5), clean up what you</tspan></text>
+<text x="72.0" y="1446" font-size="15" fill="#111111" xml:space="preserve"><tspan>confirmed, leave a summary and close the Milestone</tspan></text>
+</svg>

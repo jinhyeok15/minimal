@@ -24,30 +24,7 @@ Sometimes the AI stops and asks you for something: turning on the verification e
 
 This flow is defined in [.agents/workflows/feature-lifecycle.md](../../.agents/workflows/feature-lifecycle.md).
 
-```text
-You  feature-open <feature title>
-AI   Create the feature as a Milestone → title and id
-You  Put a to-do document in specs/ and say "plan the work"
-AI   prepare-spec  Propose work units, names and order
-You  Confirm
-You  spec <feature id or title>
-AI   spec/<work> branch, plan.md, spec changes → spec PR (added to the feature)
-You  Review and merge the spec PR
-You  orchestrate
-AI   For each work item
-       implementer  Implement → work PR
-       tester       Verification tests → PR comment
-       reviewer     Review → P1–P5 for each finding
-     When all work items are done
-       issuer       Group P1/P2 into issues of the same feature
-       merge        In order, starting from the lowest number
-       report       Merged PRs, new issues, pending approvals
-You  Read the issues and decide, answer pending approvals
-You  github-comments <issue number>
-AI   Turn the decision into a follow-up spec PR in the same feature as the issue
-You  feature-close <feature id or title>
-AI   Show the decisions the AI made (P3–P5), clean up what you confirmed, leave a summary and close the Milestone
-```
+![The conversation between you and the AI, from opening a feature to closing it](../assets/workflow-chat.en.svg)
 
 - Issues raised in a feature and their follow-up work are all finished in the same feature. They are never moved to another feature.
 - Spec and implementation have separate branches and PRs. The branch rules are in [chapter 04](04-branches.md).
