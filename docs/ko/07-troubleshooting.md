@@ -51,17 +51,14 @@ tester가 "검증 테스트의 실행 명령이 규칙에 없다"며 멈추면, 
 
 AI는 선택지가 갈리면 결론을 내지 않고 선택지와 장단점만 보여 줘요. 고르거나 다른 방법을 알려 주세요.
 
-## 동기화나 검증이 실패할 때
+## 동기화가 실패할 때
 
 | 메시지 | 원인 | 처리 |
 |---|---|---|
 | `skip ... (edited by hand)` | 생성 파일을 손으로 고쳤어요 | 고친 내용을 원본(`.agents/` 또는 `mapping.json`)으로 옮긴 뒤 `python3 scripts/sync.py --force`를 실행해요 |
 | `skip ... (not created by sync)` | 생성할 위치에 내가 만든 파일이 있어요 | 그 파일을 원본으로 옮기거나 이름을 바꾼 뒤 다시 동기화해요 |
 | `skip .gemini/settings.json (not merged: ...)` | 파일에 주석이 있거나, 읽을 수 없거나, 값의 형식이 달라요 | 메시지대로 `context.fileName`에 `AGENTS.md`를 직접 더해요 |
-| `metadata.rules: ... does not exist` | 정의에 적은 규칙 파일이 `.agents/rules/`에 없어요 | 이름을 고치거나 규칙을 더해요 |
 | `frontmatter: line <N>: ...` | 파서가 읽지 못하는 frontmatter 형식을 썼어요 | 지원하는 형식으로 고쳐요([11장](11-sync.md#읽을-수-있는-frontmatter)) |
-| `out of date` | 원본을 고친 뒤 동기화하지 않았어요 | `python3 scripts/sync.py`를 실행해요 |
-| `missing translation` | 문서가 한 언어에만 있어요(`check_docs.py`) | 다른 언어 문서도 만들어요([09장](09-rules.md#docsmd)) |
 
 충돌이 있으면 `sync.py`는 파일을 건드리지 않고 1로 끝나요. 자세한 내용은 [11장](11-sync.md)에 있어요.
 

@@ -10,7 +10,7 @@ Follow this chapter to get ready to work with AI in this project.
 |---|---|---|
 | Git | Everything | `git --version` |
 | [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, PRs and issues | `gh --version` |
-| Python 3.9 or later | Sync and validation scripts, the Claude Code hook. Standard library only | `python3 --version` |
+| Python 3.9 or later | The sync script, the Claude Code hook. Standard library only | `python3 --version` |
 | At least one AI tool | Running skills and agents | See below |
 
 | Tool | Check | Details |
@@ -45,14 +45,6 @@ If there is no `dev` branch, create it from `main`. Every work branch starts fro
 
 ```bash
 git switch -c dev && git push -u origin dev
-```
-
-## Check the installation
-
-The validation script checks the common definitions, the rules they reference and the generated files at once. When it prints `ok`, you are ready. The documentation check script checks README and docs separately ([chapter 11](11-sync.md#validate)).
-
-```bash
-python3 scripts/validate.py
 ```
 
 ---

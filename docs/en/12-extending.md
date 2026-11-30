@@ -2,7 +2,7 @@
 
 # 12. I want to add rules or tools
 
-The agent documents of this project are split so they can grow with almost no change to the common definitions. Whatever you add, edit only the source, then run `python3 scripts/sync.py` and `python3 scripts/validate.py`. These are docs and rules changes, so make them with the `write-docs` skill on a `docs/<work>` branch ([chapter 04](04-branches.md#when-changing-docs-and-rules)).
+The agent documents of this project are split so they can grow with almost no change to the common definitions. Whatever you add, edit only the source, then run `python3 scripts/sync.py`. These are docs and rules changes, so make them with the `write-docs` skill on a `docs/<work>` branch ([chapter 04](04-branches.md#when-changing-docs-and-rules)).
 
 ## I want to add project rules
 
@@ -50,7 +50,7 @@ Work needed only by one project, such as starting the local environment or loadi
 | Agent | `.agents/agents/<name>.md`. Frontmatter has only `name`, `description` and `metadata.rules` | Tool restrictions go under `agents` in `mapping.json` |
 | Workflow | `.agents/workflows/<name>.md` | The skill that runs the flow |
 
-- Common definitions never contain tool-only values (tool names, models, substitution syntax such as `$ARGUMENTS`). The validation script rejects them.
+- Common definitions never contain tool-only values (tool names, models, substitution syntax such as `$ARGUMENTS`).
 - Describe a skill's arguments in prose in its body. Claude Code appends the received arguments as `ARGUMENTS: <value>`.
 - To point to other files from a skill, use a path relative to the skill folder (`references/pr.md`) or to the repository root (`.agents/workflows/task-pipeline.md`). Relative links that leave the skill folder break once the skill is copied for Claude Code.
 
@@ -103,15 +103,13 @@ The common definitions, sync and validation do not need GitHub. The GitHub way o
 2. Delete the agents tester, reviewer and issuer, the workflows in `.agents/workflows/`, and the rules `github.md` and `issue.md`. Delete `priority.md` too if nothing else lists it.
 3. Remove the deleted names from `index.md`, from `skills` and `agents` in `adapters/claude/mapping.json` and `adapters/codex/mapping.json`, and from `metadata.rules` of the remaining definitions.
 4. The implementer and `write-docs` open PRs with `gh`. Change that step, or delete them too.
-5. Run `python3 scripts/sync.py` and `python3 scripts/validate.py`. Sync deletes the generated files of the removed definitions, and validation reports any name you missed.
+5. Run `python3 scripts/sync.py`. Sync deletes the generated files of the removed definitions.
 
 ## I want to add a language
 
 1. Add a row to the language table in [.agents/rules/docs.md](../../.agents/rules/docs.md).
 2. Create `README.<code>.md` and `docs/<code>/`, and translate every document under the same file names.
 3. Add the new language to the first line (language switch) of every document.
-4. Add `"<code>": ("<language name>", "README.<code>.md", "docs/<code>")` to `LANGUAGES` in `scripts/check_docs.py`.
-5. Run `python3 scripts/check_docs.py` to find missing translations and broken links.
 
 ---
 

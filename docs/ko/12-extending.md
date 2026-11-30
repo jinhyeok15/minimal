@@ -2,7 +2,7 @@
 
 # 12. 규칙이나 실행 환경을 더하고 싶어요
 
-이 프로젝트의 에이전트 문서는 공통 정의를 거의 바꾸지 않고 넓힐 수 있게 나눠 두었어요. 무엇을 더하든 원본만 고치고 `python3 scripts/sync.py`와 `python3 scripts/validate.py`를 차례로 실행하세요. 문서·규칙 변경이라 `write-docs` 스킬로 `docs/<작업>` 브랜치에서 바꿔요([04장](04-branches.md#문서와-규칙을-바꿀-때)).
+이 프로젝트의 에이전트 문서는 공통 정의를 거의 바꾸지 않고 넓힐 수 있게 나눠 두었어요. 무엇을 더하든 원본만 고치고 `python3 scripts/sync.py`를 실행하세요. 문서·규칙 변경이라 `write-docs` 스킬로 `docs/<작업>` 브랜치에서 바꿔요([04장](04-branches.md#문서와-규칙을-바꿀-때)).
 
 ## 프로젝트 규칙을 더하고 싶어요
 
@@ -50,7 +50,7 @@ paths:
 | 에이전트 | `.agents/agents/<이름>.md`. frontmatter에는 `name`, `description`, `metadata.rules`만 둬요 | 도구 제한은 `mapping.json`의 `agents` |
 | 작업 흐름 | `.agents/workflows/<이름>.md` | 그 흐름을 실행하는 스킬 |
 
-- 공통 정의에는 실행 환경 전용 값(도구 이름, 모델, `$ARGUMENTS` 같은 치환 문법)을 넣지 않아요. 검증 스크립트가 막아요.
+- 공통 정의에는 실행 환경 전용 값(도구 이름, 모델, `$ARGUMENTS` 같은 치환 문법)을 넣지 않아요.
 - 스킬의 인자는 본문에 글로 설명해요. Claude Code는 받은 인자를 `ARGUMENTS: <값>`으로 붙여 줘요.
 - 스킬에서 다른 파일을 가리킬 때는 스킬 폴더 기준 상대 경로(`references/pr.md`)나 저장소 루트 기준 경로(`.agents/workflows/task-pipeline.md`)를 써요. 스킬 폴더 밖을 가리키는 상대 링크는 Claude Code로 복사되면 깨져요.
 
@@ -103,15 +103,13 @@ paths:
 2. 에이전트 tester, reviewer, issuer와 `.agents/workflows/`의 workflow, 규칙 `github.md`, `issue.md`를 지워요. 다른 곳에서 쓰지 않으면 `priority.md`도 지워요.
 3. 지운 이름을 `index.md`, `adapters/claude/mapping.json`과 `adapters/codex/mapping.json`의 `skills`·`agents`, 남은 정의의 `metadata.rules`에서 빼요.
 4. implementer와 `write-docs`는 `gh`로 PR을 열어요. 그 단계를 바꾸거나 함께 지워요.
-5. `python3 scripts/sync.py`와 `python3 scripts/validate.py`를 실행해요. 동기화가 지운 정의의 생성 파일을 지우고, 빠뜨린 이름은 검증이 알려 줘요.
+5. `python3 scripts/sync.py`를 실행해요. 동기화가 지운 정의의 생성 파일을 지워요.
 
 ## 새 언어를 더하고 싶어요
 
 1. [.agents/rules/docs.md](../../.agents/rules/docs.md)의 언어 표에 행을 더해요.
 2. `README.<코드>.md`와 `docs/<코드>/`를 만들고, 모든 문서를 같은 파일 이름으로 옮겨요.
 3. 모든 문서의 첫 줄(언어 전환 줄)에 새 언어를 더해요.
-4. `scripts/check_docs.py`의 `LANGUAGES`에 `"<코드>": ("<언어 이름>", "README.<코드>.md", "docs/<코드>")`를 더해요.
-5. `python3 scripts/check_docs.py`로 빠진 번역과 링크를 확인해요.
 
 ---
 

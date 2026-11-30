@@ -43,18 +43,7 @@ git switch -c docs/<work>
   python3 scripts/sync.py
   ```
 
-## 4. Check
-
-```bash
-python3 scripts/validate.py
-python3 scripts/check_docs.py
-```
-
-- `validate.py` checks the format of common definitions, `metadata.rules` and the list of rules, relative links inside definitions, the number of characters of rules injected into agents, and the syntax of generated files and their match with the sources.
-- `check_docs.py` checks links in README and docs, document pairs per language, and language switch links.
-- Check with `grep` that nothing still refers to deleted or renamed files, sections or skills.
-
-## 5. Commit and PR
+## 4. Commit and PR
 
 Commit as the rules say and open a PR to dev. Match the `<type>` of the commit and the PR title to what changed, by the docs and rules change criteria of the rules. Put the sources and the regenerated files in the same commit.
 
@@ -63,8 +52,8 @@ git push -u origin docs/<work>
 gh pr create --base dev --title "<type>: <summary>" --body-file <body file>
 ```
 
-In the PR body, write what changed, what was confirmed in the discussion, and the check results.
+In the PR body, write what changed and what was confirmed in the discussion.
 
-## 6. Report
+## 5. Report
 
 Report briefly the PR URL and the list of changed files.

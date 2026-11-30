@@ -45,7 +45,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 | Agents' rules | When an agent starts, `.claude/hooks/inject-rules.py` reads `metadata.rules` of that agent's definition and injects the rules |
 
 - From Claude Code 2.1.277, `AGENTS.md` is read directly when there is no `CLAUDE.md`, according to the official docs. This was not run here. This project keeps `CLAUDE.md` so older versions behave the same.
-- Content injected by one hook is cut after 10,000 characters. `inject-rules.py` injects up to 9,500 characters and lists the remaining rules by path so the agent reads them itself. The implementer, reviewer and issuer currently get part of their rules by path. The validation script reports this as a note.
+- Content injected by one hook is cut after 10,000 characters. `inject-rules.py` injects up to 9,500 characters and lists the remaining rules by path so the agent reads them itself. The implementer, reviewer and issuer currently get part of their rules by path.
 - If an agent definition cannot be parsed, the hook prints the reason and exits with code 1. Claude Code shows it as a hook error, and the agent still starts.
 - The files you edit yourself are `CLAUDE.md`, `.claude/settings.json` and `.claude/hooks/`. The sync script never touches them.
 
@@ -55,7 +55,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 |---|---|---|
 | deny (blocked) | Reading `.env` | Keeps secrets out of conversations and PRs |
 | allow (no prompt) | `gh project list`, `view`, `field-list`, `item-list`, `item-add`, `gh auth status`, `git push` | Adds issues and PRs to the Project right away. `git push` without arguments is what `orchestrate` runs after removing a spec folder |
-| allow (no prompt) | `python3 scripts/sync.py`, `--check`, `python3 scripts/validate.py` | Runs sync and validation right away |
+| allow (no prompt) | `python3 scripts/sync.py` | Runs sync right away |
 
 - deny applies before allow, and an allow in another settings file cannot lift it.
 - deny blocks the usual forms of a command. It is not a security boundary against every workaround, such as wrapping a command in a script.

@@ -10,7 +10,6 @@ metadata:
 - `metadata.rules` is a string of file names in `.agents/rules/` separated by spaces, because the values of `metadata` are strings in the Agent Skills specification.
 - A skill reads the rules listed in its own `metadata.rules` when it starts. For an agent, the list is put into its generated files as a "Rules" section, and in Claude Code a hook (`.claude/hooks/inject-rules.py`) injects their content.
 - Do not write the names of project rules in skill and agent bodies, because the content and number of rules differ by project.
-- `python3 scripts/validate.py` checks the format of `metadata.rules`, missing files, and rules missing from this list.
 
 ## Rules
 
