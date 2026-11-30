@@ -78,6 +78,7 @@ The rules for writing or changing the README and docs of this boilerplate reposi
 | Languages | English (`README.md`, `docs/en/`) is the default, with Korean (`README.ko.md`, `docs/ko/`) alongside. File names and structure match, and the first line is a language switch. Never change only one language |
 | Reader | A junior developer new to the project. Korean docs call the reader "나"; English docs use "you" |
 | Sentences | Short, active voice, verbs over nouns, concrete conditions and numbers. Explain jargon and add it to the glossary. Never invent unverified values or features |
+| Translation | Keep the meaning, the strength of each statement (obligation, prohibition, recommendation, permission), conditions and scope. Write naturally in the target language. Compare the source and the translation sentence by sentence before committing |
 | Titles | Chapter titles are the reader's question, include the key term and stay short |
 
 ## priority.md

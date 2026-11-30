@@ -8,11 +8,11 @@ Repositories that use this boilerplate run everything from creating branches to 
 
 ## Features
 
-- **Rules live in one place**: when each AI coding agent has its own instructions, it is easy to update one and forget the rest. Then the same project works differently depending on which agent you use. You write the rules and the work order once, and each agent's settings are generated from them.
-- **Open standards**: if you write for one agent's format, you have to start over when you switch agents. Because this follows open standards shared by many agents, moving to another agent or adding a new one is easy.
-- **Each agent's strengths are kept**: using only what every agent has in common means losing what each one does best. The common rules stay the same, and features unique to an agent are added only to that agent's settings.
-- **Your settings are left alone**: whether you add this to an existing project or regenerate the settings, files you created or edited stay as they are. If a file overlaps, it is reported instead of overwritten, so you can check it and decide. You can add it to a project already in use without worry.
-- **Nothing to install**: all you need is Python. It adds no packages to your project, so nothing clashes with your existing dependencies. An update to some external package will never suddenly break it.
+- **Rules live in one place**: when each AI coding agent has its own instructions, you tend to update one and forget the rest. Then the same project works differently depending on which agent you use. You write the rules and the work order once, and the boilerplate generates each agent's settings from them.
+- **Open standards**: if you write for one agent's format, you have to start over when you switch agents. This boilerplate follows open standards shared by many agents, so you can move to another agent or add a new one with little work.
+- **Each agent's strengths are kept**: using only what every agent has in common means losing what each one does best. The common rules stay the same, and the boilerplate adds features unique to an agent only to that agent's settings.
+- **Your settings are left alone**: whether you add this to an existing project or regenerate the settings, files you created or edited stay as they are. If a file overlaps, the boilerplate reports it instead of overwriting it, so you can check it and decide. You can add it to a project already in use without worry.
+- **Nothing to install**: all you need is Python. It adds no packages to your project, so nothing clashes with your existing dependencies. No external package update can suddenly break it either.
 
 ## Quick start
 
