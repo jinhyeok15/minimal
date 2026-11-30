@@ -24,30 +24,7 @@ AI가 멈추고 나에게 요청하는 경우도 있어요. 검증 환경을 켜
 
 이 흐름은 [.agents/workflows/feature-lifecycle.md](../../.agents/workflows/feature-lifecycle.md)에 정해져 있어요.
 
-```text
-나   feature-open <feature 제목>
-AI   Milestone으로 feature 만들기 → 제목과 id
-나   할 일 문서를 specs/에 올리고 "작업 정리해 줘"
-AI   prepare-spec  작업 단위·이름·순서 제안
-나   확정
-나   spec <feature id 또는 제목>
-AI   spec/<작업> 브랜치, plan.md, 명세 변경 → 스펙 PR(feature에 넣음)
-나   스펙 PR 검토·머지
-나   orchestrate
-AI   작업마다
-       implementer  구현 → 작업 PR
-       tester       검증 테스트 → PR 코멘트
-       reviewer     리뷰 → 판단 사항마다 P1~P5
-     모든 작업이 끝나면
-       issuer       P1·P2를 묶어 같은 feature의 이슈로 올림
-       머지          앞 번호부터 차례로
-       보고          머지한 PR, 새 이슈, 승인 대기
-나   이슈를 읽고 정하기, 승인 대기에 답하기
-나   github-comments <이슈 번호>
-AI   결정을 후속 스펙 PR로 만들어 이슈와 같은 feature에 넣음
-나   feature-close <feature id 또는 제목>
-AI   AI가 정한 사항(P3~P5)을 보여 주고, 확인한 것을 정리한 뒤 마무리 요약을 남기고 Milestone 닫기
-```
+![나와 AI가 feature를 만들고 닫을 때까지 주고받는 대화](../assets/workflow-chat.ko.svg)
 
 - feature에서 나온 이슈와 그 후속 작업은 모두 같은 feature에서 끝내요. 다른 feature로 옮기지 않아요.
 - 스펙과 구현은 브랜치와 PR이 따로 있어요. 브랜치 규칙은 [04장](04-branches.md)에서 설명해요.
