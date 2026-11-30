@@ -48,7 +48,6 @@ The terms used in the documentation.
 | `AGENTS.md` | A common instruction file name read by many AI tools. See [agents.md](https://agents.md/) |
 | Agent Skills | The open specification for skill folders and `SKILL.md`. See [agentskills.io](https://agentskills.io/specification) |
 | frontmatter | YAML properties between `---` lines at the top of a Markdown file |
-| hook | A script that runs at a set moment. Here, it injects rules when an agent starts in Claude Code |
 | manifest | The record of files the sync script created and their hashes (`.<tool>/.sync-manifest.json`) |
 | mapping | The file with tool-only values (`.agents/adapters/<tool>/mapping.json`) |
 | `metadata.rules` | The frontmatter field of a skill or agent that lists the rules it reads, as file names separated by spaces |

@@ -40,7 +40,7 @@
 | reviewer | 명세, 인수 조건, 규칙을 기준으로 리뷰하고 판정을 남겨요. 판단 사항마다 중요도를 붙이고, P3~P5는 직접 정해 답글로 남겨요 | 파일 수정, 테스트 실행, 승인·머지 |
 | issuer | reviewer가 P1·P2로 표시한 판단 사항을 묶어 같은 feature의 이슈로 올려요 | 파일 수정, 중요도 바꾸기, 승인·머지 |
 
-에이전트가 시작할 때 읽을 규칙은 `.agents/agents/`의 정의마다 `metadata.rules`에 있어요. 동기화가 이 목록을 생성 파일마다 "Rules" 절로 넣어서, 어느 실행 환경에서나 같은 규칙을 읽어요. Claude Code에서는 hook이 규칙을 미리 넣어 줘요([10장](10-platforms.md#claude-code)). 전체 규칙 목록은 [.agents/rules/index.md](../../rules/index.md)에 있어요.
+에이전트가 시작할 때 읽을 규칙은 `.agents/agents/`의 정의마다 `metadata.rules`에 있어요. 동기화가 이 목록을 생성 파일마다 "Rules" 절로 넣어서, 어느 실행 환경에서나 같은 규칙을 읽어요. 전체 규칙 목록은 [.agents/rules/index.md](../../rules/index.md)에 있어요.
 
 ## 프로젝트 담당 스킬
 

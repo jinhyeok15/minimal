@@ -11,14 +11,13 @@ Checks:
   2. metadata.rules of every agent and skill names existing rule files.
   3. .agents/rules/index.md mentions every rule file, and every rule file in
      its tables exists.
-  4. adapters/*/mapping.json only names existing skills and agents.
+  4. .agents/adapters/*/mapping.json only names existing skills and agents.
   5. File references: relative Markdown links and #anchors inside AGENTS.md
      and .agents/, and `@` imports in CLAUDE.md.
-  6. Rules injected into each agent by the Claude hook fit in 10,000 chars.
-  7. Syntax of generated files: JSON parses, TOML parses (needs Python 3.11+,
+  6. Syntax of generated files: JSON parses, TOML parses (needs Python 3.11+,
      otherwise reported as skipped), Markdown frontmatter parses. This is a
      syntax check only; whether a tool accepts the fields is not checked.
-  8. Generated files are up to date (`.agents/scripts/sync.py --check`).
+  7. Generated files are up to date (`.agents/scripts/sync.py --check`).
 
 Exit code 0 when everything passes, 1 otherwise. Standard library only.
 """
@@ -42,7 +41,6 @@ from adapters.base import FrontmatterError, Repo, parse_frontmatter, rules_probl
 SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 AGENT_FIELDS = {"name", "description", "metadata"}
 SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
-HOOK_LIMIT = 10000
 
 errors: List[str] = []
 notes: List[str] = []
@@ -191,20 +189,6 @@ def check_references() -> None:
 
 
 # --------------------------------------------------------------------------- 6
-def check_hook(repo: Repo) -> None:
-    hook = ROOT / ".claude/hooks/inject-rules.py"
-    if not hook.is_file():
-        return
-    mod = runpy.run_path(str(hook))
-    for a in repo.agents:
-        text = mod["build"](ROOT, a.name)
-        if len(text) > HOOK_LIMIT:
-            err(f"hook: rules for {a.name} are {len(text)} chars (> {HOOK_LIMIT})")
-        if mod["SKIPPED_NOTE"] in text:
-            notes.append(f"hook: some rules for {a.name} exceed the hook limit; the agent is told to read them by path")
-
-
-# --------------------------------------------------------------------------- 7
 def check_syntax() -> None:
     try:
         import tomllib  # Python 3.11+
@@ -246,7 +230,7 @@ def check_syntax() -> None:
         notes.append(f"syntax: {skipped_toml} TOML file(s) not parsed; needs Python 3.11+ (tomllib)")
 
 
-# --------------------------------------------------------------------------- 8
+# --------------------------------------------------------------------------- 7
 def check_sync() -> None:
     sync = runpy.run_path(str(ROOT / ".agents/scripts/sync.py"))
     buf = io.StringIO()
@@ -274,7 +258,7 @@ def main() -> int:
     except FrontmatterError as e:
         err(str(e))
         return report()
-    for check in (check_definitions, check_index, check_mappings, check_hook):
+    for check in (check_definitions, check_index, check_mappings):
         check(repo)
     check_references()
     check_syntax()

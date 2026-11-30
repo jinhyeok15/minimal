@@ -2,8 +2,7 @@
 
 Generates:
   .claude/agents/<name>.md          from .agents/agents/<name>.md, with a "Rules"
-                                    section built from metadata.rules (the
-                                    SubagentStart hook also injects their text)
+                                    section built from metadata.rules
   .claude/skills/<name>/...         from .agents/skills/<name>/ (SKILL.md + resources)
   .claude/rules/<name>.md           from .agents/rules/<name>.md, only rules with `paths`
 
@@ -11,7 +10,7 @@ Claude-only frontmatter (tools, model, disable-model-invocation, argument-hint,
 ...) comes from .agents/adapters/claude/mapping.json, never from the common files.
 
 Not generated (hand-written, never touched by sync):
-  CLAUDE.md, .claude/settings.json, .claude/hooks/
+  CLAUDE.md, .claude/settings.json
 """
 from __future__ import annotations
 
@@ -57,7 +56,7 @@ def generate(repo: Repo) -> Dict[str, bytes]:
     for r in repo.rules:
         paths = r.meta.get("paths")
         if not paths:
-            continue  # read through metadata.rules, the hook or CLAUDE.md instead
+            continue  # read through metadata.rules or CLAUDE.md instead
         out[f".claude/rules/{Path(r.path).name}"] = _md({"paths": paths}, r.path, r.body)
 
     return out

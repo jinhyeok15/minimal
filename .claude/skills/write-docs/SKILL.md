@@ -32,7 +32,7 @@ git switch -c docs/<work>
 
 - Change only what was confirmed.
 - When writing README and docs, follow `docs.md`, including applying changes to every supported language together.
-- Change only the sources of agent definitions. The sources are `.agents/` (including `.agents/adapters/` and `.agents/scripts/`), `AGENTS.md` and the hand-written per-tool files (`CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json`). Never edit generated files (the paths listed in the common definitions section of `AGENTS.md`) directly.
+- Change only the sources of agent definitions. The sources are `.agents/` (including `.agents/adapters/` and `.agents/scripts/`), `AGENTS.md` and the hand-written per-tool files (`CLAUDE.md`, `.claude/settings.json`, `.gemini/settings.json`). Never edit generated files (the paths listed in the common definitions section of `AGENTS.md`) directly.
 - When you change a source, also change the places that summarize or point to its content.
   - The list of rules in `.agents/rules/index.md`, and `metadata.rules` of the skills and agents that read those rules
   - Chapters of docs that explain that content (the rules, skills and agents, and tools chapters, etc.)

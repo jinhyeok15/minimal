@@ -48,7 +48,6 @@
 | `AGENTS.md` | 여러 AI 도구가 읽는 공통 지침 파일 이름. [agents.md](https://agents.md/) 참고 |
 | Agent Skills | 스킬 폴더와 `SKILL.md` 형식을 정한 공개 규격. [agentskills.io](https://agentskills.io/specification) 참고 |
 | frontmatter | Markdown 파일 맨 위 `---` 사이에 적는 YAML 형식의 속성 |
-| hook | 정해진 시점에 실행되는 스크립트. 이 저장소는 Claude Code에서 에이전트가 시작될 때 규칙을 넣어요 |
 | manifest | 동기화 스크립트가 만든 파일과 해시를 적은 기록(`.<실행 환경>/.sync-manifest.json`) |
 | mapping | 실행 환경 전용 값을 적는 파일(`.agents/adapters/<실행 환경>/mapping.json`) |
 | `metadata.rules` | 스킬이나 에이전트가 읽을 규칙을 공백으로 나눈 파일 이름으로 적는 frontmatter 필드 |
