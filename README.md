@@ -8,13 +8,11 @@ Repositories that use this boilerplate run everything from creating branches to 
 
 ## Features
 
-- **Single source of truth**: common definitions live only in `.agents/`. `scripts/sync.py` generates the files each tool needs.
-- **Open standards**: instructions follow [AGENTS.md](https://agents.md/), skills follow the [Agent Skills](https://agentskills.io/specification) specification.
-- **Native features**: each tool's own features, such as Claude Code hooks and tool restrictions or Codex skill policies, are kept through `adapters/`.
-- **Your settings are safe**: sync gives the same result however often you run it, and never overwrites files you created or edited. In your `.gemini/settings.json` it only adds `AGENTS.md` to `context.fileName`, and only when that is safe.
-- **GitHub workflow is a separate layer**: the common definitions, sync and validation work without GitHub. The GitHub way of working (PRs, issues, Milestones, Projects) is a set of skills, agents and rules you can remove.
-- **Comments are checked by account**: skills that act on GitHub comments decide the author by the GitHub account and its repository permission, never by the text of the comment.
-- **No dependencies**: only the Python 3.9 standard library.
+- **Rules live in one place**: when each AI coding agent has its own instructions, it is easy to update one and forget the rest. Then the same project works differently depending on which agent you use. You write the rules and the work order once, and each agent's settings are generated from them.
+- **Open standards**: if you write for one agent's format, you have to start over when you switch agents. Because this follows open standards shared by many agents, moving to another agent or adding a new one is easy.
+- **Each agent's strengths are kept**: using only what every agent has in common means losing what each one does best. The common rules stay the same, and features unique to an agent are added only to that agent's settings.
+- **Your settings are left alone**: whether you add this to an existing project or regenerate the settings, files you created or edited stay as they are. If a file overlaps, it is reported instead of overwritten, so you can check it and decide. You can add it to a project already in use without worry.
+- **Nothing to install**: all you need is Python. It adds no packages to your project, so nothing clashes with your existing dependencies. An update to some external package will never suddenly break it.
 
 ## Quick start
 
