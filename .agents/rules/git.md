@@ -47,10 +47,10 @@ Before changing files or committing or pushing, always check where you are and t
 
 Never mix the files below into work branches. Apply them on a `docs/<work>` branch created from dev, after discussing them with the maintainer through the `write-docs` skill, and open a PR to dev.
 
-- README, `docs/`
-- Agent definitions: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`, `.codex/`, `.gemini/`, `adapters/`, `scripts/`
+- README, `.agents/docs/`
+- Agent definitions: `AGENTS.md`, `CLAUDE.md`, `.agents/` (including `.agents/adapters/` and `.agents/scripts/`), `.claude/`, `.codex/`, `.gemini/`
 
-The branch name is always `docs/<work>`. Match the commit `<type>` to what changed: `docs` for the text of documents and agent definitions, and one of `fix`, `feat`, `refactor`, `chore` for code in `adapters/` and `scripts/`.
+The branch name is always `docs/<work>`. Match the commit `<type>` to what changed: `docs` for the text of documents and agent definitions, and one of `fix`, `feat`, `refactor`, `chore` for code in `.agents/adapters/` and `.agents/scripts/`.
 
 ## Commits
 

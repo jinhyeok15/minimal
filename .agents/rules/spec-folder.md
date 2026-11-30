@@ -32,7 +32,7 @@ specs/
 - Group changes that must be released together and rolled back together into one work item.
 - If the expected size of change is around 300 lines and there is one concern, it is one work item. 300 lines is only a guide. Which files are excluded from the size (generated code, etc.) follows project rules.
 - Work that depends on the result of earlier work is stacked work (`git.md`, work branches).
-- Do not put the docs and rules change targets of `git.md` (README, `docs/`, agent definitions) in "Files to change" of `plan.md`. Those files are changed separately through the docs and rules change procedure.
+- Do not put the docs and rules change targets of `git.md` (README, `.agents/docs/`, agent definitions) in "Files to change" of `plan.md`. Those files are changed separately through the docs and rules change procedure.
 
 ## Decisions in plan.md
 

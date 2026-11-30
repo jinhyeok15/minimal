@@ -7,7 +7,7 @@ metadata:
 
 # Docs and rules changes
 
-Changes README, `docs/` and agent definitions (the docs and rules change targets of `git.md`). These files are never mixed into work branches and are changed only with this skill.
+Changes README, `.agents/docs/` and agent definitions (the docs and rules change targets of `git.md`). These files are never mixed into work branches and are changed only with this skill.
 
 When you start, read the rules (in `.agents/rules/`) listed in `metadata.rules` of this skill's frontmatter (`.agents/skills/write-docs/SKILL.md`). If no rules are listed or a listed file does not exist, follow only the procedure in this document.
 
@@ -32,7 +32,7 @@ git switch -c docs/<work>
 
 - Change only what was confirmed.
 - When writing README and docs, follow `docs.md`, including applying changes to every supported language together.
-- Change only the sources of agent definitions. The sources are `.agents/`, `AGENTS.md`, the hand-written per-tool files (`CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json`), `adapters/` and `scripts/`. Never edit generated files (the paths listed in the common definitions section of `AGENTS.md`) directly.
+- Change only the sources of agent definitions. The sources are `.agents/` (including `.agents/adapters/` and `.agents/scripts/`), `AGENTS.md` and the hand-written per-tool files (`CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json`). Never edit generated files (the paths listed in the common definitions section of `AGENTS.md`) directly.
 - When you change a source, also change the places that summarize or point to its content.
   - The list of rules in `.agents/rules/index.md`, and `metadata.rules` of the skills and agents that read those rules
   - Chapters of docs that explain that content (the rules, skills and agents, and tools chapters, etc.)
@@ -40,7 +40,7 @@ git switch -c docs/<work>
 - After changing sources, regenerate the generated files.
 
   ```bash
-  python3 scripts/sync.py
+  python3 .agents/scripts/sync.py
   ```
 
 ## 4. Commit and PR

@@ -20,14 +20,14 @@ metadata:
 | `spec-folder.md` | Common | Spec folders, work units, decisions in plan.md |
 | `priority.md` | Common | Priority of decision items (P1–P5), labels, decision criteria |
 | `issue.md` | GitHub | Writing issues (decision, measurement and pending approval issues) |
-| `docs.md` | Common | Writing README and `docs/`: languages, reader, sentences, titles, translation |
+| `docs.md` | Common | Writing README and `.agents/docs/`: languages, reader, sentences, titles, translation |
 
 - Common: rules used in any project.
 - GitHub: read only by skills and agents that use the GitHub way of working (PRs, issues, Milestones, the Project). A project that does not use GitHub can delete these rules together with the skills and agents that list them in `metadata.rules`.
 
 ## Project rules
 
-Add project rules (implementation order, code rules, verification tests, etc.) to the table above with the scope `Project`, and add their names to `metadata.rules` of the definitions that need them. Examples are in `examples/project-rules/`.
+Add project rules (implementation order, code rules, verification tests, etc.) to the table above with the scope `Project`, and add their names to `metadata.rules` of the definitions that need them. Examples are in `.agents/examples/project-rules/`.
 
 | Agent | Project rules to add |
 |---|---|
