@@ -74,7 +74,7 @@ The rules for writing or changing README and docs. The `write-docs` skill reads 
 
 | Item | Summary |
 |---|---|
-| Basis | Toss's writing principles and technical writing guide |
+| Style guides | Toss's writing principles and technical writing guide, and the Google developer documentation style guide. They apply to every document; skip the items that do not hold for the language you write in |
 | Languages | English (`README.md`, `.agents/docs/en/`) is the default, with Korean (`README.ko.md`, `.agents/docs/ko/`) alongside. File names and structure match, and the first line is a language switch. Never change only one language |
 | Reader | A junior developer new to the project. Korean docs call the reader "나"; English docs use "you" |
 | Sentences | Short, active voice, verbs over nouns, concrete conditions and numbers. Explain jargon and add it to the glossary. Never invent unverified values or features |
