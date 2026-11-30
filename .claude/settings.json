@@ -17,17 +17,5 @@
       "Bash(* .env)",
       "Bash(* ./.env)"
     ]
-  },
-  "hooks": {
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/inject-rules.py"
-          }
-        ]
-      }
-    ]
   }
 }

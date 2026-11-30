@@ -26,7 +26,7 @@ python3 minimal/.agents/scripts/install.py <path to your project> --dry-run   # 
 python3 minimal/.agents/scripts/install.py <path to your project>
 ```
 
-- Copied: `AGENTS.md`, `CLAUDE.md`, `.agents/` (definitions, adapters, the sync script, docs and templates), `.claude/settings.json`, `.claude/hooks/`
+- Copied: `AGENTS.md`, `CLAUDE.md`, `.agents/` (definitions, adapters, the sync script, docs and templates), `.claude/settings.json`
 - Not copied: README, LICENSE, `.github/`, `.agents/scripts/install.py`, `.agents/scripts/validate.py`, `.agents/scripts/check_docs.py`
 - If `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json` already exists, merge in what the script tells you, by hand.
 - After copying, the script runs `.agents/scripts/sync.py` in your project to create each tool's files.

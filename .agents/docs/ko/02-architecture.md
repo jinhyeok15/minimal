@@ -44,7 +44,7 @@
 | 종류 | 예 | 누가 고치나요 |
 |---|---|---|
 | 원본 | `AGENTS.md`, `.agents/**`, `.agents/adapters/*/mapping.json` | 나 |
-| 직접 작성한 실행 환경 설정 | `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json` | 나. 동기화는 `.gemini/settings.json`의 `context.fileName`에 `AGENTS.md`만 더해요 |
+| 직접 작성한 실행 환경 설정 | `CLAUDE.md`, `.claude/settings.json`, `.gemini/settings.json` | 나. 동기화는 `.gemini/settings.json`의 `context.fileName`에 `AGENTS.md`만 더해요 |
 | 생성 파일 | `.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/agents/` | `.agents/scripts/sync.py` |
 
 생성 파일 맨 위에는 원본 경로와 "직접 고치지 말라"는 표시가 있어요. 동기화 스크립트는 자기가 만든 파일을 manifest(`.<실행 환경>/.sync-manifest.json`)에 해시와 함께 기록하고, 기록에 없거나 손으로 고친 파일은 덮어쓰지 않아요([11장](11-sync.md)).
@@ -56,7 +56,7 @@
 | 분류 | 예 | 두는 곳 |
 |---|---|---|
 | 공통(Universal) | 항상 지키는 제약, 작업 규칙, 에이전트의 역할, 스킬의 절차, 작업 방식 문서 | `AGENTS.md`, `.agents/`, `.agents/docs/` |
-| 실행 환경 전용(Provider-specific) | 에이전트의 도구 제한과 모델, 스킬의 자동 호출 금지와 인자 안내, 권한과 hook | `.agents/adapters/<실행 환경>/mapping.json`, `.claude/settings.json` 같은 직접 작성한 설정 |
+| 실행 환경 전용(Provider-specific) | 에이전트의 도구 제한과 모델, 스킬의 자동 호출 금지와 인자 안내, 권한 | `.agents/adapters/<실행 환경>/mapping.json`, `.claude/settings.json` 같은 직접 작성한 설정 |
 | 프로젝트 전용 | 구현 순서, 검증 테스트 명령, 언어·DB·API 명세 규칙, 로컬 환경 작업 | 프로젝트 규칙(`.agents/rules/`, 범위 `Project`)과 프로젝트 스킬. 템플릿은 `.agents/examples/`에 있어요([12장](12-extending.md)) |
 | 실행 기록(Runtime) | 대화 기록, 실행 상태, 접속 정보 | 저장소에 넣지 않아요. 실행 상태가 필요하면 `.runtime/`에 두고, Git에서는 빼요 |
 
@@ -69,7 +69,7 @@
 | `AGENTS.md` | `CLAUDE.md`의 `@AGENTS.md` | 직접 읽어요 | `.gemini/settings.json`의 `context.fileName` |
 | 스킬 | `.claude/skills/`로 생성 | `.agents/skills/`를 직접 읽어요 | `.agents/skills/`를 직접 읽어요 |
 | 에이전트 | `.claude/agents/*.md`로 생성 | `.codex/agents/*.toml`로 생성 | `.gemini/agents/*.md`로 생성 |
-| 규칙 | `paths`가 있으면 `.claude/rules/`로 생성. 에이전트의 규칙은 hook이 넣어요 | 스킬·에이전트가 `metadata.rules`의 규칙을 읽어요 | 스킬·에이전트가 `metadata.rules`의 규칙을 읽어요 |
+| 규칙 | `paths`가 있으면 `.claude/rules/`로 생성. 스킬·에이전트가 `metadata.rules`의 규칙을 읽어요 | 스킬·에이전트가 `metadata.rules`의 규칙을 읽어요 | 스킬·에이전트가 `metadata.rules`의 규칙을 읽어요 |
 
 실행 환경별 자세한 내용과 확인 결과는 [10장](10-platforms.md)에 있어요.
 

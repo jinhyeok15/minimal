@@ -44,7 +44,7 @@ This project manages agent documents (definitions) separately from the tools tha
 | Kind | Examples | Who edits them |
 |---|---|---|
 | Source | `AGENTS.md`, `.agents/**`, `.agents/adapters/*/mapping.json` | You |
-| Hand-written tool settings | `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json` | You. Sync only adds `AGENTS.md` to `context.fileName` of `.gemini/settings.json` |
+| Hand-written tool settings | `CLAUDE.md`, `.claude/settings.json`, `.gemini/settings.json` | You. Sync only adds `AGENTS.md` to `context.fileName` of `.gemini/settings.json` |
 | Generated files | `.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/agents/` | `.agents/scripts/sync.py` |
 
 Each generated file starts with its source path and a "do not edit" note. The sync script records the files it creates, with their hashes, in a manifest (`.<tool>/.sync-manifest.json`), and never overwrites files that are not in the record or that were edited by hand ([chapter 11](11-sync.md)).
@@ -56,7 +56,7 @@ Everything related to agents has a fixed place, depending on what kind of conten
 | Category | Examples | Where it goes |
 |---|---|---|
 | Universal | Constraints that always apply, work rules, agents' roles, skills' procedures, the way-of-working docs | `AGENTS.md`, `.agents/`, `.agents/docs/` |
-| Provider-specific | Agents' tool restrictions and models, skills' blocking of automatic invocation and argument hints, permissions and hooks | `.agents/adapters/<tool>/mapping.json`, and hand-written settings such as `.claude/settings.json` |
+| Provider-specific | Agents' tool restrictions and models, skills' blocking of automatic invocation and argument hints, permissions | `.agents/adapters/<tool>/mapping.json`, and hand-written settings such as `.claude/settings.json` |
 | Project-specific | Implementation order, verification test commands, language, database and API spec rules, local environment tasks | Project rules (`.agents/rules/`, scope `Project`) and project skills. Templates are in `.agents/examples/` ([chapter 12](12-extending.md)) |
 | Runtime | Conversation history, run state, connection secrets | Never in the repository. If you need run state, keep it in `.runtime/`, which Git ignores |
 
@@ -69,7 +69,7 @@ Keep each piece of content in one place only. For example, the list of rules a s
 | `AGENTS.md` | `@AGENTS.md` in `CLAUDE.md` | Read directly | `context.fileName` in `.gemini/settings.json` |
 | Skills | Generated into `.claude/skills/` | Reads `.agents/skills/` directly | Reads `.agents/skills/` directly |
 | Agents | Generated into `.claude/agents/*.md` | Generated into `.codex/agents/*.toml` | Generated into `.gemini/agents/*.md` |
-| Rules | Generated into `.claude/rules/` when they have `paths`. A hook injects agents' rules | Skills and agents read the rules in `metadata.rules` | Skills and agents read the rules in `metadata.rules` |
+| Rules | Generated into `.claude/rules/` when they have `paths`. Skills and agents read the rules in `metadata.rules` | Skills and agents read the rules in `metadata.rules` | Skills and agents read the rules in `metadata.rules` |
 
 Details and verification results per tool are in [chapter 10](10-platforms.md).
 

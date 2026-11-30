@@ -26,7 +26,7 @@ python3 minimal/.agents/scripts/install.py <내 프로젝트 경로> --dry-run  
 python3 minimal/.agents/scripts/install.py <내 프로젝트 경로>
 ```
 
-- 복사하는 것: `AGENTS.md`, `CLAUDE.md`, `.agents/`(정의, 어댑터, 동기화 스크립트, 문서, 템플릿), `.claude/settings.json`, `.claude/hooks/`
+- 복사하는 것: `AGENTS.md`, `CLAUDE.md`, `.agents/`(정의, 어댑터, 동기화 스크립트, 문서, 템플릿), `.claude/settings.json`
 - 복사하지 않는 것: README, LICENSE, `.github/`, `.agents/scripts/install.py`, `.agents/scripts/validate.py`, `.agents/scripts/check_docs.py`
 - `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`이 이미 있으면, 스크립트가 알려 주는 내용을 직접 합쳐요.
 - 복사가 끝나면 스크립트가 내 프로젝트에서 `.agents/scripts/sync.py`를 실행해 실행 환경별 파일을 만들어요.

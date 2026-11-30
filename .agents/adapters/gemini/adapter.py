@@ -13,7 +13,7 @@ Merges (the file stays yours; only one setting is managed):
 
 Gemini-only agent fields (tools, model, temperature, max_turns, timeout_mins,
 ...) come from "agents" in mapping.json. Gemini CLI documents no per-skill flag
-that blocks model activation and no subagent start hook; see docs/*/10-platforms.md.
+that blocks model activation; see .agents/docs/*/10-platforms.md.
 """
 from __future__ import annotations
 

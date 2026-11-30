@@ -8,14 +8,15 @@ paths:
 
 Apply when writing or changing the root README (`README.md`, `README.<language>.md`) and `.agents/docs/`.
 
-## Basis
+## Style guides
 
-Follow Toss's writing principles and technical writing guide.
+Follow these style guides in every document, whatever its language.
 
 - [Toss's 8 writing principles](https://toss.tech/article/8-writing-principles-of-toss)
 - [toss/technical-writing](https://github.com/toss/technical-writing)
+- [Google developer documentation style guide](https://developers.google.com/style)
 
-Rules below that come from a principle carry the principle's name.
+Some items hold only for the language a guide was written for, such as sentence endings, capitalization or punctuation. Skip an item that does not hold for the language you write in, and apply the rest. Rules below that come from a principle carry the principle's name.
 
 ## Languages
 
@@ -35,7 +36,7 @@ Keep one copy of the user documentation (README and `.agents/docs/`) per support
 - Relative links in a language's documents point to documents of the same language. Point to documents of another language only from the language switch line.
 - To add a new language, add a row to this table, create `README.<code>.md` and `.agents/docs/<code>/`, and add the language to the language switch line of every document.
 
-"Reader", "Sentences" and "Titles" below are the rules for Korean documents. English documents address the same reader and apply the same principles (short sentences, active voice, conditions and numbers, concepts before commands) following English conventions. Address the reader as "you", and turn chapter titles into English questions or phrases that carry the same question as the Korean title.
+"Reader", "Sentences" and "Titles" below apply the style guides to these documents, with examples in one language. In another language, apply each rule the way that language expresses it, and skip a rule that holds only for the language of its example. Address the reader in the form that language usually uses for "the reader" of "Reader", and keep each chapter title the same question that its counterparts ask.
 
 ## Reader
 
@@ -55,7 +56,7 @@ Keep one copy of the user documentation (README and `.agents/docs/`) per support
 - Use verbs instead of nouns such as "진행" and "수행".
   - Example: instead of "동기화 수행 후 검증 진행", write "동기화한 뒤 검증하세요."
 - Write conditions and numbers instead of vague expressions such as "경우에 따라" and "필요할 수도".
-  - Example: instead of "경우에 따라 잘릴 수 있어요.", write "hook 하나가 넣는 내용이 10,000자를 넘으면 뒷부분이 잘려요."
+  - Example: instead of "경우에 따라 규격에 맞지 않을 수 있어요.", write "스킬 `description`이 1,024자를 넘으면 Agent Skills 규격에 맞지 않아요."
 - Put one message in one sentence (Easy to speak).
   - Example: instead of "스크립트를 실행한 뒤 확인하면 되는데 충돌이 나오면 파일을 봐야 해요.", write "스크립트를 실행한 뒤 결과를 확인해요. 충돌이 나오면 그 파일을 보세요."
 - Remove words whose removal does not change the meaning (Weed cutting).
@@ -113,7 +114,7 @@ These are references for translation quality. Never change the meaning, rules or
 ### Write naturally
 
 - Write as a native writer of the target language would. Do not translate word for word.
-- Follow the sentence rules of that language: "Sentences" above for Korean, and their English counterparts for English.
+- Follow the style guides and "Sentences" above in the target language.
 
 ### Check
 
