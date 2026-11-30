@@ -28,7 +28,7 @@ def _root():
 
 def build(root, agent):
     """Return the rules text for `agent` (raises adapters.base.FrontmatterError)."""
-    sys.path.insert(0, str(root))
+    sys.path.insert(0, str(root / ".agents"))
     from adapters.base import read_definition, rule_names, Definition  # noqa: E402
 
     if not agent or not all(c.isalnum() or c in "-_" for c in agent):

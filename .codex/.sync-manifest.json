@@ -1,16 +1,16 @@
 {
-  "generator": "scripts/sync.py",
+  "generator": ".agents/scripts/sync.py",
   "adapter": "codex",
   "files": {
-    ".agents/skills/feature-close/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
-    ".agents/skills/feature-open/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
-    ".agents/skills/github-comments/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
-    ".agents/skills/github-setup/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
-    ".agents/skills/orchestrate/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
-    ".agents/skills/spec/agents/openai.yaml": "3a0c85622daa3b4ef927d90302b4a1128a900dc5eeddc5e80b1e223b2484f798",
-    ".codex/agents/implementer.toml": "2b66aa516be4e6374a8b8f715f58358dd20875c330da1496b161aeaf22e5449e",
-    ".codex/agents/issuer.toml": "066a3189a4122c649b8a4b40f55244e3ef2a47de559b1c1eea0135ec6891e12e",
-    ".codex/agents/reviewer.toml": "4019bee89284829374061d42ff779788cee8c705b50ec04939ef1db1779667a2",
-    ".codex/agents/tester.toml": "dfba7cb108e1ac001a3e80c86f40ecc60ceddfe991725d64225c02ac8666bce5"
+    ".agents/skills/feature-close/agents/openai.yaml": "736c1e56e0d0b986444e8143f24778040df90d9e8b03ebb03a6b32c0d74c747a",
+    ".agents/skills/feature-open/agents/openai.yaml": "736c1e56e0d0b986444e8143f24778040df90d9e8b03ebb03a6b32c0d74c747a",
+    ".agents/skills/github-comments/agents/openai.yaml": "736c1e56e0d0b986444e8143f24778040df90d9e8b03ebb03a6b32c0d74c747a",
+    ".agents/skills/github-setup/agents/openai.yaml": "736c1e56e0d0b986444e8143f24778040df90d9e8b03ebb03a6b32c0d74c747a",
+    ".agents/skills/orchestrate/agents/openai.yaml": "736c1e56e0d0b986444e8143f24778040df90d9e8b03ebb03a6b32c0d74c747a",
+    ".agents/skills/spec/agents/openai.yaml": "736c1e56e0d0b986444e8143f24778040df90d9e8b03ebb03a6b32c0d74c747a",
+    ".codex/agents/implementer.toml": "8c5c69d3b7d00df8ca8a0d0cc2b111690d60376ac7459003fd588f5f22f375cb",
+    ".codex/agents/issuer.toml": "6bc4034d5a88cdf365bfb031bd8c2ad30732f071b7693e7a1e6ec9354a07dcb1",
+    ".codex/agents/reviewer.toml": "6e6f591bce35b00e4a8b78df7af5db38b2187bc13fee3c4a49db9e9a04a646f8",
+    ".codex/agents/tester.toml": "83677de438ec2028ab1c79a25fbe023964379a70c7885d6be71c05f753233c06"
   }
 }

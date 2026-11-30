@@ -1,12 +1,12 @@
 ---
 paths:
   - "README*.md"
-  - "docs/**"
+  - ".agents/docs/**"
 ---
 
 # Documentation writing rules
 
-Apply when writing or changing the root README (`README.md`, `README.<language>.md`) and `docs/`.
+Apply when writing or changing the root README (`README.md`, `README.<language>.md`) and `.agents/docs/`.
 
 ## Basis
 
@@ -19,21 +19,21 @@ Rules below that come from a principle carry the principle's name.
 
 ## Languages
 
-Keep one copy of the user documentation (README and `docs/`) per supported language. Do not split the agent definitions (`AGENTS.md`, `.agents/`) by language; keep only one source.
+Keep one copy of the user documentation (README and `.agents/docs/`) per supported language. Do not split the agent definitions (`AGENTS.md` and `.agents/` except `.agents/docs/`) by language; keep only one source.
 
 | Language | Code | README | docs |
 |---|---|---|---|
-| English | `en` | `README.md` | `docs/en/` |
-| 한국어 | `ko` | `README.ko.md` | `docs/ko/` |
+| English | `en` | `README.md` | `.agents/docs/en/` |
+| 한국어 | `ko` | `README.ko.md` | `.agents/docs/ko/` |
 
 - The default public language is English. `README.md`, shown first on GitHub, is in English.
-- Keep the same file names and directory structure in every language. If `docs/en/<file>` exists, `docs/ko/<file>` exists too.
+- Keep the same file names and directory structure in every language. If `.agents/docs/en/<file>` exists, `.agents/docs/ko/<file>` exists too.
 - The first line of every document is the language switch line. List every supported language, make the current language bold, and link the others to the matching documents.
-  - Example (`docs/ko/01-setup.md`): `[English](../en/01-setup.md) | **한국어**`
+  - Example (`.agents/docs/ko/01-setup.md`): `[English](../en/01-setup.md) | **한국어**`
 - When adding or changing a document, apply the same change to every supported language. Never open a PR that changes only one language.
 - When translating, follow "Translation" below.
 - Relative links in a language's documents point to documents of the same language. Point to documents of another language only from the language switch line.
-- To add a new language, add a row to this table, create `README.<code>.md` and `docs/<code>/`, and add the language to the language switch line of every document.
+- To add a new language, add a row to this table, create `README.<code>.md` and `.agents/docs/<code>/`, and add the language to the language switch line of every document.
 
 "Reader", "Sentences" and "Titles" below are the rules for Korean documents. English documents address the same reader and apply the same principles (short sentences, active voice, conditions and numbers, concepts before commands) following English conventions. Address the reader as "you", and turn chapter titles into English questions or phrases that carry the same question as the Korean title.
 

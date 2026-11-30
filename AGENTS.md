@@ -35,7 +35,7 @@ These are constraints the agent always keeps, whatever the conversation, and the
 
 ## 5. Follow the common definitions
 
-Agent definitions exist only once, in `.agents/`. The per-tool directories (`.claude/`, `.codex/`, `.gemini/`) are compatibility layers carried over from this source.
+Agent definitions exist only once, in `.agents/`, together with the code, docs and templates that serve them. The per-tool directories (`.claude/`, `.codex/`, `.gemini/`) are compatibility layers carried over from this source.
 
 | Path | Content |
 |---|---|
@@ -43,10 +43,14 @@ Agent definitions exist only once, in `.agents/`. The per-tool directories (`.cl
 | `.agents/skills/` | Skills. They follow the Agent Skills specification |
 | `.agents/agents/` | Roles, responsibilities and constraints of agents |
 | `.agents/workflows/` | Work flows in which several skills and agents follow one another |
+| `.agents/adapters/` | Code and settings that turn the definitions into each tool's files |
+| `.agents/scripts/` | The sync script |
+| `.agents/docs/` | Documentation for people, per language |
+| `.agents/examples/` | Templates for project rules and skills |
 
 - Read `.agents/rules/git.md` before handling branches and commits. Read `.agents/rules/github.md` before handling GitHub work such as PRs, issues, reviews and comments.
 - When a skill or agent starts, it reads the rules listed in `metadata.rules` of its own definition's frontmatter. Do not reread rules already in your context.
-- Edit common definitions in `.agents/` and regenerate the per-tool files with `python3 scripts/sync.py`. Never edit generated files (`.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/agents/`) directly. `.gemini/settings.json` is a user file; sync only makes sure its `context.fileName` contains `AGENTS.md`.
+- Edit common definitions in `.agents/` and regenerate the per-tool files with `python3 .agents/scripts/sync.py`. Never edit generated files (`.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/agents/`) directly. `.gemini/settings.json` is a user file; sync only makes sure its `context.fileName` contains `AGENTS.md`.
 
 ---
 

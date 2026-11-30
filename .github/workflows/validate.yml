@@ -18,10 +18,10 @@ jobs:
       - run: python3 --version
 
       - name: Generated files are up to date
-        run: python3 scripts/sync.py --check
+        run: python3 .agents/scripts/sync.py --check
 
       - name: Common definitions and generated files
-        run: python3 scripts/validate.py
+        run: python3 .agents/scripts/validate.py
 
       - name: This repository's README and docs
-        run: python3 scripts/check_docs.py
+        run: python3 .agents/scripts/check_docs.py
