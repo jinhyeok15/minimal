@@ -26,8 +26,8 @@ python3 minimal/scripts/install.py <내 프로젝트 경로> --dry-run   # 바�
 python3 minimal/scripts/install.py <내 프로젝트 경로>
 ```
 
-- 복사하는 것: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/`, `docs/`, `examples/`
-- 복사하지 않는 것: README, LICENSE, `.github/`, `scripts/install.py`
+- 복사하는 것: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/sync.py`, `docs/`, `examples/`
+- 복사하지 않는 것: README, LICENSE, `.github/`, `scripts/install.py`, `scripts/validate.py`, `scripts/check_docs.py`
 - `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`이 이미 있으면, 스크립트가 알려 주는 내용을 직접 합쳐요.
 - 복사가 끝나면 스크립트가 내 프로젝트에서 `scripts/sync.py`를 실행해 실행 환경별 파일을 만들어요.
 
@@ -36,17 +36,16 @@ python3 minimal/scripts/install.py <내 프로젝트 경로>
 ### 이식이 끝난 뒤
 
 - 이 절을 지우고, README와 LICENSE를 내 프로젝트 것으로 바꿔요.
-- 쓰는 언어에 맞게 `.agents/rules/docs.md`의 언어 표와 `scripts/check_docs.py`의 `LANGUAGES`를 고쳐요.
+- 쓰는 언어에 맞게 `.agents/rules/docs.md`의 언어 표를 고쳐요.
 - `examples/`의 템플릿을 옮긴 뒤 지우려면, 그 폴더를 가리키는 곳(`.agents/rules/index.md`, docs 08·12장)도 고쳐요.
-- Template으로 만들었다면 `.github/`와 `scripts/install.py`는 minimal 저장소의 CI와 설치 도구예요. 필요 없으면 지워요.
+- Template으로 만들었다면 `.github/`, `scripts/install.py`, `scripts/validate.py`, `scripts/check_docs.py`는 minimal 저장소의 CI, 설치 도구, 점검 스크립트예요. 필요 없으면 지워요.
 
 ## 공통 정의를 고친 뒤
 
-공통 정의를 고친 뒤에는 동기화 스크립트로 실행 환경별 파일을 다시 만들고, 검증 스크립트로 결과를 확인해요.
+공통 정의를 고친 뒤에는 동기화 스크립트로 실행 환경별 파일을 다시 만들어요.
 
 ```bash
 python3 scripts/sync.py
-python3 scripts/validate.py
 ```
 
 ## 지원하는 실행 환경

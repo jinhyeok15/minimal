@@ -10,7 +10,7 @@
 |---|---|---|
 | Git | 모든 작업 | `git --version` |
 | [GitHub CLI](https://cli.github.com/) (`gh`) | 브랜치·PR·이슈 작업 | `gh --version` |
-| Python 3.9 이상 | 동기화·검증 스크립트, Claude Code hook. 표준 라이브러리만 써요 | `python3 --version` |
+| Python 3.9 이상 | 동기화 스크립트, Claude Code hook. 표준 라이브러리만 써요 | `python3 --version` |
 | AI 실행 환경 하나 이상 | 스킬과 에이전트 실행 | 아래 표 |
 
 | 실행 환경 | 확인 명령 | 설명 |
@@ -45,14 +45,6 @@ gh auth refresh -s project
 
 ```bash
 git switch -c dev && git push -u origin dev
-```
-
-## 설치를 확인하기
-
-검증 스크립트가 공통 정의, 정의가 가리키는 규칙, 생성 파일을 한 번에 확인해요. `ok`가 나오면 준비가 끝난 거예요. README와 docs는 문서 점검 스크립트가 따로 확인해요([11장](11-sync.md#검증하기)).
-
-```bash
-python3 scripts/validate.py
 ```
 
 ---

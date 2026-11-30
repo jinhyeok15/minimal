@@ -8,7 +8,7 @@ Copies the agent definitions, the compatibility layer and the documentation
 into <target-dir>:
 
   AGENTS.md, CLAUDE.md, .agents/, .claude/settings.json, .claude/hooks/,
-  adapters/, scripts/, docs/, examples/
+  adapters/, scripts/sync.py, docs/, examples/
 
 Rules:
   - An existing file in the target is never overwritten. It is reported as
@@ -17,8 +17,9 @@ Rules:
     copying, the target's own scripts/sync.py generates them, so the target
     gets its own manifests. sync.py also adds AGENTS.md to an existing
     .gemini/settings.json when that is safe, keeping everything else.
-  - Not copied: README and LICENSE (the target has its own), CI (.github/)
-    and this script, which serve only minimal.
+  - Not copied: README and LICENSE (the target has its own), and what serves
+    only minimal: CI (.github/), its check scripts (scripts/validate.py,
+    scripts/check_docs.py) and this script.
   - Updating is not automatic. Running this script again copies only files
     the target does not have yet; compare changed files by hand.
 
@@ -37,7 +38,7 @@ from typing import List, Set
 
 ROOT = Path(__file__).resolve().parent.parent
 INCLUDE = ["AGENTS.md", "CLAUDE.md", ".agents", ".claude/settings.json", ".claude/hooks", "adapters", "scripts", "docs", "examples"]
-EXCLUDE = {"scripts/install.py"}
+EXCLUDE = {"scripts/install.py", "scripts/validate.py", "scripts/check_docs.py"}
 IGNORE_NAMES = {"__pycache__", ".DS_Store"}
 
 # What to merge by hand when one of these files already exists in the target.

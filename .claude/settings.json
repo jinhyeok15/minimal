@@ -8,9 +8,7 @@
       "Bash(gh project field-list *)",
       "Bash(gh project item-list *)",
       "Bash(gh project item-add *)",
-      "Bash(python3 scripts/sync.py)",
-      "Bash(python3 scripts/sync.py --check)",
-      "Bash(python3 scripts/validate.py)"
+      "Bash(python3 scripts/sync.py)"
     ],
     "deny": [
       "Read(./.env)",

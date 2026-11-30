@@ -69,38 +69,6 @@ Common definitions are read with a small parser, not a full YAML parser. It read
 
 Flow collections (`[a, b]`, `{a: b}`), anchors, tags, comments after a value, and maps deeper than one level are not supported. Quote a plain value that contains `: ` or ` #`.
 
-## Validate
-
-The validation script checks the common definitions and the generated files. It does not look at README or docs.
-
-```bash
-python3 scripts/validate.py
-```
-
-| Check | What it covers |
-|---|---|
-| Common definitions | Frontmatter format, skill name equals folder name, description length (1–1,024 characters), `SKILL.md` at most 500 lines, `metadata` values are strings, no tool-only fields in common definitions |
-| Rule assignment | Every name in `metadata.rules` of agents and skills is an existing file in `.agents/rules/` |
-| Rule list | `index.md` mentions every rule; every rule in its tables exists |
-| Mappings | `mapping.json` names only existing skills and agents |
-| File references | Relative links and `#anchors` inside `AGENTS.md` and `.agents/`, and `@` imports in `CLAUDE.md` |
-| Hook | Rules injected per agent are at most 10,000 characters. Rules listed by path instead are reported as a note |
-| Syntax | Generated JSON and Markdown frontmatter parse. TOML is parsed with Python 3.11 or later; with older Python it is reported as skipped. This checks syntax only, not whether a tool accepts the fields |
-| Sync | Generated files match the source (`sync.py --check`) |
-
-The documentation check script checks README and docs against `docs.md`.
-
-```bash
-python3 scripts/check_docs.py
-```
-
-| Check | What it covers |
-|---|---|
-| Links | Relative Markdown links and `#anchors` in `README*.md`, `docs/` and `examples/` |
-| Languages | Every document exists in every language, the first-line language switch, body links stay in the same language |
-
-Run both before opening a PR.
-
 ---
 
 Previous: [10. How does each tool behave?](10-platforms.md) · Next: [12. I want to add rules or tools](12-extending.md)

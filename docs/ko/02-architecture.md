@@ -19,7 +19,7 @@
 ├── .codex/              Codex 호환 계층
 ├── .gemini/             Gemini CLI 호환 계층
 ├── adapters/            공통 정의를 실행 환경 형식으로 바꾸는 코드와 설정
-├── scripts/             동기화와 검증 스크립트
+├── scripts/             동기화 스크립트
 ├── examples/            프로젝트 규칙과 스킬 템플릿
 └── docs/                사용자 문서(en, ko)
 ```
@@ -79,7 +79,7 @@
 
 | 층 | 들어 있는 것 | GitHub 필요 |
 |---|---|---|
-| 공통 핵심 | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, `docs.md`, 어댑터, `sync.py`, `validate.py`, `check_docs.py` | 아니요 |
+| 공통 핵심 | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, `docs.md`, 어댑터, `sync.py` | 아니요 |
 | GitHub 업무 체계 | `github.md`, `issue.md`, 스킬 `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`, 에이전트 tester, reviewer, issuer, workflow | 예(`gh`, PR, 이슈, Milestone, Project) |
 
 GitHub 규칙은 `metadata.rules`에 그 규칙을 적은 스킬과 에이전트만 읽어요. 공통 핵심만 쓰려면 [12장](12-extending.md#github-없이-쓰고-싶어요)을 보세요.

@@ -26,8 +26,8 @@ python3 minimal/scripts/install.py <path to your project> --dry-run   # only lis
 python3 minimal/scripts/install.py <path to your project>
 ```
 
-- Copied: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/`, `docs/`, `examples/`
-- Not copied: README, LICENSE, `.github/`, `scripts/install.py`
+- Copied: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/sync.py`, `docs/`, `examples/`
+- Not copied: README, LICENSE, `.github/`, `scripts/install.py`, `scripts/validate.py`, `scripts/check_docs.py`
 - If `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json` already exists, merge in what the script tells you, by hand.
 - After copying, the script runs `scripts/sync.py` in your project to create each tool's files.
 
@@ -36,17 +36,16 @@ Updating is not automatic. Running the script again copies only the files you do
 ### After adopting it
 
 - Delete this section, and replace README and LICENSE with your project's own.
-- Change the language table in `.agents/rules/docs.md` and `LANGUAGES` in `scripts/check_docs.py` to the languages you use.
+- Change the language table in `.agents/rules/docs.md` to the languages you use.
 - To delete `examples/` after moving the templates you need, also change the places that point to it (`.agents/rules/index.md`, docs chapters 08 and 12).
-- If you used the template, `.github/` and `scripts/install.py` are the CI and install tool of the minimal repository. Delete them if you do not need them.
+- If you used the template, `.github/`, `scripts/install.py`, `scripts/validate.py` and `scripts/check_docs.py` are the CI, install tool and check scripts of the minimal repository. Delete them if you do not need them.
 
 ## After editing the common definitions
 
-After editing the common definitions, regenerate each tool's files with the sync script, then check the result with the validation script.
+After editing the common definitions, regenerate each tool's files with the sync script.
 
 ```bash
 python3 scripts/sync.py
-python3 scripts/validate.py
 ```
 
 ## Supported tools

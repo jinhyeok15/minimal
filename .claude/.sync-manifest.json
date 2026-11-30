@@ -6,7 +6,7 @@
     ".claude/agents/issuer.md": "0ad902bd8aac15ebab617a9db897cf46a0f772eb09fe39f118f7570228265c71",
     ".claude/agents/reviewer.md": "8fbcd223bb4937d182113142c0a33338eed797d31cb3392ae38fe56924b8876b",
     ".claude/agents/tester.md": "0508914060e7f1f4592739d60489fcbf5ee5fb473f898f78c259795adfde4b16",
-    ".claude/rules/docs.md": "639fd70751c7638d566f921002243f8f67f31b518f73a181a22712412e82b851",
+    ".claude/rules/docs.md": "12c94d46bc3b11466ce45a3881bb0ae4eef272b87367ecd8d4c528d4f30ac213",
     ".claude/rules/spec-folder.md": "1d37c503584abc74bdd84607a41e9d8f3cbda016ab660898156374514690d145",
     ".claude/skills/feature-close/SKILL.md": "ec9c388ce2dfa6eb8cdfbc05887bf2a2349b34cbbb57874d2b8063ec22856579",
     ".claude/skills/feature-open/SKILL.md": "812ee88463bd8b328fd32fe0eec48a127a0583890603290544a353a2cfdb9595",
@@ -18,6 +18,6 @@
     ".claude/skills/prepare-spec/SKILL.md": "91aaffa2bd67869f8657ef0f4f354f90b686b132676dfef38b9207e2c05c8091",
     ".claude/skills/spec/SKILL.md": "5cb187880c9ea580881b3ecd09c72df4ff53db73008c06164083f00d5e7f193e",
     ".claude/skills/spec/assets/PLAN_TEMPLATE.md": "e562158048ebc476437a991835963ab6295d18300285ae00656485d9eecacfcc",
-    ".claude/skills/write-docs/SKILL.md": "348df9806cbcb1de7c6dec817d2684efd05a942d410a48588ea43de2ef68ef1e"
+    ".claude/skills/write-docs/SKILL.md": "ba158163ba18dde7068f75047c36b6e640863fc4a482c6f9f2c5850d165cae3e"
   }
 }

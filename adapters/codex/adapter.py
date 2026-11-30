@@ -73,7 +73,7 @@ def generate(repo: Repo) -> Dict[str, bytes]:
     skills = {s.name: s for s in repo.skills}
     for name, policy in skill_map.items():
         if name not in skills:
-            continue  # validate.py reports unknown names
+            continue  # unknown names are skipped
         src_dir = skills[name].path.rsplit("/", 1)[0]
         lines = [f"# {GENERATED_NOTE.format(source='adapters/codex/mapping.json')}", "policy:"]
         lines.extend(f"  {k}: {_yaml_value(v)}" for k, v in policy.items())

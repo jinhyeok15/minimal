@@ -33,15 +33,14 @@ Keep one copy of the user documentation (README and `docs/`) per supported langu
 - When adding or changing a document, apply the same change to every supported language. Never open a PR that changes only one language.
 - When translating, follow "Translation" below.
 - Relative links in a language's documents point to documents of the same language. Point to documents of another language only from the language switch line.
-- To add a new language, add a row to this table, create `README.<code>.md` and `docs/<code>/`, and add the language to the language switch line of every document. Also add it to `LANGUAGES` in `scripts/check_docs.py`.
-- Check unpaired documents and broken links with `python3 scripts/check_docs.py`.
+- To add a new language, add a row to this table, create `README.<code>.md` and `docs/<code>/`, and add the language to the language switch line of every document.
 
 "Reader", "Sentences" and "Titles" below are the rules for Korean documents. English documents address the same reader and apply the same principles (short sentences, active voice, conditions and numbers, concepts before commands) following English conventions. Address the reader as "you", and turn chapter titles into English questions or phrases that carry the same question as the Korean title.
 
 ## Reader
 
 - The reader is a junior developer new to the project. Write so that someone without deep technical background can follow by reading in order.
-  - Example: instead of "동기화 후 검증하세요.", write "공통 정의를 고친 뒤 동기화 스크립트를 실행하고, 검증 스크립트로 결과를 확인해요."
+  - Example: instead of "동기화 후 검증하세요.", write "공통 정의를 고친 뒤 동기화 스크립트를 실행해요."
 - Call the reader "나" or "개발자". The glossary explains that "관리자", used in skill and agent documents, is the same person.
   - Example: instead of "관리자는 PR을 검토한다.", write "나는 AI가 올린 PR을 검토할 때 이 규칙을 기준으로 봐요."
 

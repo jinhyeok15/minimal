@@ -51,17 +51,14 @@ If a work branch of the same name is already on GitHub, `orchestrate` checks its
 
 When options diverge, the AI shows options and trade-offs without concluding. Pick one or suggest another way.
 
-## When sync or validation fails
+## When sync fails
 
 | Message | Cause | What to do |
 |---|---|---|
 | `skip ... (edited by hand)` | A generated file was edited by hand | Move the edit into the source (`.agents/` or `mapping.json`), then run `python3 scripts/sync.py --force` |
 | `skip ... (not created by sync)` | A file you created is where a generated file should go | Move it into the source or rename it, then sync again |
 | `skip .gemini/settings.json (not merged: ...)` | The file has comments, cannot be parsed, or has an unexpected type | Add `AGENTS.md` to `context.fileName` by hand, as the message shows |
-| `metadata.rules: ... does not exist` | A definition lists a rule file that is not in `.agents/rules/` | Fix the name, or add the rule |
 | `frontmatter: line <N>: ...` | The frontmatter uses a form the parser does not read | Rewrite it in a supported form ([chapter 11](11-sync.md#frontmatter-it-can-read)) |
-| `out of date` | The source changed but was not synced | Run `python3 scripts/sync.py` |
-| `missing translation` | A document exists in only one language (`check_docs.py`) | Create it in the other languages too ([chapter 09](09-rules.md#docsmd)) |
 
 When there is a conflict, `sync.py` exits with 1 and leaves the files untouched. Details are in [chapter 11](11-sync.md).
 

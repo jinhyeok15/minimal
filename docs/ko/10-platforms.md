@@ -45,7 +45,7 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 | 에이전트의 규칙 | 에이전트가 시작될 때 `.claude/hooks/inject-rules.py`가 그 에이전트 정의의 `metadata.rules`를 읽어 규칙을 넣어요 |
 
 - 공식 문서에 따르면 Claude Code 2.1.277부터는 `CLAUDE.md`가 없을 때 `AGENTS.md`를 직접 읽어요. 여기서 실행해 보지는 않았어요. 이 프로젝트는 이전 버전에서도 같게 동작하도록 `CLAUDE.md`를 둬요.
-- hook 하나가 넣는 내용은 10,000자를 넘으면 뒷부분이 잘려요. `inject-rules.py`는 9,500자까지만 넣고, 나머지 규칙은 경로로 알려 에이전트가 직접 읽게 해요. 지금은 implementer, reviewer, issuer가 규칙 일부를 경로로 받아요. 검증 스크립트가 이것을 note로 알려 줘요.
+- hook 하나가 넣는 내용은 10,000자를 넘으면 뒷부분이 잘려요. `inject-rules.py`는 9,500자까지만 넣고, 나머지 규칙은 경로로 알려 에이전트가 직접 읽게 해요. 지금은 implementer, reviewer, issuer가 규칙 일부를 경로로 받아요.
 - 에이전트 정의를 읽을 수 없으면 hook은 이유를 출력하고 1로 끝나요. Claude Code는 hook 오류로 보여 주고, 에이전트는 그대로 시작해요.
 - 내가 직접 고치는 파일은 `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`예요. 동기화 스크립트는 이 파일들을 건드리지 않아요.
 
@@ -55,7 +55,7 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 |---|---|---|
 | deny(막음) | `.env` 읽기 | 비밀 값이 대화나 PR에 들어가지 않게 해요 |
 | allow(확인 없이 실행) | `gh project list`, `view`, `field-list`, `item-list`, `item-add`, `gh auth status`, `git push` | 이슈와 PR을 Project에 바로 넣어요. 인자 없는 `git push`는 `orchestrate`가 스펙 폴더를 지운 뒤 실행하는 명령이에요 |
-| allow(확인 없이 실행) | `python3 scripts/sync.py`, `--check`, `python3 scripts/validate.py` | 동기화와 검증을 바로 실행해요 |
+| allow(확인 없이 실행) | `python3 scripts/sync.py` | 동기화를 바로 실행해요 |
 
 - deny는 allow보다 먼저 적용되고, 다른 설정 파일의 allow로 풀 수 없어요.
 - deny는 명령의 일반적인 형태를 막아요. 스크립트로 감싸 실행하는 것 같은 모든 우회를 막는 보안 경계는 아니에요.
