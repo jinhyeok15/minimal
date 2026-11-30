@@ -53,7 +53,6 @@ The terms used in the documentation.
 | mapping | The file with tool-only values (`adapters/<tool>/mapping.json`) |
 | `metadata.rules` | The frontmatter field of a skill or agent that lists the rules it reads, as file names separated by spaces |
 | Merged file | A file you own in which sync manages only one setting, such as `context.fileName` in `.gemini/settings.json` |
-| Template Repository | A GitHub repository set up so new repositories can be created with the same structure |
 
 ---
 

@@ -14,16 +14,37 @@ Repositories that use this boilerplate run everything from creating branches to 
 - **Your settings are left alone**: whether you add this to an existing project or regenerate the settings, files you created or edited stay as they are. If a file overlaps, the boilerplate reports it instead of overwriting it, so you can check it and decide. You can add it to a project already in use without worry.
 - **Nothing to install**: all you need is Python. It adds no packages to your project, so nothing clashes with your existing dependencies. No external package update can suddenly break it either.
 
-## Quick start
+## Installation
+
+This setup comes from the [minimal](https://github.com/jinhyeok15/minimal) repository. For a new repository, you can also create it with **Use this template** on GitHub.
+
+To add it to an existing project, use the install script. The script never overwrites a file your project already has; it reports the file as `skip`.
 
 ```bash
-# New repository: click "Use this template" on GitHub, or
 git clone https://github.com/jinhyeok15/minimal.git
-
-# Install into an existing project
+python3 minimal/scripts/install.py <path to your project> --dry-run   # only lists what would change
 python3 minimal/scripts/install.py <path to your project>
+```
 
-# After editing the common definitions
+- Copied: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/`, `docs/`, `examples/`
+- Not copied: README, LICENSE, `.github/`, `scripts/install.py`
+- If `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json` already exists, merge in what the script tells you, by hand.
+- After copying, the script runs `scripts/sync.py` in your project to create each tool's files.
+
+Updating is not automatic. Running the script again copies only the files you do not have yet. Compare changed files with the minimal repository yourself.
+
+### After adopting it
+
+- Delete this section, and replace README and LICENSE with your project's own.
+- Change the language table in `.agents/rules/docs.md` and `LANGUAGES` in `scripts/check_docs.py` to the languages you use.
+- To delete `examples/` after moving the templates you need, also change the places that point to it (`.agents/rules/index.md`, docs chapters 08 and 12).
+- If you used the template, `.github/` and `scripts/install.py` are the CI and install tool of the minimal repository. Delete them if you do not need them.
+
+## After editing the common definitions
+
+After editing the common definitions, regenerate each tool's files with the sync script, then check the result with the validation script.
+
+```bash
 python3 scripts/sync.py
 python3 scripts/validate.py
 ```
@@ -43,7 +64,7 @@ If you are new here, read from chapter 01 in order.
 ## Part 1. Understanding the structure
 
 1. [What do I need before I start?](docs/en/01-setup.md)
-2. [How is the repository organized?](docs/en/02-architecture.md)
+2. [How are the agent documents managed?](docs/en/02-architecture.md)
 
 ## Part 2. Learning the way of working
 

@@ -2,7 +2,7 @@
 name: write-docs
 description: Handles changes to README, docs and agent definitions (AGENTS.md; rules, skills, agents and workflows in .agents; per-tool settings; adapters; scripts). Discusses and confirms the scope and content of the change with the maintainer, then applies it on a docs/<work> branch created from dev and opens a PR. Use when the maintainer asks to change docs, change rules or workflows, or change skills or agents.
 metadata:
-  rules: "git.md github.md"
+  rules: "git.md github.md docs.md"
 ---
 
 # Docs and rules changes
@@ -31,7 +31,7 @@ git switch -c docs/<work>
 ## 3. Apply
 
 - Change only what was confirmed.
-- When writing README and docs, follow `.agents/rules/docs.md` if it exists. It is the documentation rule of the boilerplate repository and includes applying changes to every supported language together. In a project without this file, follow the format of the existing documents.
+- When writing README and docs, follow `docs.md`, including applying changes to every supported language together.
 - Change only the sources of agent definitions. The sources are `.agents/`, `AGENTS.md`, the hand-written per-tool files (`CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`, `.gemini/settings.json`), `adapters/` and `scripts/`. Never edit generated files (the paths listed in the common definitions section of `AGENTS.md`) directly.
 - When you change a source, also change the places that summarize or point to its content.
   - The list of rules in `.agents/rules/index.md`, and `metadata.rules` of the skills and agents that read those rules
@@ -47,7 +47,7 @@ git switch -c docs/<work>
 
 ```bash
 python3 scripts/validate.py
-python3 scripts/check_docs.py   # only in a repository that has this file (the boilerplate)
+python3 scripts/check_docs.py
 ```
 
 - `validate.py` checks the format of common definitions, `metadata.rules` and the list of rules, relative links inside definitions, the number of characters of rules injected into agents, and the syntax of generated files and their match with the sources.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check this boilerplate's own documentation (README, docs/, examples/).
+"""Check the documentation (README, docs/, examples/).
 
-Not installed into other projects: their README and docs follow their own
-rules. The common definitions are checked by scripts/validate.py.
+Follows .agents/rules/docs.md. The common definitions are checked by
+scripts/validate.py.
 
 Checks:
   1. Relative Markdown links and #anchors in README*.md, docs/ and examples/.

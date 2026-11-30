@@ -53,7 +53,6 @@
 | mapping | 실행 환경 전용 값을 적는 파일(`adapters/<실행 환경>/mapping.json`) |
 | `metadata.rules` | 스킬이나 에이전트가 읽을 규칙을 공백으로 나눈 파일 이름으로 적는 frontmatter 필드 |
 | 병합 파일 | 내가 가진 파일이지만 동기화가 설정 하나만 맞추는 파일. 예: `.gemini/settings.json`의 `context.fileName` |
-| Template Repository | GitHub에서 같은 구조의 새 저장소를 만들 수 있게 설정한 저장소 |
 
 ---
 

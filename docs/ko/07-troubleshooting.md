@@ -61,7 +61,7 @@ AI는 선택지가 갈리면 결론을 내지 않고 선택지와 장단점만 �
 | `metadata.rules: ... does not exist` | 정의에 적은 규칙 파일이 `.agents/rules/`에 없어요 | 이름을 고치거나 규칙을 더해요 |
 | `frontmatter: line <N>: ...` | 파서가 읽지 못하는 frontmatter 형식을 썼어요 | 지원하는 형식으로 고쳐요([11장](11-sync.md#읽을-수-있는-frontmatter)) |
 | `out of date` | 원본을 고친 뒤 동기화하지 않았어요 | `python3 scripts/sync.py`를 실행해요 |
-| `missing translation` | 이 보일러플레이트 문서가 한 언어에만 있어요(`check_docs.py`) | 다른 언어 문서도 만들어요([09장](09-rules.md#docsmd)) |
+| `missing translation` | 문서가 한 언어에만 있어요(`check_docs.py`) | 다른 언어 문서도 만들어요([09장](09-rules.md#docsmd)) |
 
 충돌이 있으면 `sync.py`는 파일을 건드리지 않고 1로 끝나요. 자세한 내용은 [11장](11-sync.md)에 있어요.
 

@@ -2,7 +2,7 @@
 
 # 12. 규칙이나 실행 환경을 더하고 싶어요
 
-이 보일러플레이트는 공통 정의를 거의 바꾸지 않고 넓힐 수 있게 나눠 두었어요. 무엇을 더하든 원본만 고치고 `python3 scripts/sync.py`와 `python3 scripts/validate.py`를 차례로 실행하세요. 문서·규칙 변경이라 `write-docs` 스킬로 `docs/<작업>` 브랜치에서 바꿔요([04장](04-branches.md#문서와-규칙을-바꿀-때)).
+이 프로젝트의 에이전트 문서는 공통 정의를 거의 바꾸지 않고 넓힐 수 있게 나눠 두었어요. 무엇을 더하든 원본만 고치고 `python3 scripts/sync.py`와 `python3 scripts/validate.py`를 차례로 실행하세요. 문서·규칙 변경이라 `write-docs` 스킬로 `docs/<작업>` 브랜치에서 바꿔요([04장](04-branches.md#문서와-규칙을-바꿀-때)).
 
 ## 프로젝트 규칙을 더하고 싶어요
 

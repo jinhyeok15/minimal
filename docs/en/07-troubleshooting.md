@@ -61,7 +61,7 @@ When options diverge, the AI shows options and trade-offs without concluding. Pi
 | `metadata.rules: ... does not exist` | A definition lists a rule file that is not in `.agents/rules/` | Fix the name, or add the rule |
 | `frontmatter: line <N>: ...` | The frontmatter uses a form the parser does not read | Rewrite it in a supported form ([chapter 11](11-sync.md#frontmatter-it-can-read)) |
 | `out of date` | The source changed but was not synced | Run `python3 scripts/sync.py` |
-| `missing translation` | A document of this boilerplate exists in only one language (`check_docs.py`) | Create it in the other languages too ([chapter 09](09-rules.md#docsmd)) |
+| `missing translation` | A document exists in only one language (`check_docs.py`) | Create it in the other languages too ([chapter 09](09-rules.md#docsmd)) |
 
 When there is a conflict, `sync.py` exits with 1 and leaves the files untouched. Details are in [chapter 11](11-sync.md).
 

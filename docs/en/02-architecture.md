@@ -1,8 +1,8 @@
 **English** | [한국어](../ko/02-architecture.md)
 
-# 02. How is the repository organized?
+# 02. How are the agent documents managed?
 
-This boilerplate separates agent definitions from the tools that run them. What an agent does is written once in `.agents/`, and the files that tools such as Claude Code or Codex read are generated from that source. So when you switch or add a tool, the agents keep working with the same rules and procedures.
+This project manages agent documents (definitions) separately from the tools that run them. What an agent does is written once in `.agents/`, and the files that tools such as Claude Code or Codex read are generated from that source. So when you switch or add a tool, the agents keep working with the same rules and procedures.
 
 ## Directories
 
@@ -19,7 +19,7 @@ This boilerplate separates agent definitions from the tools that run them. What 
 ├── .codex/              Codex compatibility layer
 ├── .gemini/             Gemini CLI compatibility layer
 ├── adapters/            Code and settings that convert common definitions per tool
-├── scripts/             Sync, validation and install scripts
+├── scripts/             Sync and validation scripts
 ├── examples/            Templates for project rules and skills
 └── docs/                User documentation (en, ko)
 ```
@@ -30,9 +30,9 @@ This boilerplate separates agent definitions from the tools that run them. What 
 |---|---|---|---|
 | Instructions | `AGENTS.md` | Markdown | [AGENTS.md](https://agents.md/) |
 | Skills | `.agents/skills/<name>/SKILL.md` | Markdown + YAML frontmatter | [Agent Skills](https://agentskills.io/specification) |
-| Agents | `.agents/agents/<name>.md` | Markdown + YAML frontmatter (`name`, `description`, `metadata.rules`) | Defined by this boilerplate |
-| Rules | `.agents/rules/<name>.md` | Markdown. Optional `paths` frontmatter | Defined by this boilerplate |
-| Workflows | `.agents/workflows/<name>.md` | Markdown | Defined by this boilerplate |
+| Agents | `.agents/agents/<name>.md` | Markdown + YAML frontmatter (`name`, `description`, `metadata.rules`) | Defined by this project |
+| Rules | `.agents/rules/<name>.md` | Markdown. Optional `paths` frontmatter | Defined by this project |
+| Workflows | `.agents/workflows/<name>.md` | Markdown | Defined by this project |
 
 - Common definitions never contain values for a specific model or tool. Values such as tool restrictions, models and blocking automatic invocation live in `adapters/<tool>/mapping.json`.
 - A repeatable single procedure is a skill; a flow that chains several tasks and agents is a workflow. For example, the `orchestrate` skill owns the repository procedure, while the `task-pipeline` workflow defines the collaboration order implementer → tester → reviewer.
@@ -49,17 +49,18 @@ This boilerplate separates agent definitions from the tools that run them. What 
 
 Each generated file starts with its source path and a "do not edit" note. The sync script records the files it creates, with their hashes, in a manifest (`.<tool>/.sync-manifest.json`), and never overwrites files that are not in the record or that were edited by hand ([chapter 11](11-sync.md)).
 
-## What was taken from the original setup
+## Where does each kind of asset go?
 
-This boilerplate was built by splitting up a Claude Code setup (`.claude/`, `AGENTS.md`, docs) used in one project.
+Everything related to agents has a fixed place, depending on what kind of content it is. When you add something new, first decide which category it belongs to.
 
-| Category | Original assets | In this boilerplate |
+| Category | Examples | Where it goes |
 |---|---|---|
-| Universal | Constraints in `AGENTS.md`, five common rules (`git`, `spec-folder`, `docs`, `priority`, `issue`), four agents, eight skills, the way-of-working docs | Moved to `.agents/` and `docs/`. Domain examples were replaced with generic ones |
-| Provider-specific | Agents' `tools` and `model`, skills' `disable-model-invocation` and `argument-hint`, permissions and hooks in `settings.json` | Split into `adapters/claude/mapping.json` and `.claude/` |
-| Project-specific | Language, database and API spec rules, the local database skill, project data | Not taken. Only the shape of rules and skills is kept as templates in `examples/` |
-| Runtime | Conversation history, connection secrets | Not taken. If you need run state, keep it in `.runtime/`, which Git ignores |
-| Redundant | Rule lists repeated as hook arguments per agent, the one-line import in `.claude/CLAUDE.md` | Merged into `metadata.rules` of each definition. The import moved to the root `CLAUDE.md` |
+| Universal | Constraints that always apply, work rules, agents' roles, skills' procedures, the way-of-working docs | `AGENTS.md`, `.agents/`, `docs/` |
+| Provider-specific | Agents' tool restrictions and models, skills' blocking of automatic invocation and argument hints, permissions and hooks | `adapters/<tool>/mapping.json`, and hand-written settings such as `.claude/settings.json` |
+| Project-specific | Implementation order, verification test commands, language, database and API spec rules, local environment tasks | Project rules (`.agents/rules/`, scope `Project`) and project skills. Templates are in `examples/` ([chapter 12](12-extending.md)) |
+| Runtime | Conversation history, run state, connection secrets | Never in the repository. If you need run state, keep it in `.runtime/`, which Git ignores |
+
+Keep each piece of content in one place only. For example, the list of rules a skill or agent reads is written once, in `metadata.rules` of its definition.
 
 ## How each tool reads the common definitions
 
@@ -74,11 +75,11 @@ Details and verification results per tool are in [chapter 10](10-platforms.md).
 
 ## Common core and the GitHub workflow
 
-The boilerplate has two layers.
+The agent documents have two layers.
 
 | Layer | What it contains | Needs GitHub |
 |---|---|---|
-| Common core | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, the adapters, `sync.py`, `validate.py` | No |
+| Common core | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, `docs.md`, the adapters, `sync.py`, `validate.py`, `check_docs.py` | No |
 | GitHub workflow | `github.md`, `issue.md`, the skills `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`, the agents tester, reviewer, issuer, and the workflows | Yes (`gh`, PRs, issues, Milestones, Projects) |
 
 GitHub rules are read only by the skills and agents that list them in `metadata.rules`. To use only the common core, see [chapter 12](12-extending.md#i-want-to-use-it-without-github).

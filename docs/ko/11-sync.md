@@ -71,7 +71,7 @@ python3 scripts/sync.py
 
 ## 검증하기
 
-검증 스크립트는 공통 정의와 생성 파일을 확인해요. 이 보일러플레이트에서도, 설치한 모든 프로젝트에서도 실행돼요. 내 README와 docs는 보지 않아요.
+검증 스크립트는 공통 정의와 생성 파일을 확인해요. README와 docs는 보지 않아요.
 
 ```bash
 python3 scripts/validate.py
@@ -88,7 +88,7 @@ python3 scripts/validate.py
 | 문법 | 생성된 JSON과 Markdown frontmatter를 읽을 수 있는지. TOML은 Python 3.11 이상에서 읽고, 그보다 낮으면 건너뛰었다고 알려요. 문법만 보고, 실행 환경이 그 필드를 받아들이는지는 보지 않아요 |
 | 동기화 | 생성 파일이 원본과 같은지(`sync.py --check`) |
 
-이 보일러플레이트는 자기 문서도 확인해요. 이 스크립트는 다른 프로젝트에 설치하지 않아요.
+README와 docs는 문서 점검 스크립트가 `docs.md`의 기준으로 확인해요.
 
 ```bash
 python3 scripts/check_docs.py
@@ -99,7 +99,7 @@ python3 scripts/check_docs.py
 | 링크 | `README*.md`, `docs/`, `examples/`의 상대 링크와 `#앵커` |
 | 언어 | 모든 문서가 모든 언어로 있는지, 첫 줄의 언어 전환 링크, 본문 링크가 같은 언어를 가리키는지 |
 
-PR을 열기 전에 둘 다 실행하세요. CI(`.github/workflows/validate.yml`)도 `sync.py --check`, `validate.py`, `check_docs.py`를 실행해요.
+PR을 열기 전에 둘 다 실행하세요.
 
 ---
 
