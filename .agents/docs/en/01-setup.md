@@ -10,7 +10,7 @@ Follow this chapter to get ready to work with AI in this project.
 |---|---|---|
 | Git | Everything | `git --version` |
 | [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, PRs and issues | `gh --version` |
-| Python 3.9 or later | The sync script, the Claude Code hook. Standard library only | `python3 --version` |
+| Python 3.9 or later | The sync script. Standard library only | `python3 --version` |
 | At least one AI tool | Running skills and agents | See below |
 
 | Tool | Check | Details |
@@ -21,7 +21,7 @@ Follow this chapter to get ready to work with AI in this project.
 
 ## Trust the repository
 
-Claude Code asks whether you trust the folder the first time you open it. The hooks and permission settings of this repository work only after you trust it. Other tools may also ask for trust before using a newly opened folder's settings. Follow the prompt on screen.
+Claude Code asks whether you trust the folder the first time you open it. The permission settings of this repository work only after you trust it. Other tools may also ask for trust before using a newly opened folder's settings. Follow the prompt on screen.
 
 ## Set up GitHub
 

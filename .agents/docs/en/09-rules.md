@@ -10,7 +10,7 @@ Common rules are the way of working that is the same in every project: branches,
 |---|---|
 | Every session | `AGENTS.md` says "read `git.md` before handling branches and commits, and `github.md` before GitHub work". Claude Code loads `git.md` from the start through the import in `CLAUDE.md` |
 | Skills | At start, read the rules in `metadata.rules` of their own frontmatter |
-| Agents | At start, read the rules in the "Rules" section of their generated file, built from `metadata.rules`. In Claude Code a hook injects them in advance |
+| Agents | At start, read the rules in the "Rules" section of their generated file, built from `metadata.rules` |
 | When handling certain files | If a rule has `paths`, Claude Code loads it automatically when handling files under those paths. Codex and Gemini CLI do not; there the rule is read only by the skills and agents that list it |
 
 Skill and agent bodies never name project rules, because the content and number of rules differ by project. Which rules to read is decided only in `metadata.rules`. `index.md` is the list of all rules.

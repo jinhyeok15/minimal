@@ -7,7 +7,7 @@ Usage:
 Copies the agent definitions and the compatibility layer into <target-dir>:
 
   AGENTS.md, CLAUDE.md, .agents/ (with its adapters, sync script, docs and
-  examples), .claude/settings.json, .claude/hooks/
+  examples), .claude/settings.json
 
 Rules:
   - An existing file in the target is never overwritten. It is reported as
@@ -36,7 +36,7 @@ from pathlib import Path
 from typing import List, Set
 
 ROOT = Path(__file__).resolve().parents[2]
-INCLUDE = ["AGENTS.md", "CLAUDE.md", ".agents", ".claude/settings.json", ".claude/hooks"]
+INCLUDE = ["AGENTS.md", "CLAUDE.md", ".agents", ".claude/settings.json"]
 EXCLUDE = {".agents/scripts/install.py", ".agents/scripts/validate.py", ".agents/scripts/check_docs.py"}
 IGNORE_NAMES = {"__pycache__", ".DS_Store"}
 
@@ -44,7 +44,7 @@ IGNORE_NAMES = {"__pycache__", ".DS_Store"}
 MERGE_HINTS = {
     "AGENTS.md": "merge the sections of this AGENTS.md into yours; every skill and agent relies on them",
     "CLAUDE.md": "add the lines `@AGENTS.md` and `@.agents/rules/git.md` to your CLAUDE.md",
-    ".claude/settings.json": "merge `hooks.SubagentStart` (rule injection for agents) and the `permissions` entries from this file into yours",
+    ".claude/settings.json": "merge the `permissions` entries from this file into yours",
 }
 
 

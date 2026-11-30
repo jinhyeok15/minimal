@@ -24,7 +24,7 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 | 에이전트 등록 | Verified(`.claude/agents/`) | Documented(`.codex/agents/*.toml`) | Unverified. `.gemini/agents/`는 문서에 있지만, `experimental.enableAgents`를 켜야 하는지 자료마다 달라요 |
 | 스킬 찾기 | Verified(`.claude/skills/`) | Documented(`.agents/skills/`) | Documented(`.agents/skills/`) |
 | 자동 실행 막기 | Verified(`disable-model-invocation`) | Documented(`agents/openai.yaml`) | Unsupported(문서화된 설정 없음) |
-| 에이전트의 규칙 | Partial. hook 스크립트의 출력은 로컬에서 확인했지만, 실제 에이전트 시작 때 들어가는 것은 보지 않았어요 | Documented. 생성된 에이전트 파일에 읽을 규칙이 적혀 있어요 | Documented. 생성된 에이전트 파일에 읽을 규칙이 적혀 있어요 |
+| 에이전트의 규칙 | Documented. 생성된 에이전트 파일에 읽을 규칙이 적혀 있어요 | Documented. 생성된 에이전트 파일에 읽을 규칙이 적혀 있어요 | Documented. 생성된 에이전트 파일에 읽을 규칙이 적혀 있어요 |
 | 도구 제한 | Partial. `tools`로 reviewer, tester, issuer의 파일 편집 도구를 뺐지만 `Bash`는 남아 있어요 | Unsupported(아래 참고) | Unsupported. `tools`는 있지만 이 프로젝트는 설정하지 않아요 |
 | 에이전트에 일 맡기기 | Documented | Documented | Unverified |
 | 수정 요청 때 같은 에이전트 다시 쓰기 | Unverified | Unverified | Unverified |
@@ -42,12 +42,9 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 | 스킬 | `.claude/skills/<이름>/`로 복사해요. frontmatter에 `mapping.json`의 `disable-model-invocation`과 `argument-hint`를 더해요 |
 | 에이전트 | `.claude/agents/<이름>.md`로 만들고, `tools`와 `model`, `metadata.rules`로 만든 "Rules" 절을 더해요 |
 | 규칙 | `paths`가 있는 규칙은 `.claude/rules/`로 복사해서, 그 경로의 파일을 다룰 때 불러와요 |
-| 에이전트의 규칙 | 에이전트가 시작될 때 `.claude/hooks/inject-rules.py`가 그 에이전트 정의의 `metadata.rules`를 읽어 규칙을 넣어요 |
 
 - 공식 문서에 따르면 Claude Code 2.1.277부터는 `CLAUDE.md`가 없을 때 `AGENTS.md`를 직접 읽어요. 여기서 실행해 보지는 않았어요. 이 프로젝트는 이전 버전에서도 같게 동작하도록 `CLAUDE.md`를 둬요.
-- hook 하나가 넣는 내용은 10,000자를 넘으면 뒷부분이 잘려요. `inject-rules.py`는 9,500자까지만 넣고, 나머지 규칙은 경로로 알려 에이전트가 직접 읽게 해요. 지금은 implementer, reviewer, issuer가 규칙 일부를 경로로 받아요.
-- 에이전트 정의를 읽을 수 없으면 hook은 이유를 출력하고 1로 끝나요. Claude Code는 hook 오류로 보여 주고, 에이전트는 그대로 시작해요.
-- 내가 직접 고치는 파일은 `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/`예요. 동기화 스크립트는 이 파일들을 건드리지 않아요.
+- 내가 직접 고치는 파일은 `CLAUDE.md`, `.claude/settings.json`이에요. 동기화 스크립트는 이 파일들을 건드리지 않아요.
 
 `.claude/settings.json`에는 어느 프로젝트에서나 쓸 만한 권한만 넣었어요.
 
@@ -81,7 +78,6 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 
 - `agents/openai.yaml`은 공통 스킬 폴더 안에 있지만 Codex 전용 파일이에요. Codex가 그 위치만 읽기 때문이에요. 다른 실행 환경으로는 복사하지 않고, 생성 파일로 관리해요.
 - Codex 문서에는 에이전트 파일의 필드로 `sandbox_mode`가 있어요. 이 프로젝트는 설정하지 않아요. `read-only` 샌드박스는 이 에이전트들에게 필요한 `gh` 명령과 테스트 실행도 막고, Codex CLI 0.149부터 이 필드가 효과가 없다는 보고도 있기 때문이에요. 실제로 동작하는지는 확인하지 않았어요.
-- Codex에도 hook이 있지만 이 프로젝트는 쓰지 않아요. 에이전트가 규칙을 직접 읽으므로 hook 없이도 같은 규칙을 받아요.
 
 ## Gemini CLI
 
@@ -103,7 +99,7 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 | 주석이 있음, 읽을 수 없음, 값의 형식이 다름 | 아무것도 바꾸지 않고 충돌로 알리면서, 직접 더할 내용을 보여 줘요 |
 
 - 설정을 더할 때 동기화는 파일을 2칸 들여쓰기 JSON으로 다시 써요.
-- Gemini CLI 문서에는 스킬별로 자동 실행을 막는 설정과 에이전트 시작 hook이 없어요. 저장소를 바꾸는 스킬은 스킬 설명과 `AGENTS.md`의 제약에 의존해요.
+- Gemini CLI 문서에는 스킬별로 자동 실행을 막는 설정이 없어요. 저장소를 바꾸는 스킬은 스킬 설명과 `AGENTS.md`의 제약에 의존해요.
 - Gemini CLI 문서에 따르면 무료 등급과 Google One 사용자의 Gemini CLI는 2026-06-18에 Antigravity CLI로 바뀌었어요. 이 프로젝트는 Antigravity CLI를 확인하지 않았어요.
 
 ## 앞으로 더할 실행 환경

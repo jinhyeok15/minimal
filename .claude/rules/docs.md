@@ -55,7 +55,7 @@ Keep one copy of the user documentation (README and `.agents/docs/`) per support
 - Use verbs instead of nouns such as "진행" and "수행".
   - Example: instead of "동기화 수행 후 검증 진행", write "동기화한 뒤 검증하세요."
 - Write conditions and numbers instead of vague expressions such as "경우에 따라" and "필요할 수도".
-  - Example: instead of "경우에 따라 잘릴 수 있어요.", write "hook 하나가 넣는 내용이 10,000자를 넘으면 뒷부분이 잘려요."
+  - Example: instead of "경우에 따라 규격에 맞지 않을 수 있어요.", write "스킬 `description`이 1,024자를 넘으면 Agent Skills 규격에 맞지 않아요."
 - Put one message in one sentence (Easy to speak).
   - Example: instead of "스크립트를 실행한 뒤 확인하면 되는데 충돌이 나오면 파일을 봐야 해요.", write "스크립트를 실행한 뒤 결과를 확인해요. 충돌이 나오면 그 파일을 보세요."
 - Remove words whose removal does not change the meaning (Weed cutting).

@@ -10,7 +10,7 @@
 |---|---|
 | 모든 세션 | `AGENTS.md`가 "브랜치와 커밋을 다루기 전에 `git.md`를, GitHub 작업 전에 `github.md`를 읽는다"고 정해요. Claude Code는 `CLAUDE.md`의 import로 `git.md`를 처음부터 불러와요 |
 | 스킬 | 시작할 때 자기 frontmatter의 `metadata.rules`에 적힌 규칙을 읽어요 |
-| 에이전트 | 시작할 때 `metadata.rules`로 만든 생성 파일의 "Rules" 절에 적힌 규칙을 읽어요. Claude Code는 hook이 미리 넣어요 |
+| 에이전트 | 시작할 때 `metadata.rules`로 만든 생성 파일의 "Rules" 절에 적힌 규칙을 읽어요 |
 | 특정 파일을 다룰 때 | 규칙에 `paths`가 있으면, Claude Code는 그 경로의 파일을 다룰 때 자동으로 불러와요. Codex와 Gemini CLI는 그렇지 않아서, 그 규칙을 적은 스킬과 에이전트만 읽어요 |
 
 스킬과 에이전트 본문에는 프로젝트 규칙의 이름을 적지 않아요. 프로젝트마다 규칙의 내용과 개수가 다르기 때문이에요. 어떤 규칙을 읽을지는 `metadata.rules`에서만 정해요. `index.md`는 전체 규칙 목록이에요.
