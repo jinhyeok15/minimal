@@ -70,7 +70,7 @@ Read only by skills and agents that do GitHub work.
 
 [.agents/rules/docs.md](../../.agents/rules/docs.md)
 
-The rules for writing or changing the README and docs of this boilerplate repository. It is not installed into other projects, and no skill or agent lists it in `metadata.rules`.
+The rules for writing or changing README and docs. The `write-docs` skill reads it, and Claude Code also loads it through `paths` when you work on README or docs.
 
 | Item | Summary |
 |---|---|

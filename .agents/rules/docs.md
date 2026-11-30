@@ -6,7 +6,7 @@ paths:
 
 # Documentation writing rules
 
-Apply when writing or changing the root README (`README.md`, `README.<language>.md`) and `docs/` of this boilerplate repository. These are this repository's own documentation rules, so they are not installed into other projects (`scripts/install.py`).
+Apply when writing or changing the root README (`README.md`, `README.<language>.md`) and `docs/`.
 
 ## Basis
 

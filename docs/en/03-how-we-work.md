@@ -2,7 +2,7 @@
 
 # 03. How do I share work with AI?
 
-In a repository that uses this boilerplate, the AI does everything from creating branches to implementation, testing, review and merging into `dev`. You merge into `main`. You decide what to do and only review the decisions the AI raises as issues. The order of work is defined as skills, so running the skills in order carries the work forward.
+In this project, the AI does everything from creating branches to implementation, testing, review and merging into `dev`. You merge into `main`. You decide what to do and only review the decisions the AI raises as issues. The order of work is defined as skills, so running the skills in order carries the work forward.
 
 ## What you do and what the AI does
 
@@ -59,4 +59,4 @@ The tester runs verification tests in your local environment. What the verificat
 
 ---
 
-Previous: [02. How is the repository organized?](02-architecture.md) · Next: [04. What is the branch strategy?](04-branches.md)
+Previous: [02. How are the agent documents managed?](02-architecture.md) · Next: [04. What is the branch strategy?](04-branches.md)

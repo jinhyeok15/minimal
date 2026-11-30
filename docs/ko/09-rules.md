@@ -70,7 +70,7 @@ GitHub 작업을 하는 스킬과 에이전트만 읽어요.
 
 [.agents/rules/docs.md](../../.agents/rules/docs.md)
 
-이 보일러플레이트 저장소의 README와 docs를 쓰거나 고칠 때 따르는 규칙이에요. 다른 프로젝트에는 설치하지 않고, 어떤 스킬이나 에이전트도 `metadata.rules`에 적지 않아요.
+README와 docs를 쓰거나 고칠 때 따르는 규칙이에요. `write-docs` 스킬이 읽고, Claude Code에서는 README나 docs를 다룰 때 `paths`로 자동으로 불러와요.
 
 | 항목 | 요약 |
 |---|---|

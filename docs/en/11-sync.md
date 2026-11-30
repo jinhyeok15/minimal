@@ -71,7 +71,7 @@ Flow collections (`[a, b]`, `{a: b}`), anchors, tags, comments after a value, an
 
 ## Validate
 
-The validation script checks the common definitions and the generated files. It runs in this boilerplate and in every project it is installed into. It does not look at your README or docs.
+The validation script checks the common definitions and the generated files. It does not look at README or docs.
 
 ```bash
 python3 scripts/validate.py
@@ -88,7 +88,7 @@ python3 scripts/validate.py
 | Syntax | Generated JSON and Markdown frontmatter parse. TOML is parsed with Python 3.11 or later; with older Python it is reported as skipped. This checks syntax only, not whether a tool accepts the fields |
 | Sync | Generated files match the source (`sync.py --check`) |
 
-This boilerplate also checks its own documentation. This script is not installed into other projects.
+The documentation check script checks README and docs against `docs.md`.
 
 ```bash
 python3 scripts/check_docs.py
@@ -99,7 +99,7 @@ python3 scripts/check_docs.py
 | Links | Relative Markdown links and `#anchors` in `README*.md`, `docs/` and `examples/` |
 | Languages | Every document exists in every language, the first-line language switch, body links stay in the same language |
 
-Run both before opening a PR; CI (`.github/workflows/validate.yml`) runs `sync.py --check`, `validate.py` and `check_docs.py`.
+Run both before opening a PR.
 
 ---
 

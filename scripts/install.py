@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Install the boilerplate into an existing project.
+"""Install the agent definitions of minimal into an existing project.
 
 Usage:
   python3 scripts/install.py <target-dir> [--dry-run]
 
-Copies the agent definitions and the compatibility layer into <target-dir>:
+Copies the agent definitions, the compatibility layer and the documentation
+into <target-dir>:
 
   AGENTS.md, CLAUDE.md, .agents/, .claude/settings.json, .claude/hooks/,
-  adapters/, scripts/
+  adapters/, scripts/, docs/, examples/
 
 Rules:
   - An existing file in the target is never overwritten. It is reported as
@@ -16,9 +17,8 @@ Rules:
     copying, the target's own scripts/sync.py generates them, so the target
     gets its own manifests. sync.py also adds AGENTS.md to an existing
     .gemini/settings.json when that is safe, keeping everything else.
-  - Files that only serve this boilerplate are not copied: README, docs/,
-    examples/, LICENSE, CI, this script, scripts/check_docs.py and the
-    boilerplate's documentation rule (.agents/rules/docs.md).
+  - Not copied: README and LICENSE (the target has its own), CI (.github/)
+    and this script, which serve only minimal.
   - Updating is not automatic. Running this script again copies only files
     the target does not have yet; compare changed files by hand.
 
@@ -36,8 +36,8 @@ from pathlib import Path
 from typing import List, Set
 
 ROOT = Path(__file__).resolve().parent.parent
-INCLUDE = ["AGENTS.md", "CLAUDE.md", ".agents", ".claude/settings.json", ".claude/hooks", "adapters", "scripts"]
-EXCLUDE = {"scripts/install.py", "scripts/check_docs.py", ".agents/rules/docs.md"}
+INCLUDE = ["AGENTS.md", "CLAUDE.md", ".agents", ".claude/settings.json", ".claude/hooks", "adapters", "scripts", "docs", "examples"]
+EXCLUDE = {"scripts/install.py"}
 IGNORE_NAMES = {"__pycache__", ".DS_Store"}
 
 # What to merge by hand when one of these files already exists in the target.
@@ -71,7 +71,7 @@ def sources() -> List[Path]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Install the boilerplate into a project without overwriting files.")
+    ap = argparse.ArgumentParser(description="Install the agent definitions of minimal into a project without overwriting files.")
     ap.add_argument("target")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
@@ -81,7 +81,7 @@ def main(argv=None) -> int:
         print(f"target is not a directory: {target}", file=sys.stderr)
         return 2
     if target == ROOT:
-        print("target is this boilerplate itself", file=sys.stderr)
+        print("target is this repository itself", file=sys.stderr)
         return 2
 
     copied, skipped = [], []

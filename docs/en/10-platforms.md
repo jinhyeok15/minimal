@@ -13,7 +13,7 @@ These results were checked on 2026-11-28. Each item has one of five states.
 | Verified | Observed with the real CLI |
 | Documented | The official documentation describes it. Not run here |
 | Partial | Works, but only part of what the name suggests |
-| Unsupported | The tool has no such feature, or this boilerplate does not use it |
+| Unsupported | The tool has no such feature, or this project does not use it |
 | Unverified | Not checked, or sources disagree |
 
 Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not installed, so nothing was run for them.
@@ -25,7 +25,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 | Skill discovery | Verified (`.claude/skills/`) | Documented (`.agents/skills/`) | Documented (`.agents/skills/`) |
 | Blocking automatic invocation | Verified (`disable-model-invocation`) | Documented (`agents/openai.yaml`) | Unsupported (no documented setting) |
 | Rules for agents | Partial. The hook script output was verified locally; the injection during a real agent start was not observed | Documented. The generated agent file lists the rules to read | Documented. The generated agent file lists the rules to read |
-| Tool restrictions | Partial. `tools` removes the file-edit tools from the reviewer, tester and issuer, but `Bash` stays | Unsupported (see below) | Unsupported. `tools` exists, but this boilerplate does not set it |
+| Tool restrictions | Partial. `tools` removes the file-edit tools from the reviewer, tester and issuer, but `Bash` stays | Unsupported (see below) | Unsupported. `tools` exists, but this project does not set it |
 | Delegating work to agents | Documented | Documented | Unverified |
 | Reusing the same agent for a fix request | Unverified | Unverified | Unverified |
 | Results and failures | Defined by the workflow only (the agent's last reply) | Defined by the workflow only | Defined by the workflow only |
@@ -44,7 +44,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 | Rules | Rules with `paths` are copied into `.claude/rules/` and loaded when files under those paths are handled |
 | Agents' rules | When an agent starts, `.claude/hooks/inject-rules.py` reads `metadata.rules` of that agent's definition and injects the rules |
 
-- From Claude Code 2.1.277, `AGENTS.md` is read directly when there is no `CLAUDE.md`, according to the official docs. This was not run here. This boilerplate keeps `CLAUDE.md` so older versions behave the same.
+- From Claude Code 2.1.277, `AGENTS.md` is read directly when there is no `CLAUDE.md`, according to the official docs. This was not run here. This project keeps `CLAUDE.md` so older versions behave the same.
 - Content injected by one hook is cut after 10,000 characters. `inject-rules.py` injects up to 9,500 characters and lists the remaining rules by path so the agent reads them itself. The implementer, reviewer and issuer currently get part of their rules by path. The validation script reports this as a note.
 - If an agent definition cannot be parsed, the hook prints the reason and exits with code 1. Claude Code shows it as a hook error, and the agent still starts.
 - The files you edit yourself are `CLAUDE.md`, `.claude/settings.json` and `.claude/hooks/`. The sync script never touches them.
@@ -80,8 +80,8 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 | Rules | Skills read the rules in their `metadata.rules`. Agents read the rules listed in their "Rules" section |
 
 - `agents/openai.yaml` sits inside the common skill folder but is a Codex-only file, because Codex reads only that location. It is never copied to other tools and is managed as a generated file.
-- The Codex docs list `sandbox_mode` as a field of agent files. This boilerplate does not set it: a `read-only` sandbox would also block the `gh` commands and test runs these agents need, and one report says the field has no effect from Codex CLI 0.149. Whether it works was not checked.
-- Codex also has hooks, but this boilerplate does not use them. Agents read their rules themselves, so they get the same rules without hooks.
+- The Codex docs list `sandbox_mode` as a field of agent files. This project does not set it: a `read-only` sandbox would also block the `gh` commands and test runs these agents need, and one report says the field has no effect from Codex CLI 0.149. Whether it works was not checked.
+- Codex also has hooks, but this project does not use them. Agents read their rules themselves, so they get the same rules without hooks.
 
 ## Gemini CLI
 
@@ -104,7 +104,7 @@ How sync handles `.gemini/settings.json`:
 
 - Sync rewrites the file as JSON with 2-space indentation when it adds the setting.
 - The Gemini CLI docs describe no per-skill setting that blocks automatic invocation and no hook at agent start. Skills that change the repository rely on their descriptions and the constraints in `AGENTS.md`.
-- The Gemini CLI docs note that for unpaid tier and Google One users, Gemini CLI was replaced by Antigravity CLI on 2026-06-18. This boilerplate has not checked Antigravity CLI.
+- The Gemini CLI docs note that for unpaid tier and Google One users, Gemini CLI was replaced by Antigravity CLI on 2026-06-18. This project has not checked Antigravity CLI.
 
 ## Tools planned for later
 

@@ -2,7 +2,7 @@
 
 # 12. I want to add rules or tools
 
-This boilerplate is split so it can grow with almost no change to the common definitions. Whatever you add, edit only the source, then run `python3 scripts/sync.py` and `python3 scripts/validate.py`. These are docs and rules changes, so make them with the `write-docs` skill on a `docs/<work>` branch ([chapter 04](04-branches.md#when-changing-docs-and-rules)).
+The agent documents of this project are split so they can grow with almost no change to the common definitions. Whatever you add, edit only the source, then run `python3 scripts/sync.py` and `python3 scripts/validate.py`. These are docs and rules changes, so make them with the `write-docs` skill on a `docs/<work>` branch ([chapter 04](04-branches.md#when-changing-docs-and-rules)).
 
 ## I want to add project rules
 

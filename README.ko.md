@@ -14,16 +14,37 @@
 - **내가 만든 설정은 건드리지 않아요**: 쓰던 프로젝트에 넣을 때도, 설정을 다시 만들 때도 내가 만들거나 고친 파일은 그대로 둬요. 겹치는 파일이 있으면 덮어쓰지 않고 알려 주니까 직접 확인하고 정하면 돼요. 이미 운영 중인 프로젝트에도 부담 없이 넣을 수 있어요.
 - **따로 설치할 게 없어요**: Python만 있으면 바로 쓸 수 있어요. 프로젝트에 패키지를 하나도 더하지 않으니 기존 의존성과 부딪히지 않아요. 외부 패키지가 업데이트돼서 갑자기 동작이 깨질 일도 없어요.
 
-## 빠르게 시작하기
+## 설치
+
+이 구성은 [minimal](https://github.com/jinhyeok15/minimal) 저장소에서 받아요. 새 저장소라면 GitHub에서 **Use this template**으로 만들어도 돼요.
+
+이미 있는 프로젝트에는 설치 스크립트로 넣어요. 스크립트는 내 프로젝트에 이미 있는 파일을 덮어쓰지 않고 `skip`으로 알려 줘요.
 
 ```bash
-# 새 저장소: GitHub에서 "Use this template"을 누르거나
 git clone https://github.com/jinhyeok15/minimal.git
-
-# 이미 있는 프로젝트에 설치
+python3 minimal/scripts/install.py <내 프로젝트 경로> --dry-run   # 바꿀 파일만 보여 줘요
 python3 minimal/scripts/install.py <내 프로젝트 경로>
+```
 
-# 공통 정의를 고친 뒤
+- 복사하는 것: `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/settings.json`, `.claude/hooks/`, `adapters/`, `scripts/`, `docs/`, `examples/`
+- 복사하지 않는 것: README, LICENSE, `.github/`, `scripts/install.py`
+- `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`이 이미 있으면, 스크립트가 알려 주는 내용을 직접 합쳐요.
+- 복사가 끝나면 스크립트가 내 프로젝트에서 `scripts/sync.py`를 실행해 실행 환경별 파일을 만들어요.
+
+업데이트는 자동으로 되지 않아요. 스크립트를 다시 실행하면 아직 없는 파일만 복사해요. 바뀐 파일은 minimal 저장소와 직접 비교하세요.
+
+### 이식이 끝난 뒤
+
+- 이 절을 지우고, README와 LICENSE를 내 프로젝트 것으로 바꿔요.
+- 쓰는 언어에 맞게 `.agents/rules/docs.md`의 언어 표와 `scripts/check_docs.py`의 `LANGUAGES`를 고쳐요.
+- `examples/`의 템플릿을 옮긴 뒤 지우려면, 그 폴더를 가리키는 곳(`.agents/rules/index.md`, docs 08·12장)도 고쳐요.
+- Template으로 만들었다면 `.github/`와 `scripts/install.py`는 minimal 저장소의 CI와 설치 도구예요. 필요 없으면 지워요.
+
+## 공통 정의를 고친 뒤
+
+공통 정의를 고친 뒤에는 동기화 스크립트로 실행 환경별 파일을 다시 만들고, 검증 스크립트로 결과를 확인해요.
+
+```bash
 python3 scripts/sync.py
 python3 scripts/validate.py
 ```
@@ -43,7 +64,7 @@ Cursor, GitHub Copilot, OpenCode는 앞으로 더할 예정이에요. 자세한 
 ## 1부. 구조 알아보기
 
 1. [시작 전에 준비할 것이 궁금해요](docs/ko/01-setup.md)
-2. [저장소 구조가 궁금해요](docs/ko/02-architecture.md)
+2. [에이전트 문서 관리 방식이 궁금해요](docs/ko/02-architecture.md)
 
 ## 2부. 작업 방식 익히기
 

@@ -21,11 +21,10 @@ metadata:
 | `spec-folder.md` | Common | Spec folders, work units, decisions in plan.md |
 | `priority.md` | Common | Priority of decision items (P1–P5), labels, decision criteria |
 | `issue.md` | GitHub | Writing issues (decision, measurement and pending approval issues) |
+| `docs.md` | Common | Writing README and `docs/`: languages, reader, sentences, titles, translation |
 
 - Common: rules used in any project.
 - GitHub: read only by skills and agents that use the GitHub way of working (PRs, issues, Milestones, the Project). A project that does not use GitHub can delete these rules together with the skills and agents that list them in `metadata.rules`.
-
-`docs.md` is the documentation rule that applies only to the README and `docs/` of this boilerplate repository. It is not put in `metadata.rules` and is not installed into other projects.
 
 ## Project rules
 

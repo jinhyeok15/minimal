@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Validate the common agent definitions and the generated files.
 
-Runs in this boilerplate and in every project it is installed into. It does
-not look at README or docs/ (this boilerplate checks its own documentation
-with scripts/check_docs.py, which is not installed).
+It does not look at README or docs/; scripts/check_docs.py checks them.
 
 Checks:
   1. Common definitions: frontmatter parses (supported subset only); skills
