@@ -31,7 +31,7 @@ Keep one copy of the user documentation (README and `docs/`) per supported langu
 - The first line of every document is the language switch line. List every supported language, make the current language bold, and link the others to the matching documents.
   - Example (`docs/ko/01-setup.md`): `[English](../en/01-setup.md) | **한국어**`
 - When adding or changing a document, apply the same change to every supported language. Never open a PR that changes only one language.
-- When translating, do not change the technical meaning of code, commands, settings, file names, paths and anchors. Translate only the sentences.
+- When translating, follow "Translation" below.
 - Relative links in a language's documents point to documents of the same language. Point to documents of another language only from the language switch line.
 - To add a new language, add a row to this table, create `README.<code>.md` and `docs/<code>/`, and add the language to the language switch line of every document. Also add it to `LANGUAGES` in `scripts/check_docs.py`.
 - Check unpaired documents and broken links with `python3 scripts/check_docs.py`.
@@ -81,5 +81,52 @@ Keep one copy of the user documentation (README and `docs/`) per supported langu
   - Example: instead of "막혔을 때는 어떻게 하나요?", write "작업이 멈췄을 때 해결 방법이 궁금해요"
 - Write part titles and section headings inside a chapter as statements, with a consistent style at the same level. Do not add explanations in parentheses.
   - Example: instead of "1부. 구조 (minimal)", write "1부. 구조 알아보기"
+
+## Translation
+
+Apply when you write a document in one language from its counterpart in another.
+
+These are references for translation quality. Never change the meaning, rules or structure of the source to follow them.
+
+- MQM: https://www.themqm.org/mqm-pillars/typology/, https://www.w3.org/community/mqmcg/
+- European Commission translation quality: https://translation.ec.europa.eu/languages-and-translation-european-commission/translation-quality_en
+- Google developer documentation style: https://developers.google.com/style/translation, https://developers.google.com/style/prescriptive-documentation
+- Microsoft localization: https://learn.microsoft.com/en-us/globalization/localization/localize-software
+- Requirement levels: RFC 2119, RFC 8174
+
+### Keep the meaning
+
+- Keep the meaning and purpose of the source.
+- Keep the strength of every statement. Obligation stays obligation, prohibition stays prohibition, recommendation stays recommendation, and permission stays permission.
+
+  | Strength | English | Korean |
+  |---|---|---|
+  | Obligation | must, always, imperative | ~해야 해요, ~하세요 |
+  | Prohibition | never, do not | ~하지 않아요, ~하지 마세요 |
+  | Recommendation | should, prefer | ~하는 것이 좋아요 |
+  | Permission | may, can | ~할 수 있어요 |
+
+- Do not drop or change conditions, exceptions, negations, order or scope.
+- Do not summarize, merge, reinterpret or add content.
+- Keep code, commands, settings, file names, paths and anchors as they are.
+- Use one term for one concept, the same term the other documents of that language use.
+
+### Write naturally
+
+- Write as a native writer of the target language would. Do not translate word for word.
+- Follow the sentence rules of that language: "Sentences" above for Korean, and their English counterparts for English.
+
+### Check
+
+Before committing, compare the source and the translation sentence by sentence. Look for these problems:
+
+- omission or addition
+- mistranslation
+- a change of strength, scope or logic
+- wrong terms
+- a changed structure
+- unnatural sentences
+
+Fix what you find. Report what you could not resolve.
 
 For anything else about writing documents, follow the format of the existing documents where possible.
