@@ -25,7 +25,7 @@ Claude Code는 저장소 폴더를 처음 열 때 폴더를 신뢰할지 물어�
 
 ## GitHub 설정 맞추기
 
-AI가 이슈를 만들고 PR을 머지하려면 GitHub 설정이 몇 가지 필요해요. 처음 한 번만 맞추면 돼요. GitHub 업무 방식을 쓰지 않으면 이 절은 건너뛰세요([12장](12-extending.md#github-없이-쓰고-싶어요)).
+AI가 이슈를 만들고 Project에 넣으려면 GitHub 설정이 몇 가지 필요해요. 처음 한 번만 맞추면 돼요. GitHub 업무 방식을 쓰지 않으면 이 절은 건너뛰세요([12장](12-extending.md#github-없이-쓰고-싶어요)).
 
 먼저 GitHub CLI에 Project 권한을 더해요. 브라우저 인증이 필요해서 직접 실행해야 해요.
 

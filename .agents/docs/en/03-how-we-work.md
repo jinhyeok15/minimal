@@ -2,7 +2,7 @@
 
 # 03. How do I share work with AI?
 
-In this project, the AI does everything from creating branches to implementation, testing, review and merging into `dev`. You merge into `main`. You decide what to do and only review the decisions the AI raises as issues. The order of work is defined as skills, so running the skills in order carries the work forward.
+In this project, the AI does everything from creating branches through implementation, testing and review to opening work PRs. You merge every PR, into both `dev` and `main`. You decide what to do and only review the decisions the AI raises as issues. The order of work is defined as skills, so running the skills in order carries the work forward.
 
 ## What you do and what the AI does
 
@@ -11,7 +11,7 @@ In this project, the AI does everything from creating branches to implementation
 | feature | Choose a title for the work bundle (feature) and run `feature-open` | Creates the feature as a Milestone and tells you its title and id |
 | Planning | Put a to-do document in `specs/` and settle open questions | Proposes work units, names, branches and order (`prepare-spec`) |
 | Spec | Run `spec <feature>`, review and merge the spec PR | Creates the spec branch, `plan.md` and spec changes, opens a PR and adds it to the feature (`spec`) |
-| Implementation | Run `orchestrate` | Implements (implementer) → runs verification tests (tester) → reviews (reviewer) → writes issues (issuer) → merges and reports |
+| Implementation | Run `orchestrate` | Implements (implementer) → runs verification tests (tester) → reviews (reviewer) → writes issues (issuer), then reports the PRs to merge |
 | Decisions | Read the issues, decide, then run `github-comments`. Answer pending approvals | Raises only what you must decide as issues and decides the rest by the rules' criteria, recording each decision. Turns decisions left on issues into follow-up specs (`github-comments`) |
 | Wrap-up | Run `feature-close` | Shows the decisions it made, cleans up what you confirmed, leaves a summary in the Project and closes the Milestone |
 | Docs and rules changes | Decide how README, docs, rules or skills should change | Proposes the change and, once confirmed, applies it on a separate branch and opens a PR (`write-docs`) |

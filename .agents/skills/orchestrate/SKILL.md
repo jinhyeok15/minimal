@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Implements, verifies and reviews the specs on dev (specs/<date>_<work>/plan.md) serially with the implementer, tester and reviewer agents, opens issues with the issuer, then merges the work PRs and reports. Use only when the maintainer runs it directly. The argument is [work | all].
+description: Implements, verifies and reviews the specs on dev (specs/<date>_<work>/plan.md) serially with the implementer, tester and reviewer agents, opens issues with the issuer, and reports the work PRs for the maintainer to merge. Use only when the maintainer runs it directly. The argument is [work | all].
 metadata:
   rules: "git.md github.md spec-folder.md priority.md issue.md"
 ---
@@ -83,27 +83,11 @@ When all work items you ran are done, do the following for each feature.
    - For each item, judge whether later procedures assume the result of this work. If they do, it "blocks".
    - Open "blocks" items as pending approval issues of `issue.md` before the final report, with the feature of the work the item came from. The author marker is `/orchestrate`.
 
-## 6. Merge
+## 6. Final report
 
-For each feature, merge the work PRs with a merge commit, starting from the lowest number.
+Move the local branch to dev (`git switch dev && git pull --ff-only`). Then report the following and wait. Never merge PRs.
 
-```bash
-gh pr view <number> --json baseRefName,mergeable
-gh pr edit <number> --base dev
-gh pr merge <number> --merge --delete-branch
-git switch dev && git pull --ff-only
-```
-
-- Delete the work branch while merging. After merging the previous number's PR, if the next PR still does not target dev, change it to dev.
-- After merging all PRs, move the local branch to dev.
-- If `mergeable` is `CONFLICTING` or the merge fails, do not merge that PR or the later-numbered PRs; report them. Never fix conflicts yourself.
-- Do not merge PRs of skipped work items.
-
-## 7. Final report
-
-Report the following and wait.
-
-- Merged PRs, PRs not merged and why
+- Work PRs for the maintainer to merge, per feature, in merge order (lowest number first), with each PR's target branch. For stacked work, add: after merging a PR, change the next PR's target to dev before merging it.
 - New issues: `blocker` first, then `critical`
 - Threads the issuer did not handle, and why
 - Number of PRs with the `agent-decision` label (remaining decisions are checked in `feature-close`)

@@ -1,54 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1456" viewBox="0 0 720 1456" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', Inter, -apple-system, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1518" viewBox="0 0 720 1518" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', Inter, -apple-system, 'Segoe UI', sans-serif">
 <rect width="100%" height="100%" fill="#FFFFFF"/>
 <rect x="416.0" y="40" width="248.0" height="40" rx="16" fill="#111111"/>
 <text x="432.0" y="66" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">feature-open &lt;feature 제목&gt;</tspan></text>
 <text x="60" y="116" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
-<rect x="56.0" y="124" width="305.4" height="40" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="150" font-size="15" fill="#111111" xml:space="preserve"><tspan>Milestone으로 feature 만들기 → 제목과 id</tspan></text>
-<rect x="340.5" y="190" width="323.5" height="40" rx="16" fill="#111111"/>
-<text x="356.5" y="216" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>할 일 문서를 </tspan><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">specs/</tspan><tspan>에 올리고 &quot;작업 정리해 줘&quot;</tspan></text>
-<text x="60" y="266" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
-<rect x="56.0" y="274" width="292.8" height="40" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="300" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">prepare-spec</tspan><tspan>  작업 단위·이름·순서 제안</tspan></text>
-<rect x="605.5" y="340" width="58.5" height="40" rx="16" fill="#111111"/>
-<text x="621.5" y="366" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>확정</tspan></text>
-<rect x="433.3" y="388" width="230.7" height="40" rx="16" fill="#111111"/>
-<text x="449.3" y="414" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">spec &lt;feature id 또는 제목&gt;</tspan></text>
-<text x="60" y="464" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
-<rect x="56.0" y="472" width="466.0" height="40" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="498" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">spec/&lt;작업&gt;</tspan><tspan> 브랜치, </tspan><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">plan.md</tspan><tspan>, 명세 변경 → 스펙 PR(feature에 넣음)</tspan></text>
-<rect x="521.8" y="538" width="142.2" height="40" rx="16" fill="#111111"/>
-<text x="537.8" y="564" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>스펙 PR 검토·머지</tspan></text>
-<rect x="537.0" y="586" width="127.0" height="40" rx="16" fill="#111111"/>
-<text x="553.0" y="612" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">orchestrate</tspan></text>
-<text x="60" y="662" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
-<rect x="56.0" y="670" width="85.0" height="40" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="696" font-size="15" fill="#111111" xml:space="preserve"><tspan>작업마다</tspan></text>
-<rect x="80.0" y="718" width="233.1" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="744" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">implementer</tspan><tspan>  구현 → 작업 PR</tspan></text>
-<rect x="80.0" y="766" width="247.0" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="792" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">tester</tspan><tspan>  검증 테스트 → PR 코멘트</tspan></text>
-<rect x="80.0" y="814" width="288.8" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="840" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">reviewer</tspan><tspan>  리뷰 → 판단 사항마다 P1~P5</tspan></text>
-<rect x="56.0" y="862" width="146.2" height="40" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="888" font-size="15" fill="#111111" xml:space="preserve"><tspan>모든 작업이 끝나면</tspan></text>
-<rect x="80.0" y="910" width="347.0" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="936" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">issuer</tspan><tspan>  P1·P2를 묶어 같은 feature의 이슈로 올림</tspan></text>
-<rect x="80.0" y="958" width="180.9" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="984" font-size="15" fill="#111111" xml:space="preserve"><tspan>머지  앞 번호부터 차례로</tspan></text>
-<rect x="80.0" y="1006" width="246.2" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="1032" font-size="15" fill="#111111" xml:space="preserve"><tspan>보고  머지한 PR, 새 이슈, 승인 대기</tspan></text>
-<rect x="395.4" y="1072" width="268.6" height="40" rx="16" fill="#111111"/>
-<text x="411.4" y="1098" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>이슈를 읽고 정하기, 승인 대기에 답하기</tspan></text>
-<rect x="433.3" y="1120" width="230.7" height="40" rx="16" fill="#111111"/>
-<text x="449.3" y="1146" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">github-comments &lt;이슈 번호&gt;</tspan></text>
-<text x="60" y="1196" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
-<rect x="56.0" y="1204" width="387.0" height="40" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="1230" font-size="15" fill="#111111" xml:space="preserve"><tspan>결정을 후속 스펙 PR로 만들어 이슈와 같은 feature에 넣음</tspan></text>
-<rect x="355.5" y="1270" width="308.5" height="40" rx="16" fill="#111111"/>
-<text x="371.5" y="1296" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">feature-close &lt;feature id 또는 제목&gt;</tspan></text>
-<text x="60" y="1346" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
-<rect x="56.0" y="1354" width="434.9" height="62" rx="16" fill="#EFEFEF"/>
-<text x="72.0" y="1380" font-size="15" fill="#111111" xml:space="preserve"><tspan>AI가 정한 사항(P3~P5)을 보여 주고, 확인한 것을 정리한 뒤 마무리</tspan></text>
-<text x="72.0" y="1402" font-size="15" fill="#111111" xml:space="preserve"><tspan>요약을 남기고 Milestone 닫기</tspan></text>
+<rect x="56.0" y="124" width="361.5" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="150" font-size="15" fill="#111111" xml:space="preserve"><tspan>Milestone으로 feature를 만들었어요. 제목과 id예요.</tspan></text>
+<line x1="236.5" y1="196" x2="270.5" y2="196" stroke="#DADADA"/>
+<line x1="449.5" y1="196" x2="483.5" y2="196" stroke="#DADADA"/>
+<text x="360.0" y="200.5" text-anchor="middle" font-size="13" fill="#8A8A8A">할 일 문서를 specs/에 올려요</text>
+<rect x="544.3" y="234" width="119.7" height="40" rx="16" fill="#111111"/>
+<text x="560.3" y="260" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>작업 정리해 줘</tspan></text>
+<text x="60" y="310" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="318" width="367.2" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="344" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">prepare-spec</tspan><tspan>  작업 단위와 이름, 순서를 정리했어요.</tspan></text>
+<rect x="605.5" y="384" width="58.5" height="40" rx="16" fill="#111111"/>
+<text x="621.5" y="410" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>확정</tspan></text>
+<rect x="433.3" y="432" width="230.7" height="40" rx="16" fill="#111111"/>
+<text x="449.3" y="458" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">spec &lt;feature id 또는 제목&gt;</tspan></text>
+<text x="60" y="508" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="516" width="417.1" height="62" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="542" font-size="15" fill="#111111" xml:space="preserve"><tspan>스펙 PR(</tspan><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">spec/&lt;작업&gt;</tspan><tspan>, </tspan><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">plan.md</tspan><tspan>, 명세 변경)을 열고 feature에</tspan></text>
+<text x="72.0" y="564" font-size="15" fill="#111111" xml:space="preserve"><tspan>넣었어요.</tspan></text>
+<line x1="239.5" y1="610" x2="273.5" y2="610" stroke="#DADADA"/>
+<line x1="446.5" y1="610" x2="480.5" y2="610" stroke="#DADADA"/>
+<text x="360.0" y="614.5" text-anchor="middle" font-size="13" fill="#8A8A8A">스펙 PR을 검토하고 머지해요</text>
+<rect x="537.0" y="648" width="127.0" height="40" rx="16" fill="#111111"/>
+<text x="553.0" y="674" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">orchestrate</tspan></text>
+<text x="60" y="724" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="732" width="190.1" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="758" font-size="15" fill="#111111" xml:space="preserve"><tspan>작업마다 이렇게 진행해요.</tspan></text>
+<rect x="80.0" y="780" width="298.4" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="806" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">implementer</tspan><tspan>  구현하고 작업 PR을 열어요</tspan></text>
+<rect x="80.0" y="828" width="342.9" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="854" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">tester</tspan><tspan>  검증 테스트를 돌리고 PR에 결과를 남겨요</tspan></text>
+<rect x="80.0" y="876" width="354.1" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="902" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">reviewer</tspan><tspan>  리뷰하고 판단 사항마다 P1~P5를 붙여요</tspan></text>
+<rect x="56.0" y="924" width="163.6" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="950" font-size="15" fill="#111111" xml:space="preserve"><tspan>모든 작업이 끝났어요.</tspan></text>
+<rect x="80.0" y="972" width="373.5" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="998" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">issuer</tspan><tspan>  P1·P2를 묶어 같은 feature의 이슈로 올렸어요</tspan></text>
+<rect x="80.0" y="1020" width="303.3" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="1046" font-size="15" fill="#111111" xml:space="preserve"><tspan>보고: 머지할 작업 PR, 새 이슈, 승인 대기예요</tspan></text>
+<line x1="208.4" y1="1092" x2="242.4" y2="1092" stroke="#DADADA"/>
+<line x1="477.6" y1="1092" x2="511.6" y2="1092" stroke="#DADADA"/>
+<text x="360.0" y="1096.5" text-anchor="middle" font-size="13" fill="#8A8A8A">작업 PR을 검토하고 앞 번호부터 머지해요</text>
+<line x1="213.5" y1="1118" x2="247.5" y2="1118" stroke="#DADADA"/>
+<line x1="472.5" y1="1118" x2="506.5" y2="1118" stroke="#DADADA"/>
+<text x="360.0" y="1122.5" text-anchor="middle" font-size="13" fill="#8A8A8A">이슈를 읽고 정한 뒤, 승인 대기에 답해요</text>
+<rect x="433.3" y="1156" width="230.7" height="40" rx="16" fill="#111111"/>
+<text x="449.3" y="1182" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">github-comments &lt;이슈 번호&gt;</tspan></text>
+<text x="60" y="1232" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="1240" width="417.6" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="1266" font-size="15" fill="#111111" xml:space="preserve"><tspan>결정을 후속 스펙 PR로 만들어 이슈와 같은 feature에 넣었어요.</tspan></text>
+<rect x="355.5" y="1306" width="308.5" height="40" rx="16" fill="#111111"/>
+<text x="371.5" y="1332" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">feature-close &lt;feature id 또는 제목&gt;</tspan></text>
+<text x="60" y="1382" font-size="11" letter-spacing="1" fill="#8A8A8A" font-weight="600">AI</text>
+<rect x="56.0" y="1390" width="220.7" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="1416" font-size="15" fill="#111111" xml:space="preserve"><tspan>AI가 정한 사항(P3~P5)이에요.</tspan></text>
+<rect x="56.0" y="1438" width="442.0" height="40" rx="16" fill="#EFEFEF"/>
+<text x="72.0" y="1464" font-size="15" fill="#111111" xml:space="preserve"><tspan>확인한 것을 정리하고 마무리 요약을 남긴 뒤 Milestone을 닫았어요.</tspan></text>
 </svg>

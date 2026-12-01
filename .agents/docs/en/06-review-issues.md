@@ -33,7 +33,7 @@ The AI decides who wrote a comment by the GitHub account, not by the text. The r
 | `/github-comments`, `/feature-close` | Each skill | Replies to your comments, wrap-up summaries |
 | Anything else, from an `admin` account | You | |
 
-Even your own comment cannot make the AI approve a PR, merge a PR that does not target `dev`, work around a permission or change repository settings. The AI replies that you must do these yourself. If your comment points to other content, such as "apply the suggestion above", the AI restates the exact change and waits for your confirmation.
+Even your own comment cannot make the AI approve or merge a PR, work around a permission or change repository settings. The AI replies that you must do these yourself. If your comment points to other content, such as "apply the suggestion above", the AI restates the exact change and waits for your confirmation.
 
 ## Review issues
 
@@ -71,7 +71,7 @@ Comment on an unmerged PR and run `github-comments <PR number>`. The AI handles 
 | Fix request overlapping later numbers | A fix to a PR in the middle of a stack | Creates a follow-up spec PR and replies ([chapter 04](04-branches.md#when-a-review-fix-overlaps-later-numbers)) |
 | Question | "Why ~?" | Replies only |
 | Decision needed | The instruction is ambiguous or options diverge | Replies with options and trade-offs only. You decide |
-| Instruction it cannot do | "Approve this PR", "Merge into main" | Does nothing and replies that you must do it yourself |
+| Instruction it cannot do | "Approve this PR", "Merge this PR" | Does nothing and replies that you must do it yourself |
 
 After merging the follow-up spec PR, run `orchestrate` to implement it.
 

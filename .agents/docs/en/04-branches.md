@@ -2,14 +2,14 @@
 
 # 04. What is the branch strategy?
 
-Each work item uses two branches: a `spec/<work>` branch for writing the spec and a `<type>/<work>` branch for implementing it. The AI creates branches and merges work PRs. Still, knowing these rules helps you read the issues and PRs the AI opens. The originals are [.agents/rules/git.md](../../rules/git.md) for branches and commits, and [.agents/rules/github.md](../../rules/github.md) for PRs.
+Each work item uses two branches: a `spec/<work>` branch for writing the spec and a `<type>/<work>` branch for implementing it. The AI creates branches and opens work PRs; you merge them. Still, knowing these rules helps you read the issues and PRs the AI opens. The originals are [.agents/rules/git.md](../../rules/git.md) for branches and commits, and [.agents/rules/github.md](../../rules/github.md) for PRs.
 
 ## Base branches
 
 | Branch | Purpose | Who merges |
 |---|---|---|
 | `main` | Release baseline | You |
-| `dev` | Integration baseline. Every work branch starts here | Work PRs: the AI. Everything else: you |
+| `dev` | Integration baseline. Every work branch starts here | You |
 
 ## Branch names
 
@@ -41,7 +41,7 @@ PRs:       dev ← 01, 01 ← 02, 02 ← 03
 ```
 
 - Example: `spec/01-user-login`, `spec/02-user-logout`
-- The AI merges work PRs in order, starting from the lowest number. When the AI merges 01 and deletes the 01 branch, the PR of 02 is retargeted to `dev`.
+- Merge work PRs in order, starting from the lowest number. After merging 01, change the target of the PR of 02 to `dev`, then merge 02. The `orchestrate` report lists the merge order and each target branch.
 
 ## When a review fix overlaps later numbers
 

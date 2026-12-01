@@ -49,7 +49,7 @@ Read only by skills and agents that do GitHub work.
 | Item | Summary |
 |---|---|
 | Language | PRs, issues and comments are written in the language you use. Markers, labels and commands stay as they are |
-| PRs | Titles use the commit format. The AI never approves. The AI merges work PRs after writing issues; you merge spec PRs and docs/rules PRs |
+| PRs | Titles use the commit format. The AI never approves or merges. You merge every PR, and work PRs starting from the lowest number |
 | Features and the Project | A feature is a repository Milestone. You create it with `feature-open`; PRs and issues get the feature and are added to the Project. You set the Iteration |
 | Review threads | P1/P2 threads are moved to issues, then resolved. P3–P5 threads stay open until `feature-close` |
 | Referring to work | Use PR numbers, commit SHAs and comment URLs. Inside repository files, use full URLs |

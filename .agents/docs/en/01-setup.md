@@ -25,7 +25,7 @@ Claude Code asks whether you trust the folder the first time you open it. The pe
 
 ## Set up GitHub
 
-The AI needs a few GitHub settings to open issues and merge PRs. You only need to set them once. Skip this section if you do not use the GitHub way of working ([chapter 12](12-extending.md#i-want-to-use-it-without-github)).
+The AI needs a few GitHub settings to open issues and add them to the Project. You only need to set them once. Skip this section if you do not use the GitHub way of working ([chapter 12](12-extending.md#i-want-to-use-it-without-github)).
 
 First, add the Project scope to GitHub CLI. It needs browser authentication, so run it yourself.
 
