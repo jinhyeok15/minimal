@@ -49,7 +49,7 @@ When `orchestrate` continues an open work PR, decide the step to start from by t
 ## After all work items are done
 
 ```text
-issuer (per feature) → pending approval issues → merge (from the lowest number) → final report
+issuer (per feature) → pending approval issues → final report
 ```
 
 ## Progress rules
@@ -80,5 +80,5 @@ The cases below are exceptions. Whether a single work item or a full run, do not
 
 ## Human approval
 
-- Agents never approve PRs. Only the Orchestrator merges, and only work PRs that target dev (`github.md`, PRs).
+- Agents never approve or merge PRs. The maintainer merges the work PRs listed in the final report (`github.md`, PRs).
 - Work with nothing to decide that cannot run without the maintainer's approval (publishing externally, deleting data, etc.) is gathered as pending approval in the final report.

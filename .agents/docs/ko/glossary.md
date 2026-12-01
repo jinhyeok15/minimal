@@ -28,7 +28,7 @@
 | allow, deny | 실행 환경의 권한 규칙. allow는 확인 없이 실행하고, deny는 실행하지 못하게 막아요 |
 | feature | 함께 다루는 작업 묶음. 저장소의 Milestone 하나로, 내가 `feature-open`으로 만들어요. 제목과 id(Milestone 번호)가 있어요 |
 | Milestone | GitHub에서 이슈와 PR을 묶는 단위. 제목, 설명, 진행률이 있고 열고 닫을 수 있어요. 이 저장소는 feature로 써요 |
-| Orchestrator | `orchestrate` 스킬을 실행한 메인 세션. 에이전트를 차례로 실행하고 작업 PR을 머지해요 |
+| Orchestrator | `orchestrate` 스킬을 실행한 메인 세션. 에이전트를 차례로 실행하고 머지할 작업 PR을 보고해요 |
 | issuer | reviewer가 P1·P2로 표시한 판단 사항을 묶어 이슈로 올리는 에이전트 |
 | Iteration | GitHub Project의 스프린트 기간 필드. 내가 직접 정해요 |
 | stacked PR | 앞 번호 브랜치를 대상으로 연 PR. 앞 PR부터 차례로 머지해요 |

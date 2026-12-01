@@ -61,15 +61,14 @@ When all work items are done, it continues like this.
 ```text
 → issuer           Groups what you must decide (P1/P2) into issues of the same feature
 → pending approval Items that block later work unless approved are also opened as issues
-→ merge            Merges work PRs, starting from the lowest number
 → report
 ```
 
 - If a test fails or the review verdict is "changes needed", the implementer fixes it, up to two times.
-- At the end it reports merged PRs, new issues, the number of PRs with AI decisions, and pending approvals.
+- At the end it reports the work PRs to merge (order and target branch), new issues, the number of PRs with AI decisions, and pending approvals. The AI never merges PRs.
 - When running several work items, it reports once at the end. Work items it could not finish are skipped, with reasons.
 
-After the report, review the issues as in [chapter 06](06-review-issues.md).
+After the report, review the issues as in [chapter 06](06-review-issues.md), then review the work PRs and merge them in the order of the report.
 
 ---
 

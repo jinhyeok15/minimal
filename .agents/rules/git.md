@@ -15,7 +15,7 @@ Before changing files or committing or pushing, always check where you are and t
 | Branch | Purpose | Who merges |
 |---|---|---|
 | `main` | Release baseline | Maintainer |
-| `dev` | Integration baseline. The branch origin and PR target of every work branch | Work PRs: Orchestrator. Everything else: maintainer |
+| `dev` | Integration baseline. The branch origin and PR target of every work branch | Maintainer |
 
 ## Work branches
 
