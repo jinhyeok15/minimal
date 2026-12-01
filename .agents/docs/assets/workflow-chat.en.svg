@@ -35,10 +35,10 @@
 <text x="72.0" y="910" font-size="15" fill="#111111" xml:space="preserve"><tspan>When all work items are done</tspan></text>
 <rect x="80.0" y="932" width="402.1" height="40" rx="16" fill="#EFEFEF"/>
 <text x="96.0" y="958" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">issuer</tspan><tspan>  Group P1/P2 into issues of the same feature</tspan></text>
-<rect x="80.0" y="980" width="375.7" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="1006" font-size="15" fill="#111111" xml:space="preserve"><tspan>merge  In order, starting from the lowest number</tspan></text>
-<rect x="80.0" y="1028" width="392.1" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="1054" font-size="15" fill="#111111" xml:space="preserve"><tspan>report  Merged PRs, new issues, pending approvals</tspan></text>
+<rect x="80.0" y="980" width="444.1" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="1006" font-size="15" fill="#111111" xml:space="preserve"><tspan>report  Work PRs to merge, new issues, pending approvals</tspan></text>
+<rect x="404.5" y="1046" width="259.5" height="40" rx="16" fill="#111111"/>
+<text x="420.5" y="1072" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>Review and merge the work PRs</tspan></text>
 <rect x="246.4" y="1094" width="417.6" height="40" rx="16" fill="#111111"/>
 <text x="262.4" y="1120" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>Read the issues and decide, answer pending approvals</tspan></text>
 <rect x="372.8" y="1142" width="291.2" height="40" rx="16" fill="#111111"/>

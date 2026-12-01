@@ -47,7 +47,7 @@ Categorize each comment. For a thread, read up to the earlier comments to judge 
 |---|---|---|
 | Question or request for explanation | "Why ~?", "Is ~ appropriate?", "Check whether ~" | Reply only |
 | Decision needed | The instruction is ambiguous or options diverge | Reply with only the options and trade-offs, and change nothing. Do not conclude |
-| Instruction that cannot be done | Approving a PR, merging a PR that does not target dev, working around permissions, and other things the rules forbid agents | Do not execute; reply that the maintainer must do it directly |
+| Instruction that cannot be done | Approving or merging a PR, working around permissions, and other things the rules forbid agents | Do not execute; reply that the maintainer must do it directly |
 
 ## 4. Reply format
 

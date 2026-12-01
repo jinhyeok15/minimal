@@ -34,10 +34,10 @@
 <text x="72.0" y="888" font-size="15" fill="#111111" xml:space="preserve"><tspan>모든 작업이 끝나면</tspan></text>
 <rect x="80.0" y="910" width="347.0" height="40" rx="16" fill="#EFEFEF"/>
 <text x="96.0" y="936" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">issuer</tspan><tspan>  P1·P2를 묶어 같은 feature의 이슈로 올림</tspan></text>
-<rect x="80.0" y="958" width="180.9" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="984" font-size="15" fill="#111111" xml:space="preserve"><tspan>머지  앞 번호부터 차례로</tspan></text>
-<rect x="80.0" y="1006" width="246.2" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="1032" font-size="15" fill="#111111" xml:space="preserve"><tspan>보고  머지한 PR, 새 이슈, 승인 대기</tspan></text>
+<rect x="80.0" y="958" width="276.8" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="984" font-size="15" fill="#111111" xml:space="preserve"><tspan>보고  머지할 작업 PR, 새 이슈, 승인 대기</tspan></text>
+<rect x="521.8" y="1024" width="142.2" height="40" rx="16" fill="#111111"/>
+<text x="537.8" y="1050" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>작업 PR 검토·머지</tspan></text>
 <rect x="395.4" y="1072" width="268.6" height="40" rx="16" fill="#111111"/>
 <text x="411.4" y="1098" font-size="15" fill="#FFFFFF" xml:space="preserve"><tspan>이슈를 읽고 정하기, 승인 대기에 답하기</tspan></text>
 <rect x="433.3" y="1120" width="230.7" height="40" rx="16" fill="#111111"/>
