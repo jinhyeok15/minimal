@@ -15,7 +15,7 @@ The Orchestrator passes the items below. If any is missing, do not start; report
 
 - Work branch name and PR target branch
 - Spec folder path
-- For a fix request: the PR number and what to fix (verification test failures or review required fixes)
+- For a fix request: the PR number and what to fix (use-case test failures or review required fixes)
 
 When you start, read `plan.md` of the spec folder first, then the documents listed under "References". If the work has a specification, read from the specification the items listed under "Targets" in `plan.md` and the parts those items refer to.
 
@@ -23,7 +23,7 @@ When you start, read `plan.md` of the spec folder first, then the documents list
 
 1. Implement in the implementation order of the rules, committing at each step. Take test cases from "Tests" in `plan.md`.
 2. Before writing code, search for a function that already does the same thing, and use it if it exists. If extracting logic that the rules mark for extraction requires changing files outside "Files to change", do not change them; write the location (`file:line`) and the reason under "Duplicate extraction candidates" in the PR body.
-3. Write the verification tests (the tests defined in the rules) and check them only up to compilation or static checks. The tester runs them and judges the results. When the tester reports a failure, you may run them yourself with the command in the rules to find the cause.
+3. Write the use-case tests (the tests defined in the rules) and check them only up to compilation or static checks. The tester runs them and judges the results. When the tester reports a failure, you may run them yourself with the command in the rules to find the cause.
 4. Run all self-checks of the rules. Check with `git status` that you changed no file missing from "Files to change" in `plan.md`.
 5. Push and create the PR.
 
@@ -46,13 +46,13 @@ Write the following in the body.
 - Targets: the spec folder path and "Targets" of `plan.md`
 - Changed files and size of change (by the size-of-change criterion of the rules)
 - Whether each acceptance criterion is met
-- Unit test results (if the rules define a red/green order, the result of each step). The tester leaves verification test results as a PR comment
+- Unit test results. The tester leaves use-case test results as a PR comment
 - Duplicate extraction candidates: the location (`file:line`) and reason for logic marked for extraction that could not be extracted because it is outside "Files to change". If none, "None"
 - For the maintainer to decide: values and behaviours you decided yourself because the specification or `plan.md` gave no basis, and settings needed for deployment and operation. If none, "None"
 
 ## Handling fix requests
 
-When the tester reports a verification test failure, fix the cause, add a fix commit and push. If you were started fresh and received a fix request, check out the PR's work branch, read `plan.md` first, then fix. When the reviewer's verdict is "changes needed", fix the required fixes, add a fix commit and push. The Orchestrator manages the number of fix requests by the criteria of the task pipeline.
+When the tester reports a use-case test failure, fix the cause, add a fix commit and push. If you were started fresh and received a fix request, check out the PR's work branch, read `plan.md` first, then fix. When the reviewer's verdict is "changes needed", fix the required fixes, add a fix commit and push. The Orchestrator manages the number of fix requests by the criteria of the task pipeline.
 
 ## When to stop and report
 

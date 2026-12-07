@@ -27,10 +27,10 @@ metadata:
 
 ## Project rules
 
-Add project rules (implementation order, code rules, verification tests, etc.) to the table above with the scope `Project`, and add their names to `metadata.rules` of the definitions that need them. Examples are in `.agents/examples/project-rules/`.
+Add project rules (implementation order, code design, infrastructure, use-case tests, etc.) to the table above with the scope `Project`, and add their names to `metadata.rules` of the definitions that need them. Examples are in `.agents/examples/project-rules/`.
 
 | Agent | Project rules to add |
 |---|---|
-| `implementer` | Implementation order, code and test rules |
-| `reviewer` | Code and test rules |
-| `tester` | Verification test rules |
+| `implementer` | Implementation order, code design, infrastructure, code and test rules |
+| `reviewer` | Code design, infrastructure, code and test rules |
+| `tester` | Use-case test rules |

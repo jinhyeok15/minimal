@@ -51,7 +51,7 @@ Each work item goes through these steps. The order is defined in [.agents/workfl
 ```text
 Create the work branch
 → implementer  Implements and opens a work PR
-→ tester       Runs verification tests and leaves the result as a PR comment
+→ tester       Runs use-case tests and leaves the result as a PR comment
 → reviewer     Reviews against the spec, acceptance criteria and rules, and leaves a verdict
 → Remove the spec folder
 ```

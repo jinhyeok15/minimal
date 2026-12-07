@@ -31,8 +31,8 @@
 <text x="72.0" y="758" font-size="15" fill="#111111" xml:space="preserve"><tspan>Here is how each work item goes.</tspan></text>
 <rect x="80.0" y="780" width="382.0" height="40" rx="16" fill="#EFEFEF"/>
 <text x="96.0" y="806" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">implementer</tspan><tspan>  Implements it and opens a work PR</tspan></text>
-<rect x="80.0" y="828" width="429.6" height="40" rx="16" fill="#EFEFEF"/>
-<text x="96.0" y="854" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">tester</tspan><tspan>  Runs verification tests and comments on the PR</tspan></text>
+<rect x="80.0" y="828" width="399.6" height="40" rx="16" fill="#EFEFEF"/>
+<text x="96.0" y="854" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">tester</tspan><tspan>  Runs use-case tests and comments on the PR</tspan></text>
 <rect x="80.0" y="876" width="386.7" height="40" rx="16" fill="#EFEFEF"/>
 <text x="96.0" y="902" font-size="15" fill="#111111" xml:space="preserve"><tspan font-family="'SF Mono', Menlo, 'JetBrains Mono', Consolas, monospace" font-size="14">reviewer</tspan><tspan>  Reviews it and gives each finding P1–P5</tspan></text>
 <rect x="56.0" y="924" width="201.3" height="40" rx="16" fill="#EFEFEF"/>

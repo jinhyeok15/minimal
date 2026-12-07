@@ -57,7 +57,7 @@
 |---|---|---|
 | 공통(Universal) | 항상 지키는 제약, 작업 규칙, 에이전트의 역할, 스킬의 절차, 작업 방식 문서 | `AGENTS.md`, `.agents/`, `.agents/docs/` |
 | 실행 환경 전용(Provider-specific) | 에이전트의 도구 제한과 모델, 스킬의 자동 호출 금지와 인자 안내, 권한 | `.agents/adapters/<실행 환경>/mapping.json`, `.claude/settings.json` 같은 직접 작성한 설정 |
-| 프로젝트 전용 | 구현 순서, 검증 테스트 명령, 언어·DB·API 명세 규칙, 로컬 환경 작업 | 프로젝트 규칙(`.agents/rules/`, 범위 `Project`)과 프로젝트 스킬. 템플릿은 `.agents/examples/`에 있어요([12장](12-extending.md)) |
+| 프로젝트 전용 | 구현 순서, 유즈케이스 테스트 명령, 코드 설계, 인프라, 언어·DB·API 명세 규칙, 로컬 환경 작업 | 프로젝트 규칙(`.agents/rules/`, 범위 `Project`)과 프로젝트 스킬. 템플릿은 `.agents/examples/`에 있어요([12장](12-extending.md)) |
 | 실행 기록(Runtime) | 대화 기록, 실행 상태, 접속 정보 | 저장소에 넣지 않아요. 실행 상태가 필요하면 `.runtime/`에 두고, Git에서는 빼요 |
 
 같은 내용은 한 곳에만 둬요. 예를 들어 스킬이나 에이전트가 읽을 규칙 목록은 정의마다 `metadata.rules`에 한 번만 적어요.

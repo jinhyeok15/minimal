@@ -32,10 +32,9 @@ Write what is done and why, in 2–3 sentences.
 
 ## Tests
 
-Test writing rules follow the project rules. Write only the situations to test below. For verification tests, write the input and expected result of each situation.
+Test writing rules follow the project rules. Write only the situations to test below. For use-case tests, write the input and expected result of each situation.
 
-- Unit tests:
-- Verification tests:
+- Use-case tests:
 
 ## Decisions
 

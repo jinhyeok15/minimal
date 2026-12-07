@@ -9,12 +9,12 @@ paths:
 
 The order followed when implementing one work item of a spec. Do not follow this order in the spec step (writing plan.md).
 
-The first commit of a work branch is a failing unit test (red). Commit at each step so the commit history alone shows the order red → green → implementation.
+Each commit keeps the build and features working (`git.md`, commits). Do not commit failing tests on their own.
 
-1. **Red**: define input and output types and the interfaces of dependencies from the specification, and make the target function return only a zero value or a not-implemented error. Write unit tests with fake dependencies. Take the cases from "Tests" of `plan.md`. Check the failure with `<unit test command>` and commit. Write the names of the failing tests in the body of the commit message.
-2. **Green**: implement until the unit tests pass, and commit.
+1. **Interfaces and unit tests**: define input and output types and the interfaces of dependencies from the specification. Write unit tests with fake dependencies before the implementation.
+2. **Implementation**: implement until the unit tests pass with `<unit test command>`, and commit the unit tests together with the implementation. Unit tests run only locally; do not add them to CI.
 3. **Remaining layers**: write `<the project's layer order, such as the storage layer and handlers>` in turn, committing per layer. Commit generated code separately from the rest.
-4. **Verification tests**: write verification tests as in `verification-test.md`. Do not run them; only check them with `<compile or static check command>`.
+4. **Use-case tests**: write use-case tests as in `use-case-test.md`, taking the cases from "Tests" of `plan.md`. Do not run them; only check them with `<compile or static check command>`.
 5. **Self-checks**: run all of the following.
    - `<format check command>`, `<static analysis command>`
    - Check with `git status` that you changed no file missing from "Files to change" in `plan.md`.

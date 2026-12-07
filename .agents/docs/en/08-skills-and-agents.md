@@ -36,7 +36,7 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 | Agent | What it does | What it does not do |
 |---|---|---|
 | implementer | Implements one spec work item in the rules' implementation order, then commits, pushes and opens a PR | Work outside the spec, changing the spec, changing README, docs or agent definitions, approving or merging |
-| tester | Runs the verification tests and leaves the result as a PR comment | Changing files, fixing failures |
+| tester | Runs the use-case tests and leaves the result as a PR comment | Changing files, fixing failures |
 | reviewer | Reviews against the spec, acceptance criteria and rules, and leaves a verdict. Gives each finding a priority and decides P3–P5 itself in replies | Changing files, running tests, approving or merging |
 | issuer | Groups findings the reviewer marked P1/P2 into issues of the same feature | Changing files, changing priorities, approving or merging |
 

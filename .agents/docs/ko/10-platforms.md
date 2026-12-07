@@ -56,7 +56,7 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 
 - deny는 allow보다 먼저 적용되고, 다른 설정 파일의 allow로 풀 수 없어요.
 - deny는 명령의 일반적인 형태를 막아요. 스크립트로 감싸 실행하는 것 같은 모든 우회를 막는 보안 경계는 아니에요.
-- 검증 테스트 명령이나 위험한 정리 명령처럼 프로젝트에만 필요한 권한은 프로젝트에서 더해요([12장](12-extending.md#프로젝트-규칙을-더하고-싶어요)).
+- 유즈케이스 테스트 명령이나 위험한 정리 명령처럼 프로젝트에만 필요한 권한은 프로젝트에서 더해요([12장](12-extending.md#프로젝트-규칙을-더하고-싶어요)).
 
 ### 실제로 막는 것과 지침으로만 지키는 것
 
@@ -64,7 +64,7 @@ Claude Code는 Claude Code 2.1.140으로 확인했어요. Codex와 Gemini CLI는
 |---|---|
 | reviewer, tester, issuer는 파일을 고치지 않아요 | 일부만 막아요. `tools`에 Write와 Edit 도구가 없어요. 하지만 `Bash`가 있어서 셸 명령으로는 파일을 바꿀 수 있어요. 나머지는 지침으로 지켜요 |
 | 에이전트는 허용된 경우 말고는 커밋, push, 머지, 승인을 하지 않아요 | 지침으로만 지켜요. GitHub는 PR 작성자가 그 PR을 승인하지 못하게 해요 |
-| `main`으로의 머지 | GitHub의 branch protection이나 ruleset으로 막으세요. GitHub에서 내가 직접 설정해요. AI는 저장소 보안 설정을 바꾸지 않아요 |
+| `stage`와 `main`으로의 머지 | GitHub의 branch protection이나 ruleset으로 막으세요. GitHub에서 내가 직접 설정해요. AI는 저장소 보안 설정을 바꾸지 않아요 |
 
 ## OpenAI Codex
 

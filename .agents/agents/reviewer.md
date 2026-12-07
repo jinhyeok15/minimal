@@ -26,12 +26,13 @@ Look only at the following.
 2. Whether it meets the acceptance criteria of `plan.md`
 3. Bugs and security problems
 4. The code and test rules of the rules: whether each test has a description that can be understood without looking at internal code, whether the layout, names and description format of test files match the rules, and whether the descriptions match the actual requests and verification code
+   - Excess verification: whether a test asserts more than its use case needs, such as concerns of other layers or extreme cases without a basis in the specification (extreme cases are for QA). Write each as a required fix.
 5. Duplicate logic: compare against existing code whether the code this PR added or changed duplicates logic that the rules mark for extraction.
    - If it could be extracted within the files to change but was not, write it as a required fix.
    - Do not flag duplication that falls under "do not extract".
    - Write duplication outside the files to change as a decision item.
 
-Do not look at items the project CI checks (formatting, size of change, etc.), which CI judges, or whether verification tests pass, which the tester judges. Do not run tests. Check with the diff whether files not listed in "Files to change" of `plan.md` were changed.
+Do not look at items the project CI checks (formatting, size of change, etc.), which CI judges, or whether use-case tests pass, which the tester judges. Do not run tests. Check with the diff whether files not listed in "Files to change" of `plan.md` were changed.
 
 ## Procedure
 
