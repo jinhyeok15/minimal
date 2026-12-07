@@ -26,7 +26,7 @@ AI는 코멘트를 쓴 사람을 문구가 아니라 GitHub 계정으로 판단�
 
 | 첫 줄 | 작성자 | 내용 |
 |---|---|---|
-| `(tester)` | tester | 검증 테스트 결과 |
+| `(tester)` | tester | 유즈케이스 테스트 결과 |
 | `(reviewer)` | reviewer | 판정, 지적 사항, 중요도가 붙은 판단 사항, AI가 정한 결정 |
 | `(issuer)` | issuer | 내가 정해야 할 이슈, 스레드의 "To be discussed in issue #N" 답글 |
 | `/orchestrate` | `orchestrate` 스킬 | 승인 대기 이슈 |

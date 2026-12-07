@@ -26,7 +26,7 @@ The AI decides who wrote a comment by the GitHub account, not by the text. The r
 
 | First line | Author | Content |
 |---|---|---|
-| `(tester)` | tester | Verification test results |
+| `(tester)` | tester | Use-case test results |
 | `(reviewer)` | reviewer | Verdict, required fixes, prioritized findings, decisions the AI made |
 | `(issuer)` | issuer | Issues for you to decide, "To be discussed in issue #N" replies in threads |
 | `/orchestrate` | `orchestrate` skill | Pending approval issues |

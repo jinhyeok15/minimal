@@ -56,7 +56,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 
 - deny applies before allow, and an allow in another settings file cannot lift it.
 - deny blocks the usual forms of a command. It is not a security boundary against every workaround, such as wrapping a command in a script.
-- Project-only permissions, such as the verification test command or dangerous cleanup commands, are added in the project ([chapter 12](12-extending.md#i-want-to-add-project-rules)).
+- Project-only permissions, such as the use-case test command or dangerous cleanup commands, are added in the project ([chapter 12](12-extending.md#i-want-to-add-project-rules)).
 
 ### What is enforced and what is only instructed
 
@@ -64,7 +64,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 |---|---|
 | The reviewer, tester and issuer do not edit files | Partly enforced: `tools` gives them no Write or Edit tool. They still have `Bash`, so a shell command could change files. The rest is kept by instructions |
 | Agents do not commit, push, merge or approve except where allowed | Instructions only. GitHub itself does not let a PR's author approve that PR |
-| Merges into `main` | Protect it with GitHub branch protection or rulesets. You set these on GitHub; the AI never changes repository security settings |
+| Merges into `stage` and `main` | Protect them with GitHub branch protection or rulesets. You set these on GitHub; the AI never changes repository security settings |
 
 ## OpenAI Codex
 

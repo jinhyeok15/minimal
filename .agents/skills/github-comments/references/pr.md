@@ -42,7 +42,7 @@ If they overlap, categorize it as "stack conflict risk". If this PR is the last 
    git switch <headRefName> && git pull --ff-only
    ```
 2. For a spec PR (`spec/*`), fix the spec documents and the specification as the rules say. Write what the review instructed under the decisions of `plan.md` as `(confirmed by maintainer)` and put the comment URL in the background.
-3. For a work PR, also read the rules listed in `metadata.rules` of `.agents/agents/implementer.md`, and follow the procedure of `.agents/agents/implementer.md`. After fixing, run the self-checks and unit tests of the rules, and if code changed, run the verification tests again with the tester.
+3. For a work PR, also read the rules listed in `metadata.rules` of `.agents/agents/implementer.md`, and follow the procedure of `.agents/agents/implementer.md`. After fixing, run the self-checks and unit tests of the rules, and if code changed, run the use-case tests again with the tester.
 4. Commit and push as the rules say.
 
 ## 4. Follow-up spec (stack conflict risk)

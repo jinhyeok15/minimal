@@ -57,7 +57,7 @@ Everything related to agents has a fixed place, depending on what kind of conten
 |---|---|---|
 | Universal | Constraints that always apply, work rules, agents' roles, skills' procedures, the way-of-working docs | `AGENTS.md`, `.agents/`, `.agents/docs/` |
 | Provider-specific | Agents' tool restrictions and models, skills' blocking of automatic invocation and argument hints, permissions | `.agents/adapters/<tool>/mapping.json`, and hand-written settings such as `.claude/settings.json` |
-| Project-specific | Implementation order, verification test commands, language, database and API spec rules, local environment tasks | Project rules (`.agents/rules/`, scope `Project`) and project skills. Templates are in `.agents/examples/` ([chapter 12](12-extending.md)) |
+| Project-specific | Implementation order, use-case test commands, code design, infrastructure, language, database and API spec rules, local environment tasks | Project rules (`.agents/rules/`, scope `Project`) and project skills. Templates are in `.agents/examples/` ([chapter 12](12-extending.md)) |
 | Runtime | Conversation history, run state, connection secrets | Never in the repository. If you need run state, keep it in `.runtime/`, which Git ignores |
 
 Keep each piece of content in one place only. For example, the list of rules a skill or agent reads is written once, in `metadata.rules` of its definition.
