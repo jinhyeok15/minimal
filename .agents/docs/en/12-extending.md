@@ -6,17 +6,19 @@ The agent documents of this project are split so they can grow with almost no ch
 
 ## I want to add project rules
 
-The implementer needs an implementation order and the tester needs a verification test command in the rules before they can work. Both differ by project, so they are provided only as templates.
+The implementer needs an implementation order and the tester needs a use-case test command in the rules before they can work. Both differ by project, so they are provided only as templates.
 
 1. Copy the templates in [.agents/examples/project-rules/](../../examples/project-rules/) into `.agents/rules/`.
    - `workflow.md`: implementation order, self-checks, size of change
-   - `verification-test.md`: the verification test command and writing rules
+   - `use-case-test.md`: the use-case test command and writing rules
+   - `code-design.md`: code design rules (interfaces first, separated dependencies, layered cross-cutting features, etc.)
+   - `infrastructure.md`: infrastructure as code and traceable deployment
 2. Replace the `<...>` placeholders for your project. You can add more rules, such as code rules or specification rules.
 3. Add a row for each rule to the rules table of [.agents/rules/index.md](../../rules/index.md) with the scope `Project`.
 4. Add the rule names to `metadata.rules` of the definitions that need them.
-   - `.agents/agents/implementer.md`: the implementation order and code/test rules
-   - `.agents/agents/reviewer.md`: code/test rules
-   - `.agents/agents/tester.md`: the verification test rule
+   - `.agents/agents/implementer.md`: the implementation order, code design, infrastructure and code/test rules
+   - `.agents/agents/reviewer.md`: code design, infrastructure and code/test rules
+   - `.agents/agents/tester.md`: the use-case test rule
    - A skill that needs a rule: its `SKILL.md`
 
    ```yaml
@@ -32,7 +34,7 @@ paths:
 ---
 ```
 
-Also add the verification test command to the tool's permission settings so the tester runs it without a prompt. For Claude Code, add it to `permissions.allow` in `.claude/settings.json`. Add dangerous commands (deleting data, connecting to a database directly, etc.) to `permissions.deny`.
+Also add the use-case test command to the tool's permission settings so the tester runs it without a prompt. For Claude Code, add it to `permissions.allow` in `.claude/settings.json`. Add dangerous commands (deleting data, connecting to a database directly, etc.) to `permissions.deny`.
 
 ## I want to add a project skill
 

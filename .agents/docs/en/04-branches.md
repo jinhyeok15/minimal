@@ -9,7 +9,10 @@ Each work item uses two branches: a `spec/<work>` branch for writing the spec an
 | Branch | Purpose | Who merges |
 |---|---|---|
 | `main` | Release baseline | You |
+| `stage` | QA baseline. Merged from `dev`, and merged into `main` after passing QA. The project decides how to run QA | You |
 | `dev` | Integration baseline. Every work branch starts here | You |
+
+Changes flow `dev` → `stage` → `main`.
 
 ## Branch names
 
@@ -59,6 +62,8 @@ Work: feat/14 → <type>/15-<work>, PR: feat/14 ← 15
 
 ## Commit and PR titles
 
+- A commit is a change that cannot be split further while keeping the build and features working.
+- A PR is the smallest bundle of commits that completes one meaningful change.
 - Format: `<type>(<scope>): <summary>`. Example: `feat(auth): implement email login`
 - The summary describes the actual change instead of repeating the branch's `<work>` name.
 

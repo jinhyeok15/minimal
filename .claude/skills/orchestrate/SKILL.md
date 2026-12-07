@@ -62,7 +62,7 @@ git checkout origin/dev -- specs/<YYYY-MM-DD>_<work>
 git commit -m "docs(spec): bring in <work> spec"
 ```
 
-## 3. Implementation, verification tests, review
+## 3. Implementation, use-case tests, review
 
 Run the implementer, tester and reviewer as in "Flow of one work item" of the task pipeline. When the implementer creates the PR, set the spec's feature on the PR and add it to the Project. Keep the P1/P2 thread URLs the reviewer reported, per PR, adding the URLs of every review in this run. For a PR whose reviewer reports you did not receive in this run, such as a resumed PR, collect the URLs of the `[P1]`/`[P2]` line comments in every review of that PR that is an agent comment (comment authors and trust of the rules).
 

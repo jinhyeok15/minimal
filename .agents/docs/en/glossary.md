@@ -8,7 +8,6 @@ The terms used in the documentation.
 
 | Term | Meaning |
 |---|---|
-| Verification test | The test the tester runs for every PR. What to run is defined in the project rules |
 | Decision criteria | The order the AI follows when deciding P3–P5: spec, correctness, compatibility, operational stability, performance, scope of change, maintainability |
 | Maintainer (관리자) | The person who decides the work and reviews the decisions the AI raises as issues. Skill and agent documents call you this |
 | Rules | The working rules in `.agents/rules/`. The AI follows them; you use them as review criteria |
@@ -20,6 +19,7 @@ The terms used in the documentation.
 | Spec | The document (`plan.md`) with a work item's goal, scope, acceptance criteria and decisions |
 | Pending approval | Work with nothing to decide that the AI runs only with your approval, such as re-initializing a local database or publishing externally |
 | Agent (subagent) | An AI worker a skill delegates to: implementer, tester, reviewer, issuer |
+| Use-case test | The test that finally verifies each feature's use cases. The tester runs it for every PR, and it is the only test in CI. What to run is defined in the project rules |
 | Acceptance criteria | The conditions for calling a work item done, written in `plan.md` |
 | Workflow | An order in which several skills and agents follow one another, in `.agents/workflows/` |
 | Priority (P1–P5) | How important a review finding is. You decide P1/P2; the AI decides P3–P5 |
@@ -32,7 +32,6 @@ The terms used in the documentation.
 | issuer | The agent that groups findings the reviewer marked P1/P2 into issues |
 | Iteration | The sprint period field of a GitHub Project. You set it yourself |
 | stacked PR | A PR that targets the previous number's branch. Merged in order, starting from the first |
-| TDD, red/green | Writing a failing test first (red), then implementing until it passes (green) |
 
 ## Structure
 

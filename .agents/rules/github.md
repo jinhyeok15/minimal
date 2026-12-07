@@ -12,6 +12,7 @@ Write the text of PRs, issues, comments and reviews in the language the maintain
 
 ## PRs
 
+- A PR is the smallest bundle of commits that completes one meaningful change.
 - The title has the same format as a commit message (`git.md`, commits). In `<summary>`, do not write the branch's `<work>` name; summarize the work in one line.
   - Example: `feat(auth): implement email login`, `docs(spec): email login spec`
 - Agents never approve or merge PRs. The maintainer merges every PR.

@@ -27,9 +27,9 @@ implementer ──PR──> tester ──pass──> reviewer ──pass──> 
 ```
 
 1. When the implementer creates the PR, the Orchestrator sets the feature on the PR and adds it to the Project.
-2. The tester runs the verification tests. If they fail, pass the failure to the implementer, receive the fix commit, then run the tester again.
+2. The tester runs the use-case tests. If they fail, pass the failure to the implementer, receive the fix commit, then run the tester again.
 3. The reviewer reviews. If the verdict is "changes needed", pass the required fixes to the implementer, receive the fix commit, then run the tester and the reviewer again in turn.
-4. Fix requests are at most 2 each for verification tests and for review. Count them per work item. For resumed work, start counting from the failed tester comments and "changes needed" reviews (agent comments only) already on the PR.
+4. Fix requests are at most 2 each for use-case tests and for review. Count them per work item. For resumed work, start counting from the failed tester comments and "changes needed" reviews (agent comments only) already on the PR.
 
 ## Resuming
 

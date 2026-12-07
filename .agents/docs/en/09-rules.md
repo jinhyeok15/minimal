@@ -36,8 +36,8 @@ Constraints the AI always follows, whatever the conversation. They take preceden
 | Item | Summary |
 |---|---|
 | Check before working | Before changing files or committing, always fetch the remote with `git fetch` and check the current branch and changes. If the PR of a branch you want to continue was merged, create a new branch from the latest dev |
-| Branches | `main`, `dev`, `spec/<work>`, `<type>/<work>`, stacked work numbers, follow-up specs ([chapter 04](04-branches.md)) |
-| Commits | `git add` always names paths. Messages are `<type>(<scope>): <summary>` |
+| Branches | `main`, `stage`, `dev`, `spec/<work>`, `<type>/<work>`, stacked work numbers, follow-up specs ([chapter 04](04-branches.md)) |
+| Commits | A commit cannot be split further while keeping the build and features working. `git add` always names paths. Messages are `<type>(<scope>): <summary>` |
 | Docs and rules changes | README, docs and agent definitions are never mixed into work branches; change them with `write-docs` on a `docs/<work>` branch. The commit type matches what changed |
 
 ## github.md
@@ -49,7 +49,7 @@ Read only by skills and agents that do GitHub work.
 | Item | Summary |
 |---|---|
 | Language | PRs, issues and comments are written in the language you use. Markers, labels and commands stay as they are |
-| PRs | Titles use the commit format. The AI never approves or merges. You merge every PR, and work PRs starting from the lowest number |
+| PRs | A PR is the smallest bundle of commits that completes one meaningful change. Titles use the commit format. The AI never approves or merges. You merge every PR, and work PRs starting from the lowest number |
 | Features and the Project | A feature is a repository Milestone. You create it with `feature-open`; PRs and issues get the feature and are added to the Project. You set the Iteration |
 | Review threads | P1/P2 threads are moved to issues, then resolved. P3–P5 threads stay open until `feature-close` |
 | Referring to work | Use PR numbers, commit SHAs and comment URLs. Inside repository files, use full URLs |

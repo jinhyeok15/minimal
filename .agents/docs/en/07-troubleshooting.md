@@ -28,7 +28,7 @@ The implementer stops and reports in these cases.
 | A file not listed in "수정할 파일" (files to change) of `plan.md` must change | Decide whether to add it to the files to change |
 | A situation the rules say to stop at | Read the report and decide |
 
-If the tester stops saying "the rules define no command for the verification tests", add a verification test rule.
+If the tester stops saying "the rules define no command for the use-case tests", add a use-case test rule.
 
 ## When orchestrate finds an existing work branch
 

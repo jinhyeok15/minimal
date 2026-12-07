@@ -6,17 +6,19 @@
 
 ## 프로젝트 규칙을 더하고 싶어요
 
-implementer는 구현 순서가, tester는 검증 테스트 명령이 규칙에 있어야 일할 수 있어요. 이 두 규칙은 프로젝트마다 달라서 템플릿으로만 둬요.
+implementer는 구현 순서가, tester는 유즈케이스 테스트 명령이 규칙에 있어야 일할 수 있어요. 이 두 규칙은 프로젝트마다 달라서 템플릿으로만 둬요.
 
 1. [.agents/examples/project-rules/](../../examples/project-rules/)의 템플릿을 `.agents/rules/`로 복사해요.
    - `workflow.md`: 구현 순서, 자체 점검, 변경량
-   - `verification-test.md`: 검증 테스트 실행 명령과 작성 규칙
+   - `use-case-test.md`: 유즈케이스 테스트 실행 명령과 작성 규칙
+   - `code-design.md`: 코드 설계 규칙(인터페이스 먼저 설계, 의존성 분리, 부가 기능의 계층 분리 등)
+   - `infrastructure.md`: 코드로 관리하는 인프라와 이력을 추적할 수 있는 배포
 2. `<...>` 자리표시를 프로젝트에 맞게 바꿔요. 코드 규칙, 명세 작성 규칙처럼 필요한 규칙을 더 만들어도 돼요.
 3. [.agents/rules/index.md](../../rules/index.md)의 rules 표에 `Project` 범위로 규칙마다 행을 더해요.
 4. 그 규칙이 필요한 정의의 `metadata.rules`에 규칙 이름을 더해요.
-   - `.agents/agents/implementer.md`: 구현 순서, 코드·테스트 규칙
-   - `.agents/agents/reviewer.md`: 코드·테스트 규칙
-   - `.agents/agents/tester.md`: 검증 테스트 규칙
+   - `.agents/agents/implementer.md`: 구현 순서, 코드 설계, 인프라, 코드·테스트 규칙
+   - `.agents/agents/reviewer.md`: 코드 설계, 인프라, 코드·테스트 규칙
+   - `.agents/agents/tester.md`: 유즈케이스 테스트 규칙
    - 규칙이 필요한 스킬: 그 스킬의 `SKILL.md`
 
    ```yaml
@@ -32,7 +34,7 @@ paths:
 ---
 ```
 
-검증 테스트 명령은 실행 환경의 권한 설정에도 더해야 tester가 확인 없이 실행해요. Claude Code라면 `.claude/settings.json`의 `permissions.allow`에 더해요. 위험한 명령(데이터 삭제, DB 직접 접속 등)은 `permissions.deny`에 더해요.
+유즈케이스 테스트 명령은 실행 환경의 권한 설정에도 더해야 tester가 확인 없이 실행해요. Claude Code라면 `.claude/settings.json`의 `permissions.allow`에 더해요. 위험한 명령(데이터 삭제, DB 직접 접속 등)은 `permissions.deny`에 더해요.
 
 ## 프로젝트 스킬을 더하고 싶어요
 
