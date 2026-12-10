@@ -1,4 +1,0 @@
-{
-  "$comment": "Gemini CLI-only settings. agents.<name> fields are merged into .gemini/agents/<name>.md frontmatter. .gemini/settings.json is your file: sync only makes sure context.fileName includes AGENTS.md.",
-  "agents": {}
-}

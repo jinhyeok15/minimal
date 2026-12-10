@@ -11,7 +11,9 @@ Checks:
   2. metadata.rules of every agent and skill names existing rule files.
   3. .agents/rules/index.md mentions every rule file, and every rule file in
      its tables exists.
-  4. .agents/adapters/*/mapping.json only names existing skills and agents.
+  4. .agents/settings.json: tool sections only name existing skills and agents;
+     every agent's run setting names a tool with a run() and only keys that
+     tool accepts.
   5. File references: relative Markdown links and #anchors inside AGENTS.md
      and .agents/, and `@` imports in CLAUDE.md.
   6. Syntax of generated files: JSON parses, TOML parses (needs Python 3.11+,
@@ -23,6 +25,7 @@ Exit code 0 when everything passes, 1 otherwise. Standard library only.
 """
 from __future__ import annotations
 
+import importlib
 import io
 import json
 import re
@@ -36,7 +39,8 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".agents"))
 
-from adapters.base import FrontmatterError, Repo, parse_frontmatter, rules_problems  # noqa: E402
+from adapters.base import (SETTINGS, FrontmatterError, Repo, load_settings, parse_frontmatter,  # noqa: E402
+                           rules_problems, settings_problems)
 
 SKILL_NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 AGENT_FIELDS = {"name", "description", "metadata"}
@@ -68,7 +72,7 @@ def check_definitions(repo: Repo) -> None:
             err(f"{s.path}: description must be 1-1024 characters")
         extra = set(s.meta) - SKILL_FIELDS
         if extra:
-            err(f"{s.path}: provider-only fields {sorted(extra)}; move them to adapters/<provider>/mapping.json")
+            err(f"{s.path}: provider-only fields {sorted(extra)}; move them to the tool's section of .agents/settings.json")
         if (s.body.count("\n") + 1) > 500:
             err(f"{s.path}: SKILL.md over 500 lines; move detail to references/")
         if "$ARGUMENTS" in s.body:
@@ -84,7 +88,7 @@ def check_definitions(repo: Repo) -> None:
             err(f"{a.path}: description is required")
         extra = set(a.meta) - AGENT_FIELDS
         if extra:
-            err(f"{a.path}: provider-only fields {sorted(extra)}; move them to adapters/<provider>/mapping.json")
+            err(f"{a.path}: provider-only fields {sorted(extra)}; move them to the tool's section of .agents/settings.json")
         for p in rules_problems(a, rule_files):
             err(f"{a.path}: {p}")
 
@@ -107,21 +111,21 @@ def check_index(repo: Repo) -> None:
 
 
 # --------------------------------------------------------------------------- 4
-def check_mappings(repo: Repo) -> None:
-    skills = {s.name for s in repo.skills}
-    agents = {a.name for a in repo.agents}
-    for p in sorted((ROOT / ".agents/adapters").glob("*/mapping.json")):
-        try:
-            data = json.loads(p.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
-            err(f"{rel(p)}: invalid JSON: {e}")
-            continue
-        for k in data.get("skills", {}):
-            if k not in skills:
-                err(f"{rel(p)}: unknown skill '{k}'")
-        for k in data.get("agents", {}):
-            if k not in agents:
-                err(f"{rel(p)}: unknown agent '{k}'")
+def check_settings(repo: Repo) -> None:
+    p = ROOT / SETTINGS
+    if not p.is_file():
+        return
+    try:
+        settings = load_settings(ROOT)
+    except json.JSONDecodeError as e:
+        err(f"{SETTINGS}: invalid JSON: {e}")
+        return
+    names = sorted(x.parent.name for x in (ROOT / ".agents/adapters").glob("*/adapter.py"))
+    mods = {n: importlib.import_module(f"adapters.{n}.adapter") for n in names}
+    for problem in settings_problems(settings, repo, mods):
+        err(f"{SETTINGS}: {problem}")
+    for old in sorted((ROOT / ".agents/adapters").glob("*/mapping.json")):
+        err(f"{rel(old)}: move its content under \"{old.parent.name}\" in {SETTINGS} and delete it")
 
 
 # --------------------------------------------------------------------------- 5
@@ -258,7 +262,7 @@ def main() -> int:
     except FrontmatterError as e:
         err(str(e))
         return report()
-    for check in (check_definitions, check_index, check_mappings):
+    for check in (check_definitions, check_index, check_settings):
         check(repo)
     check_references()
     check_syntax()

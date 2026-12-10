@@ -21,6 +21,17 @@ one setting in a provider settings file). Then it exposes:
 
 `.agents/scripts/sync.py` applies the result. Adapters never write files themselves.
 
+An adapter that can run an agent with its tool's CLI also exposes:
+
+    EXECUTABLE: str                the CLI command, e.g. "codex"
+    RUN_KEYS: Tuple[str, ...]      keys of a run setting it accepts besides "tool"
+    def run(task: RunTask) -> RunResult
+        Run one agent and return its last reply. Called by
+        .agents/scripts/run_agent.py.
+
+Values only one tool has live in .agents/settings.json, under the adapter's
+NAME. The "run" section of the same file says which tool runs each agent.
+
 Only the Python standard library is used (Python 3.9+).
 """
 from __future__ import annotations
@@ -371,7 +382,7 @@ def with_preamble(d: Definition) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Mapping and merge results
+# Settings, runs and merge results
 # --------------------------------------------------------------------------- #
 
 @dataclass
@@ -380,10 +391,110 @@ class Merge:
     problem: Optional[str] = None    # why it was not merged, and how to fix it by hand
 
 
-def load_mapping(adapter_dir: Path) -> Dict[str, Any]:
-    p = adapter_dir / "mapping.json"
+SETTINGS = ".agents/settings.json"
+RUN_SECTION = "run"
+
+
+def load_settings(root: Path) -> Dict[str, Any]:
+    """Read .agents/settings.json; {} when it does not exist."""
+    p = root / SETTINGS
     if not p.is_file():
         return {}
     data = json.loads(p.read_text(encoding="utf-8"))
     data.pop("$comment", None)
     return data
+
+
+def tool_settings(adapter_dir: Path) -> Dict[str, Any]:
+    """The section of .agents/settings.json named after the adapter."""
+    return load_settings(adapter_dir.parents[2]).get(adapter_dir.name, {})
+
+
+def run_setting(settings: Dict[str, Any], agent: str) -> Dict[str, Any]:
+    """Run setting of one agent.
+
+    run.agents.<agent> overlays run.default. When it names another tool, it
+    inherits nothing from the default, because model and effort values belong
+    to one tool.
+    """
+    run = settings.get(RUN_SECTION, {})
+    default = dict(run.get("default", {}))
+    own = dict(run.get("agents", {}).get(agent, {}))
+    if own.get("tool", default.get("tool")) != default.get("tool"):
+        return own
+    default.update(own)
+    return default
+
+
+@dataclass
+class RunTask:
+    root: Path
+    agent: Definition
+    input: str                    # what the agent receives (task-pipeline "Receives")
+    model: Optional[str] = None
+    effort: Optional[str] = None
+
+
+@dataclass
+class RunResult:
+    ok: bool
+    report: str                   # the agent's last reply, or why the run failed
+
+
+def settings_problems(settings: Dict[str, Any], repo: Repo, adapters: Dict[str, Any]) -> List[str]:
+    """Problems in .agents/settings.json (empty when valid).
+
+    adapters maps adapter NAME to its module. A tool section may hold only
+    "agents" and "skills" with known names; model and effort belong to "run".
+    """
+    out: List[str] = []
+    agents = {a.name for a in repo.agents}
+    skills = {s.name for s in repo.skills}
+    for key, section in settings.items():
+        if key == RUN_SECTION:
+            continue
+        if key not in adapters:
+            out.append(f"unknown section '{key}' (expected '{RUN_SECTION}' or one of: {', '.join(sorted(adapters))})")
+            continue
+        if not isinstance(section, dict):
+            out.append(f"{key}: must be an object")
+            continue
+        for sub, names in section.items():
+            known = {"agents": agents, "skills": skills}.get(sub)
+            if known is None or not isinstance(names, dict):
+                out.append(f"{key}.{sub}: only 'agents' and 'skills' objects are allowed")
+                continue
+            for name, fields in names.items():
+                if name not in known:
+                    out.append(f"{key}.{sub}: unknown {sub[:-1]} '{name}'")
+                elif sub == "agents" and isinstance(fields, dict) and {"model", "effort"} & set(fields):
+                    out.append(f"{key}.agents.{name}: set model and effort in '{RUN_SECTION}', not here")
+
+    run = settings.get(RUN_SECTION, {})
+    if not isinstance(run, dict):
+        return out + [f"{RUN_SECTION}: must be an object"]
+    unknown = set(run) - {"default", "agents"}
+    if unknown:
+        out.append(f"{RUN_SECTION}: unknown keys {sorted(unknown)} (allowed: default, agents)")
+    for name in run.get("agents", {}):
+        if name not in agents:
+            out.append(f"{RUN_SECTION}.agents: unknown agent '{name}'")
+    runnable = {n: m for n, m in adapters.items() if hasattr(m, "run")}
+    for name in sorted(agents):
+        setting = run_setting(settings, name)
+        tool = setting.get("tool")
+        where = f"{RUN_SECTION}.agents.{name}" if name in run.get("agents", {}) else f"{RUN_SECTION}.default"
+        if tool is None:
+            out.append(f"{where}: 'tool' is required")
+            continue
+        if tool not in runnable:
+            out.append(f"{where}: unknown tool '{tool}' (one of: {', '.join(sorted(runnable))})")
+            continue
+        allowed = {"tool"} | set(getattr(runnable[tool], "RUN_KEYS", ()))
+        extra = set(setting) - allowed
+        if extra:
+            out.append(f"{where}: {sorted(extra)} not available for tool '{tool}' (allowed: {', '.join(sorted(allowed))})")
+        for k, v in setting.items():
+            if not isinstance(v, str) or not v:
+                out.append(f"{where}: '{k}' must be a non-empty string")
+    return out

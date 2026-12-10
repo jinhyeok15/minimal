@@ -54,7 +54,7 @@ When options diverge, the AI shows the options and their trade-offs. Pick one or
 
 | Message | Cause | What to do |
 |---|---|---|
-| `skip ... (edited by hand)` | A generated file was edited by hand | Move the edit into the source (`.agents/` or `mapping.json`), then run `python3 .agents/scripts/sync.py --force` |
+| `skip ... (edited by hand)` | A generated file was edited by hand | Move the edit into the source (`.agents/`), then run `python3 .agents/scripts/sync.py --force` |
 | `skip ... (not created by sync)` | A file you created is where a generated file should go | Move it into the source or rename it, then sync again |
 | `skip .gemini/settings.json (not merged: ...)` | The file has comments, cannot be parsed, or has an unexpected type | Add `AGENTS.md` to `context.fileName` by hand, as the message shows |
 | `frontmatter: line <N>: ...` | The frontmatter uses a form the parser does not read | Rewrite it in a supported form ([chapter 11](11-sync.md#frontmatter-it-can-read)) |

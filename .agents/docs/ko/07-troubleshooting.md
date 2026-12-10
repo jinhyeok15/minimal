@@ -54,7 +54,7 @@ AI는 선택지가 갈리면 선택지와 장단점을 보여 줘요. 고르거�
 
 | 메시지 | 원인 | 처리 |
 |---|---|---|
-| `skip ... (edited by hand)` | 생성 파일을 손으로 고쳤어요 | 고친 내용을 원본(`.agents/` 또는 `mapping.json`)으로 옮긴 뒤 `python3 .agents/scripts/sync.py --force`를 실행해요 |
+| `skip ... (edited by hand)` | 생성 파일을 손으로 고쳤어요 | 고친 내용을 원본(`.agents/`)으로 옮긴 뒤 `python3 .agents/scripts/sync.py --force`를 실행해요 |
 | `skip ... (not created by sync)` | 생성할 위치에 내가 만든 파일이 있어요 | 그 파일을 원본으로 옮기거나 이름을 바꾼 뒤 다시 동기화해요 |
 | `skip .gemini/settings.json (not merged: ...)` | 파일에 주석이 있거나, 읽을 수 없거나, 값의 형식이 달라요 | 메시지대로 `context.fileName`에 `AGENTS.md`를 직접 더해요 |
 | `frontmatter: line <N>: ...` | 파서가 읽지 못하는 frontmatter 형식을 썼어요 | 지원하는 형식으로 고쳐요([11장](11-sync.md#읽을-수-있는-frontmatter)) |

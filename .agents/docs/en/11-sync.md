@@ -2,7 +2,7 @@
 
 # 11. How do I sync the settings?
 
-After changing the common definitions (`.agents/`) or `.agents/adapters/*/mapping.json`, run the sync script to apply the change to each tool's files. The script gives the same result however often you run it, and never overwrites files you created yourself.
+After changing the common definitions (`.agents/`) or the tool sections of `.agents/settings.json`, run the sync script to apply the change to each tool's files. The script gives the same result however often you run it, and never overwrites files you created yourself.
 
 ## Sync
 

@@ -11,9 +11,10 @@ Merges (the file stays yours; only one setting is managed):
   .gemini/settings.json        makes sure `context.fileName` includes AGENTS.md,
                                so Gemini CLI loads it as context
 
-Gemini-only agent fields (tools, model, temperature, max_turns, timeout_mins,
-...) come from "agents" in mapping.json. Gemini CLI documents no per-skill flag
-that blocks model activation; see .agents/docs/*/10-platforms.md.
+Gemini-only agent fields (tools, temperature, max_turns, timeout_mins, ...)
+come from "gemini" > "agents" in .agents/settings.json.
+
+run() starts `gemini -p` with the agent definition and its input as the prompt.
 """
 from __future__ import annotations
 
@@ -21,10 +22,15 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from adapters.base import GENERATED_NOTE, Merge, Repo, dump_frontmatter, load_mapping, with_preamble
+import subprocess
+
+from adapters.base import (GENERATED_NOTE, Merge, Repo, RunResult, RunTask, dump_frontmatter, tool_settings,
+                           with_preamble)
 
 NAME = "gemini"
 MANIFEST = ".gemini/.sync-manifest.json"
+EXECUTABLE = "gemini"
+RUN_KEYS = ("model",)
 MERGED = (".gemini/settings.json",)
 
 _HERE = Path(__file__).resolve().parent
@@ -39,7 +45,7 @@ _FIX = (
 
 
 def generate(repo: Repo) -> Dict[str, bytes]:
-    mapping = load_mapping(_HERE)
+    mapping = tool_settings(_HERE)
     out: Dict[str, bytes] = {}
     agent_map = mapping.get("agents", {})
     for a in repo.agents:
@@ -125,3 +131,14 @@ def merge(rel: str, current: Optional[bytes]) -> Merge:
     if has_comments:
         return Merge(problem=f"the file has comments, which rewriting would remove; {_FIX}")
     return Merge(content=_dump(data))
+
+
+def run(task: RunTask) -> RunResult:
+    prompt = with_preamble(task.agent).strip() + "\n\n## Input\n\n" + task.input.strip() + "\n"
+    cmd = [EXECUTABLE, "-p", prompt]
+    if task.model:
+        cmd += ["-m", task.model]
+    p = subprocess.run(cmd, cwd=task.root, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if p.returncode != 0:
+        return RunResult(False, (p.stderr or p.stdout).strip()[-4000:])
+    return RunResult(True, p.stdout.strip())
