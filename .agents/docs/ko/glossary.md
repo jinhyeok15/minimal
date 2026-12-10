@@ -47,7 +47,8 @@
 | Agent Skills | 스킬 폴더와 `SKILL.md` 형식을 정한 공개 규격. [agentskills.io](https://agentskills.io/specification) 참고 |
 | frontmatter | Markdown 파일 맨 위 `---` 사이에 적는 YAML 형식의 속성 |
 | manifest | 동기화 스크립트가 만든 파일과 해시를 적은 기록(`.<실행 환경>/.sync-manifest.json`) |
-| mapping | 실행 환경 전용 값을 적는 파일(`.agents/adapters/<실행 환경>/mapping.json`) |
+| settings.json | 에이전트마다 쓸 실행 환경과 실행 환경 전용 값을 적는 파일(`.agents/settings.json`) |
+| effort | 모델이 답하기 전에 얼마나 생각할지 정하는 값. 높을수록 시간과 토큰을 더 써요 |
 | `metadata.rules` | 스킬이나 에이전트가 읽을 규칙을 공백으로 나눈 파일 이름으로 적는 frontmatter 필드 |
 | 병합 파일 | 내가 가진 파일이지만 동기화가 설정 하나만 맞추는 파일. 예: `.gemini/settings.json`의 `context.fileName` |
 

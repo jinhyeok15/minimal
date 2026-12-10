@@ -27,7 +27,7 @@
 |---|---|---|
 | Claude Code | `/orchestrate all`처럼 `/` 뒤에 이름과 인자를 써요 | `disable-model-invocation: true`. AI는 이 스킬을 목록에서 보지 못해요 |
 | Codex | 스킬 이름과 인자를 넣어 요청해요 | `agents/openai.yaml`의 `policy.allow_implicit_invocation: false` |
-| Gemini CLI | 스킬 이름과 인자를 넣어 요청해요 | 문서화된 스킬별 설정이 없어요. 스킬 설명의 "Use only when the maintainer runs it directly"에 의존해요 |
+| Gemini CLI | 스킬 이름과 인자를 넣어 요청해요 | 스킬 설명에 "Use only when the maintainer runs it directly"라고 적혀 있어요 |
 
 ## 에이전트
 

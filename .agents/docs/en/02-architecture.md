@@ -16,9 +16,10 @@ The agent documents of this project have three parts: `AGENTS.md`, the entry poi
 │   ├── skills/          Skills (Agent Skills specification)
 │   ├── workflows/       Flows that chain several skills and agents
 │   ├── adapters/        Code and settings that convert common definitions per tool
-│   ├── scripts/         Sync script
+│   ├── scripts/         Sync and agent run scripts
 │   ├── docs/            User documentation (en, ko)
-│   └── examples/        Templates for project rules and skills
+│   ├── examples/        Templates for project rules and skills
+│   └── settings.json    Per-tool values and the tool that runs each agent
 ├── .claude/             Claude Code compatibility layer
 ├── .codex/              Codex compatibility layer
 └── .gemini/             Gemini CLI compatibility layer
@@ -32,7 +33,7 @@ The agent documents of this project have three parts: `AGENTS.md`, the entry poi
 
 ## The role of .agents/
 
-`.agents/` is the source of every definition about agents. Agents, rules, skills and workflows are written here once, independent of tools. The values that differ per tool and the conversion code live here too, in `.agents/adapters/`. After you edit a definition and run the sync script, the files the tools read are created in the compatibility layers ([chapter 11](11-sync.md)).
+`.agents/` is the source of every definition about agents. Agents, rules, skills and workflows are written here once, independent of tools. The values that differ per tool live in `.agents/settings.json`, and the conversion code in `.agents/adapters/`. After you edit a definition and run the sync script, the files the tools read are created in the compatibility layers ([chapter 11](11-sync.md)).
 
 ### agents/
 
@@ -65,21 +66,21 @@ Holds the flows that chain several skills and agents. A skill is a single repeat
 
 ### adapters/
 
-Holds the code and settings that convert common definitions into each tool's format. One tool is one folder.
+Holds the code that converts common definitions into each tool's format and runs agents with each tool. One tool is one folder.
 
 | File | Content |
 |---|---|
-| `base.py` | Reading definitions and handling frontmatter, shared by every adapter |
-| `<tool>/adapter.py` | The code that creates the files the tool reads |
-| `<tool>/mapping.json` | Values only that tool has, such as agents' tool restrictions and models, and blocking automatic invocation of skills |
+| `base.py` | Reading definitions and settings and handling frontmatter, shared by every adapter |
+| `<tool>/adapter.py` | The code that creates the files the tool reads, and runs an agent with the tool's CLI |
 
-Values that differ per tool live in `mapping.json`, not in the common definitions. So the same definitions can still use what each tool does best. How to add a new tool is in [chapter 12](12-extending.md#i-want-to-add-a-new-tool).
+How to add a new tool is in [chapter 12](12-extending.md#i-want-to-add-a-new-tool).
 
 ### scripts/
 
 | File | What it does |
 |---|---|
 | `sync.py` | Runs the adapters to create and update the files of the compatibility layers ([chapter 11](11-sync.md)) |
+| `run_agent.py` | Runs one agent with the tool, model and effort set in `settings.json` ([chapter 12](12-extending.md#i-want-to-choose-each-agents-tool)) |
 | `install.py` | Installs minimal into another project |
 | `validate.py` | Checks that the common definitions and the generated files agree |
 | `check_docs.py` | Checks the links and format of README and docs |
@@ -98,6 +99,17 @@ Templates each project fills in. Copy them into `.agents/rules/` or `.agents/ski
 |---|---|
 | `project-rules/` | Implementation order, use-case test, code design and infrastructure rules |
 | `project-skills/` | A project skill for tasks such as starting the local environment or loading data |
+
+### settings.json
+
+The settings a project changes for its agents. It has two kinds of sections.
+
+| Section | Content | When a change applies |
+|---|---|---|
+| `run` | The tool, model and effort that run each agent. `run_agent.py` reads it | At the next agent run |
+| `claude`, `codex`, `gemini` | Values only that tool has, such as agents' tool restrictions and blocking automatic invocation of skills. `sync.py` puts them into the tool's generated files | After you run `sync.py` |
+
+Values that differ per tool live here, not in the common definitions. So the same definitions can still use what each tool does best. How to set `run` is in [chapter 12](12-extending.md#i-want-to-choose-each-agents-tool).
 
 ## Common core and the GitHub workflow
 

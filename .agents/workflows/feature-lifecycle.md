@@ -16,6 +16,6 @@ The flow of the maintainer and skills from opening one feature until wrapping it
 ## Rules
 
 - Issues raised in a feature and their follow-up work are all finished in the same feature. Never move them to another feature.
-- Skills that change branches, PRs, issues or repository settings (`feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`) are used only when the maintainer runs them explicitly. Where a tool supports a setting that blocks automatic invocation, block it (`.agents/adapters/*/mapping.json`).
+- Skills that change branches, PRs, issues or repository settings (`feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`) are used only when the maintainer runs them explicitly. Where a tool supports a setting that blocks automatic invocation, block it (the tool sections of `.agents/settings.json`).
 - Docs and rules changes are made separately from this flow with `write-docs` (`git.md`, docs and rules changes).
 - Run `github-setup` once when you first use the repository.

@@ -56,7 +56,7 @@ python3 .agents/scripts/sync.py
 | OpenAI Codex | `.codex/`, `.agents/skills/` |
 | Gemini CLI | `.gemini/`, `.agents/skills/` |
 
-Cursor, GitHub Copilot and OpenCode are planned. See [chapter 10](.agents/docs/en/10-platforms.md) for how each tool behaves.
+Each agent can run with a different tool and model ([chapter 12](.agents/docs/en/12-extending.md#i-want-to-choose-each-agents-tool)). See [chapter 10](.agents/docs/en/10-platforms.md) for how each tool behaves.
 
 If you are new here, read from chapter 01 in order.
 

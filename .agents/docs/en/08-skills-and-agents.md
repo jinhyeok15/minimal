@@ -27,7 +27,7 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 |---|---|---|
 | Claude Code | Write the name and arguments after `/`, e.g. `/orchestrate all` | `disable-model-invocation: true`. The AI does not see these skills in its list |
 | Codex | Ask with the skill name and arguments | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` |
-| Gemini CLI | Ask with the skill name and arguments | No documented per-skill setting. Relies on the skill description "Use only when the maintainer runs it directly" |
+| Gemini CLI | Ask with the skill name and arguments | The skill description says "Use only when the maintainer runs it directly" |
 
 ## Agents
 

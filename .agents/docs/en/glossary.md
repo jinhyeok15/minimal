@@ -47,7 +47,8 @@ The terms used in the documentation.
 | Agent Skills | The open specification for skill folders and `SKILL.md`. See [agentskills.io](https://agentskills.io/specification) |
 | frontmatter | YAML properties between `---` lines at the top of a Markdown file |
 | manifest | The record of files the sync script created and their hashes (`.<tool>/.sync-manifest.json`) |
-| mapping | The file with tool-only values (`.agents/adapters/<tool>/mapping.json`) |
+| settings.json | The file with the tool that runs each agent and tool-only values (`.agents/settings.json`) |
+| effort | How much a model reasons before it answers. A higher value takes more time and tokens |
 | `metadata.rules` | The frontmatter field of a skill or agent that lists the rules it reads, as file names separated by spaces |
 | Merged file | A file you own in which sync manages only one setting, such as `context.fileName` in `.gemini/settings.json` |
 

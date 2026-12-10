@@ -44,7 +44,8 @@ Agent definitions exist only once, in `.agents/`, together with the code, docs a
 | `.agents/agents/` | Roles, responsibilities and constraints of agents |
 | `.agents/workflows/` | Work flows in which several skills and agents follow one another |
 | `.agents/adapters/` | Code and settings that turn the definitions into each tool's files |
-| `.agents/scripts/` | The sync script |
+| `.agents/scripts/` | The sync script and the agent run script |
+| `.agents/settings.json` | Per-tool values and the tool, model and effort that run each agent |
 | `.agents/docs/` | Documentation for people, per language |
 | `.agents/examples/` | Templates for project rules and skills |
 

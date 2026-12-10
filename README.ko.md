@@ -56,7 +56,7 @@ python3 .agents/scripts/sync.py
 | OpenAI Codex | `.codex/`, `.agents/skills/` |
 | Gemini CLI | `.gemini/`, `.agents/skills/` |
 
-Cursor, GitHub Copilot, OpenCode는 앞으로 더할 예정이에요. 실행 환경별 동작은 [10장](.agents/docs/ko/10-platforms.md)에 있어요.
+에이전트마다 다른 실행 환경과 모델로 실행할 수 있어요([12장](.agents/docs/ko/12-extending.md#에이전트마다-실행-환경을-정하고-싶어요)). 실행 환경별 동작은 [10장](.agents/docs/ko/10-platforms.md)에 있어요.
 
 처음이라면 01장부터 순서대로 읽어 보세요.
 

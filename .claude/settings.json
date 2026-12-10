@@ -8,7 +8,8 @@
       "Bash(gh project field-list *)",
       "Bash(gh project item-list *)",
       "Bash(gh project item-add *)",
-      "Bash(python3 .agents/scripts/sync.py)"
+      "Bash(python3 .agents/scripts/sync.py)",
+      "Bash(python3 .agents/scripts/run_agent.py *)"
     ],
     "deny": [
       "Read(./.env)",
