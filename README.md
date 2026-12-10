@@ -2,17 +2,17 @@
 
 # minimal
 
-A provider-independent boilerplate for AI agents. Write your agents' rules, skills and roles once in `AGENTS.md` and `.agents/`, and Claude Code, OpenAI Codex and Gemini CLI all work from the same definitions.
+minimal is a project template designed from the ground up for agents to do the work. It sets up a multi-agent orchestration environment where agents split the roles of implementing, testing and reviewing code, with nothing beyond what is needed. Everything that could be left out was left out, so it works the moment you clone it.
 
-Repositories that use this boilerplate run everything from creating branches to implementation, testing and review together with AI. The order of work is defined as skills, so running the skills one after another carries the work forward. People decide what to do and only review the decisions the AI raises.
+You don't need to stand up Notion or Jira and wire them to your agents. The project is managed in a single GitHub Project, and the structure is ready for multi-agent coding tools such as Herdr and Orca to start working right away. The same structure works whether you develop alone or as a team.
 
 ## Features
 
-- **Rules live in one place**: when each AI coding agent has its own instructions, you tend to update one and forget the rest. Then the same project works differently depending on which agent you use. You write the rules and the work order once, and the boilerplate generates each agent's settings from them.
-- **Open standards**: if you write for one agent's format, you have to start over when you switch agents. This boilerplate follows open standards shared by many agents, so you can move to another agent or add a new one with little work.
-- **Each agent's strengths are kept**: using only what every agent has in common means losing what each one does best. The common rules stay the same, and the boilerplate adds features unique to an agent only to that agent's settings.
-- **Your settings are left alone**: whether you add this to an existing project or regenerate the settings, files you created or edited stay as they are. If a file overlaps, the boilerplate reports it instead of overwriting it, so you can check it and decide. You can add it to a project already in use without worry.
-- **Nothing to install**: all you need is Python. It adds no packages to your project, so nothing clashes with your existing dependencies. No external package update can suddenly break it either.
+- **No separate collaboration tool**: GitHub alone covers everything from managing work to agents working together.
+- **Only decisions come to you**: agents handle everything from implementation to code review, and only what needs your approval arrives as an issue.
+- **Same structure, solo or team**: a project you start alone grows into a team project as it is.
+- **Mix any coding agents**: use Claude Code, Codex and Gemini CLI together, and pick a model for each agent.
+- **Start right away**: clone it or install it into an existing project, and you're done. No extra packages.
 
 ## Installation
 
