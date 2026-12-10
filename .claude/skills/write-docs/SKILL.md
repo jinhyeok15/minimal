@@ -1,6 +1,6 @@
 ---
 name: "write-docs"
-description: "Handles changes to README, docs and agent definitions (AGENTS.md; rules, skills, agents and workflows in .agents; per-tool settings; adapters; scripts). Discusses and confirms the scope and content of the change with the maintainer, then applies it on a docs/<work> branch created from dev and opens a PR. Use when the maintainer asks to change docs, change rules or workflows, or change skills or agents."
+description: "Handles changes to README, docs and agent definitions (AGENTS.md; rules, skills, agents and workflows in .agents; per-tool settings; adapters; scripts). Discusses and confirms the scope and content of the change with the maintainer, then applies it on a docs/<work> branch created from dev and opens a PR. Use when the maintainer asks to change docs, change rules or workflows, or change skills or agents. Any work on a docs/<work> branch, including continuing one, is done with this skill."
 metadata:
   rules: "git.md github.md docs.md"
 ---
