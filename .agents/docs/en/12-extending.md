@@ -77,7 +77,7 @@ One tool is one adapter. The common definitions do not change.
    - If the tool needs one setting inside a file the user owns, do not generate the whole file. Define `MERGED` (the paths) and `merge(rel, current)`, which returns the merged content or a problem that tells the user what to add by hand. `.gemini/settings.json` in `.agents/adapters/gemini/adapter.py` is an example.
 2. Run `python3 .agents/scripts/sync.py`. `sync.py` finds and runs every `.agents/adapters/*/adapter.py`. It handles writing files, the manifest and protecting your files.
 3. Do not generate what the tool reads natively. For example, if the tool reads `.agents/skills/` directly, do not copy the skills.
-4. Check with the tool's CLI that it actually reads the files, then add it to the verification table in [chapter 10](10-platforms.md). Never claim support for a feature you have not checked.
+4. Check with the tool's CLI that it actually reads the files, then add a section for the tool to [chapter 10](10-platforms.md).
 
 The responsibilities of an adapter:
 

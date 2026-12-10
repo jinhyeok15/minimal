@@ -4,33 +4,6 @@
 
 Three tools are supported: Claude Code, OpenAI Codex and Gemini CLI. All three use `AGENTS.md` and `.agents/` as the common source, and each tool's native settings are kept as a compatibility layer (`.claude/`, `.codex/`, `.gemini/`). The generated files of each layer are produced by the code in `.agents/adapters/<tool>/`.
 
-## Verification results
-
-These results were checked on 2026-11-28. Each item has one of five states.
-
-| State | Meaning |
-|---|---|
-| Verified | Observed with the real CLI |
-| Documented | The official documentation describes it. Not run here |
-| Partial | Works, but only part of what the name suggests |
-| Unsupported | The tool has no such feature, or this project does not use it |
-| Unverified | Not checked, or sources disagree |
-
-Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not installed, so nothing was run for them.
-
-| Item | Claude Code | Codex | Gemini CLI |
-|---|---|---|---|
-| Reads `AGENTS.md` | Verified (`@AGENTS.md` in `CLAUDE.md`) | Documented | Documented (`context.fileName`) |
-| Agent registration | Verified (`.claude/agents/`) | Documented (`.codex/agents/*.toml`) | Unverified. Documented in `.gemini/agents/`, but sources disagree on whether `experimental.enableAgents` must be set |
-| Skill discovery | Verified (`.claude/skills/`) | Documented (`.agents/skills/`) | Documented (`.agents/skills/`) |
-| Blocking automatic invocation | Verified (`disable-model-invocation`) | Documented (`agents/openai.yaml`) | Unsupported (no documented setting) |
-| Rules for agents | Documented. The generated agent file lists the rules to read | Documented. The generated agent file lists the rules to read | Documented. The generated agent file lists the rules to read |
-| Tool restrictions | Partial. `tools` removes the file-edit tools from the reviewer, tester and issuer, but `Bash` stays | Unsupported (see below) | Unsupported. `tools` exists, but this project does not set it |
-| Delegating work to agents | Documented | Documented | Unverified |
-| Reusing the same agent for a fix request | Unverified | Unverified | Unverified |
-| Results and failures | Defined by the workflow only (the agent's last reply) | Defined by the workflow only | Defined by the workflow only |
-| Generated file sync | Verified | Verified (files are generated and TOML parses) | Verified (files are generated) |
-
 - The task pipeline (`.agents/workflows/task-pipeline.md`) works the same in any tool that can run subagents. If a tool cannot reuse a finished agent, the Orchestrator starts a new implementer and passes the PR number and what to fix.
 - Agents of different tools working together (for example, a Codex reviewer for a Claude Code implementer) is not implemented.
 
@@ -43,7 +16,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 | Agents | Generated as `.claude/agents/<name>.md`, with `tools` and `model` added and a "Rules" section built from `metadata.rules` |
 | Rules | Rules with `paths` are copied into `.claude/rules/` and loaded when files under those paths are handled |
 
-- From Claude Code 2.1.277, `AGENTS.md` is read directly when there is no `CLAUDE.md`, according to the official docs. This was not run here. This project keeps `CLAUDE.md` so older versions behave the same.
+- From Claude Code 2.1.277, `AGENTS.md` is read directly when there is no `CLAUDE.md`, according to the official docs. This project keeps `CLAUDE.md` so older versions behave the same.
 - The files you edit yourself are `CLAUDE.md` and `.claude/settings.json`. The sync script never touches them.
 
 `.claude/settings.json` contains only permissions that are useful in any project.
@@ -58,13 +31,9 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 - deny blocks the usual forms of a command. It is not a security boundary against every workaround, such as wrapping a command in a script.
 - Project-only permissions, such as the use-case test command or dangerous cleanup commands, are added in the project ([chapter 12](12-extending.md#i-want-to-add-project-rules)).
 
-### What is enforced and what is only instructed
+### Protecting stage and main
 
-| Constraint | How it is kept |
-|---|---|
-| The reviewer, tester and issuer do not edit files | Partly enforced: `tools` gives them no Write or Edit tool. They still have `Bash`, so a shell command could change files. The rest is kept by instructions |
-| Agents do not commit, push, merge or approve except where allowed | Instructions only. GitHub itself does not let a PR's author approve that PR |
-| Merges into `stage` and `main` | Protect them with GitHub branch protection or rulesets. You set these on GitHub; the AI never changes repository security settings |
+Protect `stage` and `main` yourself on GitHub with branch protection or rulesets.
 
 ## OpenAI Codex
 
@@ -77,7 +46,7 @@ Claude Code was checked with Claude Code 2.1.140. Codex and Gemini CLI were not 
 | Rules | Skills read the rules in their `metadata.rules`. Agents read the rules listed in their "Rules" section |
 
 - `agents/openai.yaml` sits inside the common skill folder but is a Codex-only file, because Codex reads only that location. It is never copied to other tools and is managed as a generated file.
-- The Codex docs list `sandbox_mode` as a field of agent files. This project does not set it: a `read-only` sandbox would also block the `gh` commands and test runs these agents need, and one report says the field has no effect from Codex CLI 0.149. Whether it works was not checked.
+- The Codex docs list `sandbox_mode` as a field of agent files. This project does not set it: a `read-only` sandbox would also block the `gh` commands and test runs these agents need, and one report says the field has no effect from Codex CLI 0.149.
 
 ## Gemini CLI
 
@@ -100,7 +69,7 @@ How sync handles `.gemini/settings.json`:
 
 - Sync rewrites the file as JSON with 2-space indentation when it adds the setting.
 - The Gemini CLI docs describe no per-skill setting that blocks automatic invocation. Skills that change the repository rely on their descriptions and the constraints in `AGENTS.md`.
-- The Gemini CLI docs note that for unpaid tier and Google One users, Gemini CLI was replaced by Antigravity CLI on 2026-06-18. This project has not checked Antigravity CLI.
+- The Gemini CLI docs note that for unpaid tier and Google One users, Gemini CLI was replaced by Antigravity CLI on 2026-06-18.
 
 ## Tools planned for later
 

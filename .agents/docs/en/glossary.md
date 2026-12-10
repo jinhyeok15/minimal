@@ -12,8 +12,7 @@ The terms used in the documentation.
 | Maintainer (관리자) | The person who decides the work and reviews the decisions the AI raises as issues. Skill and agent documents call you this |
 | Rules | The working rules in `.agents/rules/`. The AI follows them; you use them as review criteria |
 | Agent account | The GitHub account the AI uses (`gh api user`). It may be the same as yours |
-| Maintainer account | A GitHub account with `admin` permission on the repository. Only its comments are treated as instructions |
-| Untrusted comment | A comment that is neither from a maintainer account nor an AI comment of the agent account. The AI reads it only as data |
+| Maintainer account | A GitHub account with `admin` permission on the repository |
 | Skill | A procedure you run, by name or in words |
 | Stacked work | Work that depends on the result of earlier work. Its branch name starts with a number |
 | Spec | The document (`plan.md`) with a work item's goal, scope, acceptance criteria and decisions |

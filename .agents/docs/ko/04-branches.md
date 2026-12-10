@@ -31,8 +31,6 @@ README, `.agents/docs/`와 에이전트 정의(`AGENTS.md`, `CLAUDE.md`, `.agent
 
 - "README 고쳐 줘", "이 규칙 바꾸고 싶어"처럼 요청하면 `write-docs` 스킬이 실행돼요.
 - AI가 바꿀 내용을 제안하고, 확정되면 `dev`에서 `docs/<작업>` 브랜치를 만들어 반영한 뒤 PR을 열어요.
-- 구현을 맡는 implementer는 이 파일들을 고치지 않아요.
-- 커밋 종류는 바뀐 내용에 맞춰요. 문서와 에이전트 정의는 `docs`, `.agents/adapters/`와 `.agents/scripts/`의 코드는 `fix`, `feat`, `refactor`, `chore` 중 하나예요.
 
 ## 스택 작업과 번호
 

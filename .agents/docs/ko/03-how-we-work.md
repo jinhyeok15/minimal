@@ -26,7 +26,7 @@ AI가 멈추고 나에게 요청하는 경우도 있어요. 검증 환경을 켜
 
 ![나와 AI가 feature를 만들고 닫을 때까지 주고받는 대화](../assets/workflow-chat.ko.svg)
 
-- feature에서 나온 이슈와 그 후속 작업은 모두 같은 feature에서 끝내요. 다른 feature로 옮기지 않아요.
+- feature에서 나온 이슈와 그 후속 작업은 모두 같은 feature에서 끝내요.
 - 스펙과 구현은 브랜치와 PR이 따로 있어요. 브랜치 규칙은 [04장](04-branches.md)에서 설명해요.
 - 단계별 자세한 내용은 [05장](05-new-feature.md)(작업 정리 → 구현)과 [06장](06-review-issues.md)(이슈 확인과 마무리)에 있어요.
 

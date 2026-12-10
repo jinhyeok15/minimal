@@ -67,7 +67,7 @@ Keep one copy of the user documentation (README and `.agents/docs/`) per support
   - Example: do not start with a command block; put the command after "생성 파일은 직접 고치지 않아요. 원본을 고친 뒤 동기화하세요."
 - Never invent numbers, names or file locations that look real. Write unchecked values as placeholders such as `<N>` and `<file>:<line>`.
   - Example: instead of "파일 12개를 만들었어요.", write "파일 `<N>`개를 만들었어요."
-- Never write that a feature whose support you have not checked is supported. State it when something was checked only against official documentation.
+- Never write that a feature whose support you have not checked is supported.
 
 ## Titles
 

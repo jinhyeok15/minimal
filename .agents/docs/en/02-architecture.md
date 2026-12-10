@@ -2,7 +2,7 @@
 
 # 02. How are the agent documents managed?
 
-This project manages agent documents (definitions) separately from the tools that run them. What an agent does is written once in `.agents/`, and the files that tools such as Claude Code or Codex read are generated from that source. So when you switch or add a tool, the agents keep working with the same rules and procedures.
+The agent documents of this project have three parts: `AGENTS.md`, the entry point every agent reads first; `.agents/`, the source of the agent definitions; and the compatibility layers made from that source for each tool (`.claude/`, `.codex/`, `.gemini/`). What an agent does is written once in `.agents/`, and tools such as Claude Code or Codex read the files made from that source. So when you switch or add a tool, the agents keep working with the same rules and procedures.
 
 ## Directories
 
@@ -24,58 +24,84 @@ This project manages agent documents (definitions) separately from the tools tha
 └── .gemini/             Gemini CLI compatibility layer
 ```
 
-## Common definitions
+## AGENTS.md and CLAUDE.md
 
-| Kind | Location | Format | Standard |
-|---|---|---|---|
-| Instructions | `AGENTS.md` | Markdown | [AGENTS.md](https://agents.md/) |
-| Skills | `.agents/skills/<name>/SKILL.md` | Markdown + YAML frontmatter | [Agent Skills](https://agentskills.io/specification) |
-| Agents | `.agents/agents/<name>.md` | Markdown + YAML frontmatter (`name`, `description`, `metadata.rules`) | Defined by this project |
-| Rules | `.agents/rules/<name>.md` | Markdown. Optional `paths` frontmatter | Defined by this project |
-| Workflows | `.agents/workflows/<name>.md` | Markdown | Defined by this project |
+`AGENTS.md` is an instruction file that many AI tools read (the [AGENTS.md](https://agents.md/) format). It holds the constraints that always apply, whatever the conversation, and the layout of `.agents/`. The criteria read for each task are kept separately in `.agents/rules/`.
 
-- Common definitions never contain values for a specific model or tool. Values such as tool restrictions, models and blocking automatic invocation live in `.agents/adapters/<tool>/mapping.json`.
-- A repeatable single procedure is a skill; a flow that chains several tasks and agents is a workflow. For example, the `orchestrate` skill owns the repository procedure, while the `task-pipeline` workflow defines the collaboration order implementer → tester → reviewer.
-- Which rules a skill or agent reads is written in `metadata.rules` of its own frontmatter, as a string of rule file names separated by spaces (for example `"git.md spec-folder.md"`). Agent Skills allows `metadata` with string values, so skills stay within the specification.
-- Rules do not repeat `AGENTS.md`. `AGENTS.md` holds the constraints that always apply; rules are the criteria read for each task.
+`CLAUDE.md` is the entry point Claude Code reads. It only imports `AGENTS.md` and `.agents/rules/git.md`.
 
-## Three kinds of files
+## The role of .agents/
 
-| Kind | Examples | Who edits them |
-|---|---|---|
-| Source | `AGENTS.md`, `.agents/**`, `.agents/adapters/*/mapping.json` | You |
-| Hand-written tool settings | `CLAUDE.md`, `.claude/settings.json`, `.gemini/settings.json` | You. Sync only adds `AGENTS.md` to `context.fileName` of `.gemini/settings.json` |
-| Generated files | `.claude/agents/`, `.claude/skills/`, `.claude/rules/`, `.codex/agents/`, `.agents/skills/*/agents/openai.yaml`, `.gemini/agents/` | `.agents/scripts/sync.py` |
+`.agents/` is the source of every definition about agents. Agents, rules, skills and workflows are written here once, independent of tools. The values that differ per tool and the conversion code live here too, in `.agents/adapters/`. After you edit a definition and run the sync script, the files the tools read are created in the compatibility layers ([chapter 11](11-sync.md)).
 
-Each generated file starts with its source path and a "do not edit" note. The sync script records the files it creates, with their hashes, in a manifest (`.<tool>/.sync-manifest.json`), and never overwrites files that are not in the record or that were edited by hand ([chapter 11](11-sync.md)).
+### agents/
 
-## Where does each kind of asset go?
+Holds the agent definitions. An agent is an AI worker a skill delegates to. One file (`.agents/agents/<name>.md`) is the role, responsibilities and constraints of one agent. Its frontmatter has `name`, `description` and `metadata.rules`. Today there are the implementer, tester, reviewer and issuer ([chapter 08](08-skills-and-agents.md#agents)).
 
-Everything related to agents has a fixed place, depending on what kind of content it is. When you add something new, first decide which category it belongs to.
+### rules/
 
-| Category | Examples | Where it goes |
-|---|---|---|
-| Universal | Constraints that always apply, work rules, agents' roles, skills' procedures, the way-of-working docs | `AGENTS.md`, `.agents/`, `.agents/docs/` |
-| Provider-specific | Agents' tool restrictions and models, skills' blocking of automatic invocation and argument hints, permissions | `.agents/adapters/<tool>/mapping.json`, and hand-written settings such as `.claude/settings.json` |
-| Project-specific | Implementation order, use-case test commands, code design, infrastructure, language, database and API spec rules, local environment tasks | Project rules (`.agents/rules/`, scope `Project`) and project skills. Templates are in `.agents/examples/` ([chapter 12](12-extending.md)) |
-| Runtime | Conversation history, run state, connection secrets | Never in the repository. If you need run state, keep it in `.runtime/`, which Git ignores |
+Holds the working rules. Skills and agents read the rules listed in `metadata.rules` of their own frontmatter when they start. `index.md` lists every rule. Rules fall into three scopes.
 
-Keep each piece of content in one place only. For example, the list of rules a skill or agent reads is written once, in `metadata.rules` of its definition.
+| Scope | Examples |
+|---|---|
+| Common | `git.md`, `spec-folder.md`, `priority.md`, `docs.md` |
+| GitHub | `github.md`, `issue.md` |
+| Project | Rules a project adds, such as the implementation order and use-case tests |
 
-## How each tool reads the common definitions
+[Chapter 09](09-rules.md) summarizes the rules.
 
-| Common definition | Claude Code | Codex | Gemini CLI |
-|---|---|---|---|
-| `AGENTS.md` | `@AGENTS.md` in `CLAUDE.md` | Read directly | `context.fileName` in `.gemini/settings.json` |
-| Skills | Generated into `.claude/skills/` | Reads `.agents/skills/` directly | Reads `.agents/skills/` directly |
-| Agents | Generated into `.claude/agents/*.md` | Generated into `.codex/agents/*.toml` | Generated into `.gemini/agents/*.md` |
-| Rules | Generated into `.claude/rules/` when they have `paths`. Skills and agents read the rules in `metadata.rules` | Skills and agents read the rules in `metadata.rules` | Skills and agents read the rules in `metadata.rules` |
+### skills/
 
-Details and verification results per tool are in [chapter 10](10-platforms.md).
+Holds the skills. A skill is a procedure you run. One folder (`.agents/skills/<name>/`) is one skill, with `SKILL.md` and supporting files. The format follows the [Agent Skills](https://agentskills.io/specification) specification ([chapter 08](08-skills-and-agents.md)).
+
+### workflows/
+
+Holds the flows that chain several skills and agents. A skill is a single repeatable procedure; a workflow fixes the order in which those procedures and agents follow one another, and what they hand over.
+
+| File | Content |
+|---|---|
+| `feature-lifecycle.md` | The order of you and the skills from opening a feature until closing it |
+| `task-pipeline.md` | The implementer → tester → reviewer collaboration that turns one spec into a mergeable PR |
+
+### adapters/
+
+Holds the code and settings that convert common definitions into each tool's format. One tool is one folder.
+
+| File | Content |
+|---|---|
+| `base.py` | Reading definitions and handling frontmatter, shared by every adapter |
+| `<tool>/adapter.py` | The code that creates the files the tool reads |
+| `<tool>/mapping.json` | Values only that tool has, such as agents' tool restrictions and models, and blocking automatic invocation of skills |
+
+Values that differ per tool live in `mapping.json`, not in the common definitions. So the same definitions can still use what each tool does best. How to add a new tool is in [chapter 12](12-extending.md#i-want-to-add-a-new-tool).
+
+### scripts/
+
+| File | What it does |
+|---|---|
+| `sync.py` | Runs the adapters to create and update the files of the compatibility layers ([chapter 11](11-sync.md)) |
+| `install.py` | Installs minimal into another project |
+| `validate.py` | Checks that the common definitions and the generated files agree |
+| `check_docs.py` | Checks the links and format of README and docs |
+
+`install.py`, `validate.py` and `check_docs.py` serve the minimal repository, so they are not copied when installing into another project.
+
+### docs/
+
+The user documentation you are reading. Each language has a folder (`en/`, `ko/`) with the same file names and structure. Images are in `assets/`.
+
+### examples/
+
+Templates each project fills in. Copy them into `.agents/rules/` or `.agents/skills/` to use them; they are not read as they are ([chapter 12](12-extending.md)).
+
+| Folder | Templates |
+|---|---|
+| `project-rules/` | Implementation order, use-case test, code design and infrastructure rules |
+| `project-skills/` | A project skill for tasks such as starting the local environment or loading data |
 
 ## Common core and the GitHub workflow
 
-The agent documents have two layers.
+The definitions in `.agents/` have two layers.
 
 | Layer | What it contains | Needs GitHub |
 |---|---|---|
@@ -83,6 +109,18 @@ The agent documents have two layers.
 | GitHub workflow | `github.md`, `issue.md`, the skills `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`, the agents tester, reviewer, issuer, and the workflows | Yes (`gh`, PRs, issues, Milestones, Projects) |
 
 GitHub rules are read only by the skills and agents that list them in `metadata.rules`. To use only the common core, see [chapter 12](12-extending.md#i-want-to-use-it-without-github).
+
+## Compatibility layers
+
+A compatibility layer is the settings of one tool, placed where that tool reads them. Most of it is generated files that `sync.py` creates from `.agents/`. Each generated file starts with its source path and a "do not edit" note. Do not edit generated files; edit the source and sync.
+
+| Compatibility layer | What it contains |
+|---|---|
+| `.claude/` | `agents/`, `skills/`, `rules/` (generated files), `settings.json` (permission settings you edit), `.sync-manifest.json` |
+| `.codex/` | `agents/*.toml` (generated files), `.sync-manifest.json`. Skills are read from `.agents/skills/` directly, and blocking automatic invocation is in `.agents/skills/<name>/agents/openai.yaml` (generated files) |
+| `.gemini/` | `agents/*.md` (generated files), `settings.json` (your file; sync only adds `AGENTS.md` to `context.fileName`), `.sync-manifest.json` |
+
+`.sync-manifest.json` records the files the sync script created and their hashes. Details per tool are in [chapter 10](10-platforms.md).
 
 ---
 
