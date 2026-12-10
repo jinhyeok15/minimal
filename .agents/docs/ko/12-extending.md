@@ -77,7 +77,7 @@ paths:
    - 사용자가 가진 파일 안의 설정 하나만 필요하면 파일 전체를 만들지 않아요. `MERGED`(경로)와 `merge(rel, current)`를 정의해요. `merge`는 합친 내용이나, 직접 더할 내용을 알려 주는 문제를 돌려줘요. `.agents/adapters/gemini/adapter.py`의 `.gemini/settings.json`이 예예요.
 2. `python3 .agents/scripts/sync.py`를 실행해요. `sync.py`는 `.agents/adapters/*/adapter.py`를 모두 찾아 실행해요. 파일 쓰기, manifest, 내 파일 보호는 `sync.py`가 맡아요.
 3. 실행 환경이 네이티브로 읽는 것은 만들지 않아요. 예를 들어 `.agents/skills/`를 직접 읽는 환경이면 스킬을 복사하지 않아요.
-4. 그 실행 환경의 CLI로 실제로 읽는지 확인한 뒤 [10장](10-platforms.md)의 확인 결과 표에 더해요. 확인하지 않은 기능은 지원한다고 쓰지 않아요.
+4. 그 실행 환경의 CLI로 실제로 읽는지 확인한 뒤 [10장](10-platforms.md)에 그 실행 환경의 절을 더해요.
 
 어댑터의 책임은 아래와 같아요.
 
