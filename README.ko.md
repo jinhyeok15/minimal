@@ -50,13 +50,13 @@ python3 .agents/scripts/sync.py
 
 ## 지원하는 실행 환경
 
-| 실행 환경 | 호환 계층 | 확인 |
-|---|---|---|
-| Claude Code | `CLAUDE.md`, `.claude/` | 실행 확인(Claude Code 2.1.140) |
-| OpenAI Codex | `.codex/`, `.agents/skills/` | 공식 문서로만 확인, 실행하지 않음 |
-| Gemini CLI | `.gemini/`, `.agents/skills/` | 공식 문서로만 확인, 실행하지 않음 |
+| 실행 환경 | 호환 계층 |
+|---|---|
+| Claude Code | `CLAUDE.md`, `.claude/` |
+| OpenAI Codex | `.codex/`, `.agents/skills/` |
+| Gemini CLI | `.gemini/`, `.agents/skills/` |
 
-Cursor, GitHub Copilot, OpenCode는 앞으로 더할 예정이에요. 자세한 확인 결과는 [10장](.agents/docs/ko/10-platforms.md)에 있어요.
+에이전트마다 다른 실행 환경과 모델로 실행할 수 있어요([12장](.agents/docs/ko/12-extending.md#에이전트마다-실행-환경을-정하고-싶어요)). 실행 환경별 동작은 [10장](.agents/docs/ko/10-platforms.md)에 있어요.
 
 처음이라면 01장부터 순서대로 읽어 보세요.
 

@@ -42,14 +42,14 @@ paths:
 
 1. 템플릿을 `.agents/skills/project-ops/`로 복사하고 상황 표를 채운 뒤, 읽을 규칙을 `metadata.rules`에 적어요.
 2. 상황마다 보조 파일을 `references/`에 둬요. `SKILL.md`는 500줄 이하로 둬요.
-3. 저장소를 바꾸는 스킬이면 `.agents/adapters/claude/mapping.json`과 `.agents/adapters/codex/mapping.json`의 `skills`에 자동 실행 막기를 더해요.
+3. 저장소를 바꾸는 스킬이면 `.agents/settings.json`의 `claude` > `skills`와 `codex` > `skills`에 자동 실행 막기를 더해요.
 
 ## 공통 스킬이나 에이전트를 더하고 싶어요
 
 | 더할 것 | 원본 | 함께 고칠 곳 |
 |---|---|---|
-| 스킬 | `.agents/skills/<이름>/SKILL.md`. `name`은 폴더 이름과 같고, 영문 소문자·숫자·`-`만 써요. 읽을 규칙은 `metadata.rules`에 적어요 | 필요하면 `mapping.json` |
-| 에이전트 | `.agents/agents/<이름>.md`. frontmatter에는 `name`, `description`, `metadata.rules`만 둬요 | 도구 제한은 `mapping.json`의 `agents` |
+| 스킬 | `.agents/skills/<이름>/SKILL.md`. `name`은 폴더 이름과 같고, 영문 소문자·숫자·`-`만 써요. 읽을 규칙은 `metadata.rules`에 적어요 | 필요하면 `.agents/settings.json`의 실행 환경 항목 |
+| 에이전트 | `.agents/agents/<이름>.md`. frontmatter에는 `name`, `description`, `metadata.rules`만 둬요 | 도구 제한은 `.agents/settings.json`의 `claude` > `agents` |
 | 작업 흐름 | `.agents/workflows/<이름>.md` | 그 흐름을 실행하는 스킬 |
 
 - 공통 정의에는 실행 환경 전용 값(도구 이름, 모델, `$ARGUMENTS` 같은 치환 문법)을 넣지 않아요.
@@ -72,30 +72,57 @@ paths:
 
    - `generate`는 파일을 쓰지 않고, 만들 파일의 경로와 내용만 돌려줘요. 같은 입력에는 항상 같은 결과를 돌려줘요.
    - `repo.agents`, `repo.skills`, `repo.rules`에 공통 정의가 들어 있어요. frontmatter 읽기와 쓰기는 `.agents/adapters/base.py`의 함수를 써요.
-   - 실행 환경 전용 값은 `.agents/adapters/<이름>/mapping.json`에 둬요.
+   - 실행 환경 전용 값은 `.agents/settings.json`의 `<이름>` 항목에 둬요. `adapters.base.tool_settings(<어댑터 폴더>)`로 읽어요.
    - 에이전트 본문은 `adapters.base.with_preamble(agent)`로 만들어요. 그래야 생성 파일에 에이전트의 규칙 목록이 들어가요.
+   - 그 실행 환경으로 에이전트를 실행하려면 `EXECUTABLE`(CLI 명령), `RUN_KEYS`(`tool` 말고 받는 실행 키, 예: `model`), `run(task)`도 정의해요. `run`은 에이전트 하나를 실행하고 마지막 답을 돌려줘요. `.agents/adapters/codex/adapter.py`가 예예요.
    - 사용자가 가진 파일 안의 설정 하나만 필요하면 파일 전체를 만들지 않아요. `MERGED`(경로)와 `merge(rel, current)`를 정의해요. `merge`는 합친 내용이나, 직접 더할 내용을 알려 주는 문제를 돌려줘요. `.agents/adapters/gemini/adapter.py`의 `.gemini/settings.json`이 예예요.
 2. `python3 .agents/scripts/sync.py`를 실행해요. `sync.py`는 `.agents/adapters/*/adapter.py`를 모두 찾아 실행해요. 파일 쓰기, manifest, 내 파일 보호는 `sync.py`가 맡아요.
 3. 실행 환경이 네이티브로 읽는 것은 만들지 않아요. 예를 들어 `.agents/skills/`를 직접 읽는 환경이면 스킬을 복사하지 않아요.
-4. 그 실행 환경의 CLI로 실제로 읽는지 확인한 뒤 [10장](10-platforms.md)의 확인 결과 표에 더해요. 확인하지 않은 기능은 지원한다고 쓰지 않아요.
+4. 그 실행 환경의 CLI로 실제로 읽는지 확인한 뒤 [10장](10-platforms.md)에 그 실행 환경의 절을 더해요.
 
-어댑터의 책임은 아래와 같아요.
+## 에이전트마다 실행 환경을 정하고 싶어요
 
-| 책임 | 지금 | 앞으로 |
-|---|---|---|
-| 설정 매핑 | `mapping.json` | |
-| 에이전트 정의 변환 | `generate()` | |
-| 스킬 찾기 호환 | 네이티브 경로를 쓰거나 복사해요 | |
-| CLI 실행 | 구현하지 않았어요 | 어댑터가 실행 환경의 CLI나 SDK를 불러 에이전트에 일을 맡겨요 |
-| 결과 정리 | 구현하지 않았어요 | 실행 결과를 공통 형식으로 바꿔요 |
+에이전트마다 다른 실행 환경, 모델, effort로 실행할 수 있어요. effort는 모델이 답하기 전에 얼마나 생각할지 정하는 값이에요. 예를 들어 Orchestrator는 Claude Code로, reviewer는 Codex의 `gpt-6.2-astra`로, 나머지 에이전트는 Claude Code로 실행할 수 있어요. 이 설정은 `.agents/settings.json`의 `run`에 적어요.
 
-## 오케스트레이션을 넓히고 싶어요
+Orchestrator는 자기와 같은 실행 환경으로 정한 에이전트를 지금처럼 서브에이전트로 실행해요. 다른 실행 환경으로 정한 에이전트는 `.agents/scripts/run_agent.py`로 실행해요. 이 스크립트는 그 실행 환경의 CLI로 에이전트를 한 번 실행하고, 에이전트의 마지막 답을 Orchestrator에 돌려줘요.
 
-지금은 메인 세션이 Orchestrator가 되어, 실행 환경의 서브에이전트 기능으로 implementer, tester, reviewer, issuer를 차례로 실행해요. 흐름은 [.agents/workflows/task-pipeline.md](../../workflows/task-pipeline.md)에 있어요.
+1. 쓸 실행 환경의 CLI를 모두 설치하고 로그인해요. 저장소 폴더에서 CLI마다 한 번씩 실행해요.
+2. 적을 값을 찾아요. 실행 환경이 보여 주는 값을 그대로 옮겨 적어요.
 
-- workflow는 특정 실행 환경을 정하지 않아요. 예를 들어 reviewer만 다른 실행 환경으로 돌리려면, 어댑터에 CLI 실행 책임을 구현한 뒤 workflow의 "참여자" 표에 실행 환경 대신 받는 것과 돌려주는 것만 지키면 돼요.
-- 실행 상태, 결과, 로그를 남겨야 하면 `.runtime/`에 둬요. `.gitignore`에서 빼 두었어요.
-- 스케줄러, DB, 메시지 큐, MCP 서버는 넣지 않았어요. 필요할 때 선택으로 더해요.
+   | 키 | 값을 찾는 곳 |
+   |---|---|
+   | `tool` | `.agents/adapters/` 아래 폴더 이름: `claude`, `codex`, `gemini` |
+   | Claude Code의 `model` | Claude Code에서 `/model`을 실행해 보이는 이름을 적어요. 예: `opus`, `sonnet` |
+   | Claude Code의 `effort` | `claude --help`의 `--effort` 값: `low`, `medium`, `high`, `xhigh`, `max` |
+   | Codex의 `model`과 `effort` | 아래 명령을 실행해요. 한 줄에 모델 이름과 그 모델이 받는 effort가 나와요 |
+   | Gemini CLI의 `model` | Gemini CLI에서 `/model`을 실행해 보이는 이름을 적어요. Gemini CLI는 `effort`를 받지 않아요 |
+
+   ```bash
+   codex debug models | jq -r '.models[] | "\(.slug)\t\([.supported_reasoning_levels[]?.effort] | join(","))"'
+   ```
+
+3. `.agents/settings.json`의 `run`에 값을 적어요. `default`는 모든 에이전트에 적용되고, `agents`에 적은 항목은 그 에이전트에서 `default`를 대신해요. `model`이나 `effort`를 빼면 실행 환경의 기본값을 써요.
+
+   ```json
+   "run": {
+     "default": { "tool": "claude" },
+     "agents": {
+       "reviewer": { "tool": "codex", "model": "gpt-6.2-astra", "effort": "high" }
+     }
+   }
+   ```
+
+   - `default`와 다른 실행 환경으로 정한 에이전트는 `default`에서 아무것도 가져오지 않아요. `model`과 `effort`는 그 에이전트 항목에 적어요.
+4. 설정을 확인해요.
+
+   ```bash
+   python3 .agents/scripts/run_agent.py --check
+   python3 .agents/scripts/run_agent.py --show reviewer
+   ```
+
+   `--check`는 쓰는 실행 환경과 그 CLI가 설치되어 있는지 보여 줘요. 모르는 에이전트나 실행 환경이 받지 않는 키 같은 잘못된 설정도 알려 줘요. `--show`는 에이전트를 실행할 실행 환경, 모델, effort를 보여 줘요. 모델 이름이 틀리면 에이전트를 실행할 때 실행 환경이 알려 줘요.
+5. 실행 환경마다 에이전트에 필요한 권한을 줘요. 실행 환경별 실행 방법과 허용 범위는 [10장](10-platforms.md)에 있어요. 예를 들어 스크립트로 Claude Code에서 실행한 에이전트는 `.claude/settings.json`의 `permissions.allow`에 있는 명령만 실행해요. 에이전트에 필요한 커밋, `gh`, 테스트 명령을 더해요.
+6. 지금처럼 `/orchestrate`를 실행해요. Orchestrator가 스크립트에 넘기는 입력은 `.runtime/`에 남아요. `.gitignore`에서 빼 두었어요.
 
 ## GitHub 없이 쓰고 싶어요
 
@@ -103,7 +130,7 @@ paths:
 
 1. GitHub 스킬을 지워요: `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`.
 2. 에이전트 tester, reviewer, issuer와 `.agents/workflows/`의 workflow, 규칙 `github.md`, `issue.md`를 지워요. 다른 곳에서 쓰지 않으면 `priority.md`도 지워요.
-3. 지운 이름을 `index.md`, `.agents/adapters/claude/mapping.json`과 `.agents/adapters/codex/mapping.json`의 `skills`·`agents`, 남은 정의의 `metadata.rules`에서 빼요.
+3. 지운 이름을 `index.md`, `.agents/settings.json`의 실행 환경 항목과 `run`, 남은 정의의 `metadata.rules`에서 빼요.
 4. implementer와 `write-docs`는 `gh`로 PR을 열어요. 그 단계를 바꾸거나 함께 지워요.
 5. `python3 .agents/scripts/sync.py`를 실행해요. 동기화가 지운 정의의 생성 파일을 지워요.
 

@@ -6,13 +6,13 @@ The AI stops and tells you when it hits a situation it must not resolve on its o
 
 ## When the verification environment is unreachable
 
-If the tester or implementer cannot reach the verification environment (a local database, etc.), it stops instead of turning the environment on itself. Turn it on and ask it to continue. Document how to turn the environment on in the project docs or a project skill ([chapter 12](12-extending.md#i-want-to-add-a-project-skill)).
+If the tester or implementer cannot reach the verification environment (a local database, etc.), it stops. Turn it on and ask it to continue. Document how to turn the environment on in the project docs or a project skill ([chapter 12](12-extending.md#i-want-to-add-a-project-skill)).
 
 In this case it waits instead of skipping, even when running several work items at once.
 
 ## When a permission prompt appears or a command is denied
 
-The AI never works around a command denied by permissions; it stops.
+When a command is denied by permissions, the AI stops.
 
 - When a prompt appears, read the command and approve or deny it.
 - Commands such as reading `.env` are blocked in the settings ([chapter 10](10-platforms.md#claude-code)). If you need them, run them in your terminal yourself.
@@ -45,17 +45,16 @@ If a work branch of the same name is already on GitHub, `orchestrate` checks its
 
 - If you ran a single work item, it reports the reason and waits for your instruction.
 - If you ran several, it skips that item and the items after it, then continues with the next spec. Skipped items and reasons are gathered in the final report. Their branches and PRs are kept.
-- If only running the agent failed, such as a timeout, the AI runs it once more with the same input before treating it as a failure.
 
 ## When it says a decision is needed
 
-When options diverge, the AI shows options and trade-offs without concluding. Pick one or suggest another way.
+When options diverge, the AI shows the options and their trade-offs. Pick one or suggest another way.
 
 ## When sync fails
 
 | Message | Cause | What to do |
 |---|---|---|
-| `skip ... (edited by hand)` | A generated file was edited by hand | Move the edit into the source (`.agents/` or `mapping.json`), then run `python3 .agents/scripts/sync.py --force` |
+| `skip ... (edited by hand)` | A generated file was edited by hand | Move the edit into the source (`.agents/`), then run `python3 .agents/scripts/sync.py --force` |
 | `skip ... (not created by sync)` | A file you created is where a generated file should go | Move it into the source or rename it, then sync again |
 | `skip .gemini/settings.json (not merged: ...)` | The file has comments, cannot be parsed, or has an unexpected type | Add `AGENTS.md` to `context.fileName` by hand, as the message shows |
 | `frontmatter: line <N>: ...` | The frontmatter uses a form the parser does not read | Rewrite it in a supported form ([chapter 11](11-sync.md#frontmatter-it-can-read)) |

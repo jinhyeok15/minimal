@@ -26,7 +26,7 @@ This flow is defined in [.agents/workflows/feature-lifecycle.md](../../workflows
 
 ![The conversation between you and the AI, from opening a feature to closing it](../assets/workflow-chat.en.svg)
 
-- Issues raised in a feature and their follow-up work are all finished in the same feature. They are never moved to another feature.
+- Issues raised in a feature and their follow-up work are all finished in the same feature.
 - Spec and implementation have separate branches and PRs. The branch rules are in [chapter 04](04-branches.md).
 - Details for each stage are in [chapter 05](05-new-feature.md) (planning → implementation) and [chapter 06](06-review-issues.md) (reviewing issues and wrapping up).
 

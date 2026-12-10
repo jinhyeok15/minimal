@@ -25,20 +25,20 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 
 | Tool | Run directly | Blocking automatic invocation |
 |---|---|---|
-| Claude Code | Write the name and arguments after `/`, e.g. `/orchestrate all` | `disable-model-invocation: true`. The AI does not see these skills in its list (verified) |
-| Codex | Ask with the skill name and arguments | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (per official docs, not run) |
-| Gemini CLI | Ask with the skill name and arguments | No documented per-skill setting. Relies on the skill description "Use only when the maintainer runs it directly" |
+| Claude Code | Write the name and arguments after `/`, e.g. `/orchestrate all` | `disable-model-invocation: true`. The AI does not see these skills in its list |
+| Codex | Ask with the skill name and arguments | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` |
+| Gemini CLI | Ask with the skill name and arguments | The skill description says "Use only when the maintainer runs it directly" |
 
 ## Agents
 
 `orchestrate` runs the agents. The implementer, tester and reviewer run for every work item; the issuer runs after all work items are done. You never call them directly.
 
-| Agent | What it does | What it does not do |
-|---|---|---|
-| implementer | Implements one spec work item in the rules' implementation order, then commits, pushes and opens a PR | Work outside the spec, changing the spec, changing README, docs or agent definitions, approving or merging |
-| tester | Runs the use-case tests and leaves the result as a PR comment | Changing files, fixing failures |
-| reviewer | Reviews against the spec, acceptance criteria and rules, and leaves a verdict. Gives each finding a priority and decides P3–P5 itself in replies | Changing files, running tests, approving or merging |
-| issuer | Groups findings the reviewer marked P1/P2 into issues of the same feature | Changing files, changing priorities, approving or merging |
+| Agent | What it does |
+|---|---|
+| implementer | Implements one spec work item in the rules' implementation order, then commits, pushes and opens a PR |
+| tester | Runs the use-case tests and leaves the result as a PR comment |
+| reviewer | Reviews against the spec, acceptance criteria and rules, and leaves a verdict. Gives each finding a priority and decides P3–P5 itself in replies |
+| issuer | Groups findings the reviewer marked P1/P2 into issues of the same feature |
 
 The rules each agent reads at start are in `metadata.rules` of its definition in `.agents/agents/`. Sync turns that list into a "Rules" section of every generated agent file, so agents read the same rules in every tool. The list of all rules is [.agents/rules/index.md](../../rules/index.md).
 

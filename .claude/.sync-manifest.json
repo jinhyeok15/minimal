@@ -2,11 +2,11 @@
   "generator": ".agents/scripts/sync.py",
   "adapter": "claude",
   "files": {
-    ".claude/agents/implementer.md": "764760634cb47a8c66ab20bcef3ffcb1b6077efa1cb62d2cf2ee106006af534a",
-    ".claude/agents/issuer.md": "c629f05f18d9431267add2a795abe5499a0cf5acd507f3182b56ec6102136074",
-    ".claude/agents/reviewer.md": "aa75b8f437130e4a49afd8deff61c86b90e6ec07f6726fae2df9ea84fd103d5c",
-    ".claude/agents/tester.md": "0007524f17e0dd2785bdc1f71277db1e03a66550a23286876fc26f7e23554683",
-    ".claude/rules/docs.md": "29c2a0290a754e48d484c69588c5b81ace7dd7cec2ac25dd74fdeebd71f2ee8b",
+    ".claude/agents/implementer.md": "8c49158fc364a82f15ddbf85b5ebd4361f2f114347ba7ff0875e31ec22e63f06",
+    ".claude/agents/issuer.md": "3f9a3a3cce613c3509f4d476d26c31f09a8a15c148998e6233c39c32f76a2804",
+    ".claude/agents/reviewer.md": "0d6f4c0c040464ca02e212b1ecd862ab816e0e7a944fb1cfe7df8443e35563e2",
+    ".claude/agents/tester.md": "e8794dc712301c02264c34779949bc4a9192c6d5a559d32147cdfd3da3c791f5",
+    ".claude/rules/docs.md": "25e054d202ece1b0c2b2c4f4c2a1c97177d1a01cb44b68529cc8ecc8ed0b91ae",
     ".claude/rules/spec-folder.md": "6c15f864230d428811303790336cbda3f7118200a1c3cc6719449c1380d9c6a8",
     ".claude/skills/feature-close/SKILL.md": "1a08bee425c4e6819acbd224141eec236d979a4c1793b120eea48ff3f2804cc7",
     ".claude/skills/feature-open/SKILL.md": "7857f5d8e79e291721a3643155e995d41ba28ab3bce49f33ffe96f83024ba198",
@@ -14,10 +14,10 @@
     ".claude/skills/github-comments/references/issue.md": "d4bd0bcf0b6fe428ff5684e96b3f170d133ebebd488894f54e18bd22c3df950d",
     ".claude/skills/github-comments/references/pr.md": "e911d51872e09e36cb15fe2fc0d42b0f9559cefaa8bacb7e946c4b0452aa138f",
     ".claude/skills/github-setup/SKILL.md": "d6fcb43a6911d59f7e371704f690beebcb536586857b2a434358d5057d57b46b",
-    ".claude/skills/orchestrate/SKILL.md": "d86f18593b4601f979206c93feac530c5b30ea1058f03805aba98916ffb0d46a",
+    ".claude/skills/orchestrate/SKILL.md": "800f8d4f2a09cc62f7b4c049b971e3e0431943790ab6c156a116812c937a8c29",
     ".claude/skills/prepare-spec/SKILL.md": "3230a6e44b341e7c1d1231163631e8a03e5632fa582f7bb987f1cef6c687ed8c",
     ".claude/skills/spec/SKILL.md": "c1dd9b7fccd3a8e556c773a56efd25a92fd71fad20483063cdb80da6a022318f",
     ".claude/skills/spec/assets/PLAN_TEMPLATE.md": "0b2d5b66da192e69ddf238cd9fff726b61d9cc4ab1bcac1c838cbf1b82ca23e5",
-    ".claude/skills/write-docs/SKILL.md": "5bd8eeb1d72ab9b283cc0311a0725bf2de66ded496ac58f32b7e7fcb02be2acf"
+    ".claude/skills/write-docs/SKILL.md": "c6e441dbe4c1879df8e606e15d6f7d2ab12bb665942086e6a7075064a3a2e5c4"
   }
 }

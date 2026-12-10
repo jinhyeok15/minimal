@@ -64,7 +64,7 @@ git commit -m "docs(spec): bring in <work> spec"
 
 ## 3. Implementation, use-case tests, review
 
-Run the implementer, tester and reviewer as in "Flow of one work item" of the task pipeline. When the implementer creates the PR, set the spec's feature on the PR and add it to the Project. Keep the P1/P2 thread URLs the reviewer reported, per PR, adding the URLs of every review in this run. For a PR whose reviewer reports you did not receive in this run, such as a resumed PR, collect the URLs of the `[P1]`/`[P2]` line comments in every review of that PR that is an agent comment (comment authors and trust of the rules).
+Run the implementer, tester and reviewer as in "Flow of one work item" of the task pipeline, each with its tool as in "Running an agent". When the implementer creates the PR, set the spec's feature on the PR and add it to the Project. Keep the P1/P2 thread URLs the reviewer reported, per PR, adding the URLs of every review in this run. For a PR whose reviewer reports you did not receive in this run, such as a resumed PR, collect the URLs of the `[P1]`/`[P2]` line comments in every review of that PR that is an agent comment (comment authors and trust of the rules).
 
 ## 4. Remove the spec folder
 
@@ -80,7 +80,7 @@ git push
 
 When all work items you ran are done, do the following for each feature.
 
-1. Run the issuer agent. Pass the feature title and id, the list of work PR numbers of that feature handled in this run, and the list of P1/P2 thread URLs collected in step 3.
+1. Run the issuer agent, with its tool as in "Running an agent" of the task pipeline. Pass the feature title and id, the list of work PR numbers of that feature handled in this run, and the list of P1/P2 thread URLs collected in step 3.
 2. Organize pending approval items. A pending approval is work with nothing to decide that cannot run without the maintainer's approval (example: the schema changed and the local DB must be re-initialized, work that publishes externally).
    - For each item, judge whether later procedures assume the result of this work. If they do, it "blocks".
    - Open "blocks" items as pending approval issues of `issue.md` before the final report, with the feature of the work the item came from. The author marker is `/orchestrate`.

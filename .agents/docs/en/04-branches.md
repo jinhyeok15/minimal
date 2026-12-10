@@ -31,8 +31,6 @@ README, `.agents/docs/` and the agent definitions (`AGENTS.md`, `CLAUDE.md`, `.a
 
 - Requests such as "fix the README" or "I want to change this rule" run the `write-docs` skill.
 - The AI proposes the change and, once confirmed, creates a `docs/<work>` branch from `dev`, applies it and opens a PR.
-- The implementer never changes these files.
-- The commit type matches what changed: `docs` for documents and agent definitions, and `fix`, `feat`, `refactor` or `chore` for code in `.agents/adapters/` and `.agents/scripts/`.
 
 ## Stacked work and numbers
 

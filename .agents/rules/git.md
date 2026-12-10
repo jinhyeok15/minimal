@@ -9,6 +9,7 @@ Before changing files or committing or pushing, always check where you are and t
 1. Fetch the remote state with `git fetch`.
 2. Check the current branch, the difference from the remote and uncommitted changes with `git branch --show-current` and `git status -sb`.
 3. If there is a branch you intend to continue, check that its PR is still open (`github.md`, check before working). If it was merged or closed, create a new branch from the latest dev.
+4. If the current branch is `docs/<work>` and you are not working through the `write-docs` skill, treat it as a problem: stop, run `write-docs`, and continue inside it. This applies even when the work started as a question or continues an existing branch.
 
 ## Base branches
 

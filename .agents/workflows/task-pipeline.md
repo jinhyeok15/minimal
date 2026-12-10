@@ -1,6 +1,6 @@
 # Task pipeline
 
-The agent collaboration flow that turns one spec into a mergeable PR. The `orchestrate` skill runs this flow. It does not prescribe a tool. It is the same in any environment that can run the agent of each step as a subagent.
+The agent collaboration flow that turns one spec into a mergeable PR. The `orchestrate` skill runs this flow. It does not prescribe a tool: each agent runs with the tool set for it in `.agents/settings.json` ("Running an agent" below).
 
 ## Participants
 
@@ -15,6 +15,23 @@ The agent collaboration flow that turns one spec into a mergeable PR. The `orche
 - Agents are started fresh for each work item. Do not hand over the whole conversation; pass only what they "receive".
 - The reviewer never reuses the agent used for implementation, because it must review with a fresh context.
 - Send fix requests to the same implementer. If the environment cannot reuse an agent that has finished, or the work was resumed, pass a new implementer what it "receives" plus the PR number and what to fix.
+
+## Running an agent
+
+Before running an agent, read its run setting.
+
+```bash
+python3 .agents/scripts/run_agent.py --show <agent>
+```
+
+- **`tool` is the tool the Orchestrator runs in**: run the agent as a subagent. If `model` or `effort` is set, run it with those values where the tool lets a subagent take them.
+- **`tool` is another tool**: write what the agent receives to `.runtime/<agent>-input.md` and run the agent with the script. Take `report` of its output as what the agent returns. If `ok` is false, running the agent failed ("Stopping and skipping").
+
+  ```bash
+  python3 .agents/scripts/run_agent.py <agent> --input .runtime/<agent>-input.md
+  ```
+
+An agent run with the script finishes after one reply and cannot be reused. Pass a fix request to a new implementer, as below.
 
 ## Flow of one work item
 

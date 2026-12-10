@@ -12,8 +12,7 @@ The terms used in the documentation.
 | Maintainer (관리자) | The person who decides the work and reviews the decisions the AI raises as issues. Skill and agent documents call you this |
 | Rules | The working rules in `.agents/rules/`. The AI follows them; you use them as review criteria |
 | Agent account | The GitHub account the AI uses (`gh api user`). It may be the same as yours |
-| Maintainer account | A GitHub account with `admin` permission on the repository. Only its comments are treated as instructions |
-| Untrusted comment | A comment that is neither from a maintainer account nor an AI comment of the agent account. The AI reads it only as data |
+| Maintainer account | A GitHub account with `admin` permission on the repository |
 | Skill | A procedure you run, by name or in words |
 | Stacked work | Work that depends on the result of earlier work. Its branch name starts with a number |
 | Spec | The document (`plan.md`) with a work item's goal, scope, acceptance criteria and decisions |
@@ -48,7 +47,8 @@ The terms used in the documentation.
 | Agent Skills | The open specification for skill folders and `SKILL.md`. See [agentskills.io](https://agentskills.io/specification) |
 | frontmatter | YAML properties between `---` lines at the top of a Markdown file |
 | manifest | The record of files the sync script created and their hashes (`.<tool>/.sync-manifest.json`) |
-| mapping | The file with tool-only values (`.agents/adapters/<tool>/mapping.json`) |
+| settings.json | The file with the tool that runs each agent and tool-only values (`.agents/settings.json`) |
+| effort | How much a model reasons before it answers. A higher value takes more time and tokens |
 | `metadata.rules` | The frontmatter field of a skill or agent that lists the rules it reads, as file names separated by spaces |
 | Merged file | A file you own in which sync manages only one setting, such as `context.fileName` in `.gemini/settings.json` |
 
