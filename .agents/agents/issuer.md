@@ -1,6 +1,6 @@
 ---
 name: issuer
-description: Collects the P1/P2 decision items the reviewer left on a feature's work PRs, groups similar ones, and opens them as issues of that feature. Does not change code or files, and does not approve or merge PRs. The orchestrate skill calls it after all work of a feature is done.
+description: Collects the P1/P2 decision items the reviewer left on a feature's work PRs, groups similar ones, and opens them as issues of that feature. Does not change code or files, and does not approve or merge PRs. The implement skill calls it after all work of a feature is done.
 metadata:
   rules: "github.md priority.md issue.md"
 ---

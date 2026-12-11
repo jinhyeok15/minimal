@@ -2,7 +2,7 @@
 
 # 05. 새 기능은 어떻게 만드나요?
 
-feature를 만들고, 할 일 문서를 올린 뒤 스킬 세 개를 차례로 실행하면 돼요. `prepare-spec`으로 작업을 정리하고, `spec`으로 스펙을 만들고, `orchestrate`로 구현을 맡겨요.
+feature를 만들고, 할 일 문서를 올린 뒤 스킬 세 개를 차례로 실행하면 돼요. `prepare-spec`으로 작업을 정리하고, `spec`으로 스펙을 만들고, `implement`로 구현을 맡겨요.
 
 ## 1. feature 만들기
 
@@ -38,13 +38,13 @@ feature는 함께 다루는 작업 묶음이에요. 저장소의 Milestone 하�
 
 ## 4. 구현 맡기기
 
-검증 환경을 준비한 뒤(프로젝트 규칙에 적힌 준비) `orchestrate`를 실행해요.
+검증 환경을 준비한 뒤(프로젝트 규칙에 적힌 준비) `implement`를 실행해요.
 
 | 실행 | 대상 |
 |---|---|
-| `orchestrate` | 가장 최신 스펙. 스택 작업이면 같은 스택 전체 |
-| `orchestrate <작업>` | 지정한 작업 |
-| `orchestrate all` | 남은 스펙 전부. 오래된 순서로 진행해요 |
+| `implement` | 가장 최신 스펙. 스택 작업이면 같은 스택 전체 |
+| `implement <작업>` | 지정한 작업 |
+| `implement all` | 남은 스펙 전부. 오래된 순서로 진행해요 |
 
 작업마다 이렇게 진행해요. 이 순서는 [.agents/workflows/task-pipeline.md](../../workflows/task-pipeline.md)에 정해져 있어요.
 

@@ -1,12 +1,12 @@
 # Task pipeline
 
-The agent collaboration flow that turns one spec into a mergeable PR. The `orchestrate` skill runs this flow. It does not prescribe a tool: each agent runs with the tool set for it in `.agents/settings.json` ("Running an agent" below).
+The agent collaboration flow that turns one spec into a mergeable PR. The `implement` skill runs this flow. It does not prescribe a tool: each agent runs with the tool set for it in `.agents/settings.json` ("Running an agent" below).
 
 ## Participants
 
 | Participant | Definition | Receives | Returns |
 |---|---|---|---|
-| Orchestrator | The main session (`orchestrate` skill) | The maintainer's request to run | Final report |
+| Orchestrator | The main session (`implement` skill) | The maintainer's request to run | Final report |
 | implementer | `.agents/agents/implementer.md` | Work branch, PR target branch, spec folder path. For a fix request, the PR number and what to fix | PR URL, unit test results, size of change, items for the maintainer to decide |
 | tester | `.agents/agents/tester.md` | PR number, work branch | Verdict (pass, fail, stopped), counts, comment URL |
 | reviewer | `.agents/agents/reviewer.md` | PR number, spec folder path | Verdict, number of required fixes, number of decision items by priority, P1/P2 thread URLs |
@@ -50,7 +50,7 @@ implementer ──PR──> tester ──pass──> reviewer ──pass──> 
 
 ## Resuming
 
-When `orchestrate` continues an open work PR, decide the step to start from by the PR's current head commit. Look only at agent comments (`github.md`, comment authors and trust) among the PR's comments and reviews.
+When `implement` continues an open work PR, decide the step to start from by the PR's current head commit. Look only at agent comments (`github.md`, comment authors and trust) among the PR's comments and reviews.
 
 | PR state | Start from |
 |---|---|

@@ -12,7 +12,7 @@
       "issuer": { "tools": "Read, Glob, Grep, Bash" }
     },
     "skills": {
-      "orchestrate": { "disable-model-invocation": true, "argument-hint": "[work | all]" },
+      "implement": { "disable-model-invocation": true, "argument-hint": "[work | all]" },
       "spec": { "disable-model-invocation": true, "argument-hint": "<feature id or title> [work]" },
       "feature-open": { "disable-model-invocation": true, "argument-hint": "<feature title> [goal]" },
       "feature-close": { "disable-model-invocation": true, "argument-hint": "<feature id or title>" },
@@ -22,7 +22,7 @@
   },
   "codex": {
     "skills": {
-      "orchestrate": { "allow_implicit_invocation": false },
+      "implement": { "allow_implicit_invocation": false },
       "spec": { "allow_implicit_invocation": false },
       "feature-open": { "allow_implicit_invocation": false },
       "feature-close": { "allow_implicit_invocation": false },
