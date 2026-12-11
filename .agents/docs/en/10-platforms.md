@@ -24,7 +24,7 @@ Three tools are supported: Claude Code, OpenAI Codex and Gemini CLI. All three u
 | Kind | Command | Why |
 |---|---|---|
 | deny (blocked) | Reading `.env` | Keeps secrets out of conversations and PRs |
-| allow (no prompt) | `gh project list`, `view`, `field-list`, `item-list`, `item-add`, `gh auth status`, `git push` | Adds issues and PRs to the Project right away. `git push` without arguments is what `orchestrate` runs after removing a spec folder |
+| allow (no prompt) | `gh project list`, `view`, `field-list`, `item-list`, `item-add`, `gh auth status`, `git push` | Adds issues and PRs to the Project right away. `git push` without arguments is what `implement` runs after removing a spec folder |
 | allow (no prompt) | `python3 .agents/scripts/sync.py` | Runs sync right away |
 | allow (no prompt) | `python3 .agents/scripts/run_agent.py` | Runs agents set to another tool right away |
 

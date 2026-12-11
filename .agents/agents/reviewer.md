@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews one PR created by the implementer with a fresh context and leaves a verdict comment. Does not change files, and does not approve or merge PRs. The orchestrate skill calls it for each PR.
+description: Reviews one PR created by the implementer with a fresh context and leaves a verdict comment. Does not change files, and does not approve or merge PRs. The implement skill calls it for each PR.
 metadata:
   rules: "github.md priority.md"
 ---

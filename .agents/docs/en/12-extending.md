@@ -122,13 +122,13 @@ The Orchestrator runs an agent set to its own tool as a subagent, as before. It 
 
    `--check` lists each tool in use and whether its CLI is installed. It also reports wrong settings, such as an unknown agent or a key the tool does not take. `--show` prints the tool, model and effort an agent runs with. A wrong model name is reported by the tool when the agent runs.
 5. Give the agents the permissions they need in each tool. How each tool runs and what it allows are in [chapter 10](10-platforms.md). For example, an agent run in Claude Code with the script runs only the commands in `permissions.allow` of `.claude/settings.json`, so add the commit, `gh` and test commands the agent needs.
-6. Run `/orchestrate` as before. The input the Orchestrator passes to the script is kept in `.runtime/`, which `.gitignore` excludes.
+6. Run `/implement` as before. The input the Orchestrator passes to the script is kept in `.runtime/`, which `.gitignore` excludes.
 
 ## I want to use it without GitHub
 
 The common definitions, sync and validation do not need GitHub. The GitHub way of working is a separate layer you can remove ([chapter 02](02-architecture.md#common-core-and-the-github-workflow)).
 
-1. Delete the GitHub skills: `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`.
+1. Delete the GitHub skills: `feature-open`, `spec`, `implement`, `github-comments`, `feature-close`, `github-setup`.
 2. Delete the agents tester, reviewer and issuer, the workflows in `.agents/workflows/`, and the rules `github.md` and `issue.md`. Delete `priority.md` too if nothing else lists it.
 3. Remove the deleted names from `index.md`, from the tool sections and `run` in `.agents/settings.json`, and from `metadata.rules` of the remaining definitions.
 4. The implementer and `write-docs` open PRs with `gh`. Change that step, or delete them too.

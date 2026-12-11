@@ -27,7 +27,7 @@ The terms used in the documentation.
 | allow, deny | A tool's permission rules. allow runs without a prompt; deny blocks |
 | feature | A bundle of work handled together. One repository Milestone, created by you with `feature-open`. It has a title and an id (Milestone number) |
 | Milestone | A GitHub unit that groups issues and PRs, with a title, description and progress, and can be opened or closed. Used as a feature here |
-| Orchestrator | The main session that ran the `orchestrate` skill. It runs the agents in turn and reports the work PRs to merge |
+| Orchestrator | The main session that ran the `implement` skill. It runs the agents in turn and reports the work PRs to merge |
 | issuer | The agent that groups findings the reviewer marked P1/P2 into issues |
 | Iteration | The sprint period field of a GitHub Project. You set it yourself |
 | stacked PR | A PR that targets the previous number's branch. Merged in order, starting from the first |

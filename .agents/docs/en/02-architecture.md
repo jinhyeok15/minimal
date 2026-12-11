@@ -118,7 +118,7 @@ The definitions in `.agents/` have two layers.
 | Layer | What it contains | Needs GitHub |
 |---|---|---|
 | Common core | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, `docs.md`, the adapters, `sync.py` | No |
-| GitHub workflow | `github.md`, `issue.md`, the skills `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`, the agents tester, reviewer, issuer, and the workflows | Yes (`gh`, PRs, issues, Milestones, Projects) |
+| GitHub workflow | `github.md`, `issue.md`, the skills `feature-open`, `spec`, `implement`, `github-comments`, `feature-close`, `github-setup`, the agents tester, reviewer, issuer, and the workflows | Yes (`gh`, PRs, issues, Milestones, Projects) |
 
 GitHub rules are read only by the skills and agents that list them in `metadata.rules`. To use only the common core, see [chapter 12](12-extending.md#i-want-to-use-it-without-github).
 

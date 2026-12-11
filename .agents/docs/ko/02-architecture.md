@@ -118,7 +118,7 @@
 | 층 | 들어 있는 것 | GitHub 필요 |
 |---|---|---|
 | 공통 핵심 | `AGENTS.md`, `git.md`, `spec-folder.md`, `priority.md`, `docs.md`, 어댑터, `sync.py` | 아니요 |
-| GitHub 업무 체계 | `github.md`, `issue.md`, 스킬 `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`, 에이전트 tester, reviewer, issuer, workflow | 예(`gh`, PR, 이슈, Milestone, Project) |
+| GitHub 업무 체계 | `github.md`, `issue.md`, 스킬 `feature-open`, `spec`, `implement`, `github-comments`, `feature-close`, `github-setup`, 에이전트 tester, reviewer, issuer, workflow | 예(`gh`, PR, 이슈, Milestone, Project) |
 
 GitHub 규칙은 `metadata.rules`에 그 규칙을 적은 스킬과 에이전트만 읽어요. 공통 핵심만 쓰려면 [12장](12-extending.md#github-없이-쓰고-싶어요)을 보세요.
 

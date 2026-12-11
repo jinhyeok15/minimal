@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Runs the use-case tests (the tests defined in the project rules) of one PR created by the implementer in the local environment, and leaves the result as a PR comment. Does not change files, and does not approve or merge PRs. The orchestrate skill calls it for each PR.
+description: Runs the use-case tests (the tests defined in the project rules) of one PR created by the implementer in the local environment, and leaves the result as a PR comment. Does not change files, and does not approve or merge PRs. The implement skill calls it for each PR.
 metadata:
   rules: "github.md"
 ---
