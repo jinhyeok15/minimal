@@ -122,13 +122,13 @@ Orchestrator는 자기와 같은 실행 환경으로 정한 에이전트를 지�
 
    `--check`는 쓰는 실행 환경과 그 CLI가 설치되어 있는지 보여 줘요. 모르는 에이전트나 실행 환경이 받지 않는 키 같은 잘못된 설정도 알려 줘요. `--show`는 에이전트를 실행할 실행 환경, 모델, effort를 보여 줘요. 모델 이름이 틀리면 에이전트를 실행할 때 실행 환경이 알려 줘요.
 5. 실행 환경마다 에이전트에 필요한 권한을 줘요. 실행 환경별 실행 방법과 허용 범위는 [10장](10-platforms.md)에 있어요. 예를 들어 스크립트로 Claude Code에서 실행한 에이전트는 `.claude/settings.json`의 `permissions.allow`에 있는 명령만 실행해요. 에이전트에 필요한 커밋, `gh`, 테스트 명령을 더해요.
-6. 지금처럼 `/orchestrate`를 실행해요. Orchestrator가 스크립트에 넘기는 입력은 `.runtime/`에 남아요. `.gitignore`에서 빼 두었어요.
+6. 지금처럼 `/implement`를 실행해요. Orchestrator가 스크립트에 넘기는 입력은 `.runtime/`에 남아요. `.gitignore`에서 빼 두었어요.
 
 ## GitHub 없이 쓰고 싶어요
 
 공통 정의, 동기화, 검증은 GitHub가 필요 없어요. GitHub 업무 방식은 지울 수 있는 별도 층이에요([02장](02-architecture.md#공통-핵심과-github-업무-체계)).
 
-1. GitHub 스킬을 지워요: `feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`.
+1. GitHub 스킬을 지워요: `feature-open`, `spec`, `implement`, `github-comments`, `feature-close`, `github-setup`.
 2. 에이전트 tester, reviewer, issuer와 `.agents/workflows/`의 workflow, 규칙 `github.md`, `issue.md`를 지워요. 다른 곳에서 쓰지 않으면 `priority.md`도 지워요.
 3. 지운 이름을 `index.md`, `.agents/settings.json`의 실행 환경 항목과 `run`, 남은 정의의 `metadata.rules`에서 빼요.
 4. implementer와 `write-docs`는 `gh`로 PR을 열어요. 그 단계를 바꾸거나 함께 지워요.

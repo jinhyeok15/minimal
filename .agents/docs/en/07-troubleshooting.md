@@ -30,9 +30,9 @@ The implementer stops and reports in these cases.
 
 If the tester stops saying "the rules define no command for the use-case tests", add a use-case test rule.
 
-## When orchestrate finds an existing work branch
+## When implement finds an existing work branch
 
-If a work branch of the same name is already on GitHub, `orchestrate` checks its state instead of skipping it forever. It never deletes or overwrites the branch or the PR.
+If a work branch of the same name is already on GitHub, `implement` checks its state instead of skipping it forever. It never deletes or overwrites the branch or the PR.
 
 | State | What happens |
 |---|---|

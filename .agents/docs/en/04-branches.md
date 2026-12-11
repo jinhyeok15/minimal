@@ -42,7 +42,7 @@ PRs:       dev ← 01, 01 ← 02, 02 ← 03
 ```
 
 - Example: `spec/01-user-login`, `spec/02-user-logout`
-- Merge work PRs in order, starting from the lowest number. After merging 01, change the target of the PR of 02 to `dev`, then merge 02. The `orchestrate` report lists the merge order and each target branch.
+- Merge work PRs in order, starting from the lowest number. After merging 01, change the target of the PR of 02 to `dev`, then merge 02. The `implement` report lists the merge order and each target branch.
 
 ## When a review fix overlaps later numbers
 

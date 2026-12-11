@@ -24,7 +24,7 @@
 | 구분 | 명령 | 이유 |
 |---|---|---|
 | deny(막음) | `.env` 읽기 | 비밀 값이 대화나 PR에 들어가지 않게 해요 |
-| allow(확인 없이 실행) | `gh project list`, `view`, `field-list`, `item-list`, `item-add`, `gh auth status`, `git push` | 이슈와 PR을 Project에 바로 넣어요. 인자 없는 `git push`는 `orchestrate`가 스펙 폴더를 지운 뒤 실행하는 명령이에요 |
+| allow(확인 없이 실행) | `gh project list`, `view`, `field-list`, `item-list`, `item-add`, `gh auth status`, `git push` | 이슈와 PR을 Project에 바로 넣어요. 인자 없는 `git push`는 `implement`가 스펙 폴더를 지운 뒤 실행하는 명령이에요 |
 | allow(확인 없이 실행) | `python3 .agents/scripts/sync.py` | 동기화를 바로 실행해요 |
 | allow(확인 없이 실행) | `python3 .agents/scripts/run_agent.py` | 다른 실행 환경으로 정한 에이전트를 바로 실행해요 |
 

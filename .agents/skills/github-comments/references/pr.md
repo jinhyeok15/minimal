@@ -47,7 +47,7 @@ If they overlap, categorize it as "stack conflict risk". If this PR is the last 
 
 ## 4. Follow-up spec (stack conflict risk)
 
-Changing a PR in the middle of a stack directly conflicts with later-numbered branches, so turn the fix instruction into a new spec with the next number. Branch the spec work from dev, and stack only the implementation at the end of the stack. Do not write implementation code. The implementation is done with `/orchestrate` after the maintainer merges the spec PR.
+Changing a PR in the middle of a stack directly conflicts with later-numbered branches, so turn the fix instruction into a new spec with the next number. Branch the spec work from dev, and stack only the implementation at the end of the stack. Do not write implementation code. The implementation is done with `/implement` after the maintainer merges the spec PR.
 
 - **Number**: the number of the last work branch of the stack (among open PRs, the work branch with the highest number in the same stack) + 1. If there are several follow-up items, continue the numbers after it and make them a stack.
 - **Spec branch**: branches from dev like any other spec. If there are several follow-up items, branch from the previous number's spec branch by the stack rules of the rules.
@@ -56,7 +56,7 @@ Changing a PR in the middle of a stack directly conflicts with later-numbered br
   git switch -c spec/<NN>-<work> <dev or the previous number's spec branch>
   ```
 - **Writing the spec**: the same as step 3 "Write a spec for each work item" of the `spec` skill, except for the following.
-  - Overview of `plan.md`: the work branch is `<type>/<NN>-<work>`, and the branch origin is the last work branch of the stack. `/orchestrate` does the branching.
+  - Overview of `plan.md`: the work branch is `<type>/<NN>-<work>`, and the branch origin is the last work branch of the stack. `/implement` does the branching.
   - Decisions: write what the review comment instructed as `(confirmed by maintainer)`, and put the comment URL in the background.
   - References: write the URL of the review comment that is the basis.
   - If the specification must change, change it too. Follow the rules for writing it.

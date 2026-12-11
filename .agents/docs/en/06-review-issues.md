@@ -29,7 +29,7 @@ The AI decides who wrote a comment by the GitHub account, not by the text. The r
 | `(tester)` | tester | Use-case test results |
 | `(reviewer)` | reviewer | Verdict, required fixes, prioritized findings, decisions the AI made |
 | `(issuer)` | issuer | Issues for you to decide, "To be discussed in issue #N" replies in threads |
-| `/orchestrate` | `orchestrate` skill | Pending approval issues |
+| `/implement` | `implement` skill | Pending approval issues |
 | `/github-comments`, `/feature-close` | Each skill | Replies to your comments, wrap-up summaries |
 | Anything else, from an `admin` account | You | |
 
@@ -49,7 +49,7 @@ Measurement issues have "How do I check it?" instead of options. Follow that pro
 
 A pending approval has nothing to decide, but the AI runs it only with your approval. Re-initializing a local database or publishing something externally are examples.
 
-- The final report of `orchestrate` lists pending approvals in a table. Once you approve, the AI runs them right away.
+- The final report of `implement` lists pending approvals in a table. Once you approve, the AI runs them right away.
 - Items that block later work unless approved are also opened as `pending-approval` issues, so the record stays even if you close the conversation without answering.
 
 ## Check the decisions the AI made
@@ -72,7 +72,7 @@ Comment on an unmerged PR and run `github-comments <PR number>`. The AI handles 
 | Question | "Why ~?" | Replies only |
 | Decision needed | The instruction is ambiguous or options diverge | Replies with options and trade-offs only. You decide |
 
-After merging the follow-up spec PR, run `orchestrate` to implement it.
+After merging the follow-up spec PR, run `implement` to implement it.
 
 ## Referring to other work
 

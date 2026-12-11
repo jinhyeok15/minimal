@@ -11,13 +11,13 @@ A skill is a procedure you run; an agent is an AI worker a skill delegates to. T
 | `prepare-spec` | Ask in words, e.g. "plan the work" | Splits the work into work units and confirms them. Creates no files | After uploading a to-do document |
 | `feature-open` | `feature-open <feature title> [goal]` | Creates the feature as a Milestone and tells you its title and id (Milestone number) | When starting a new bundle of work ([chapter 05](05-new-feature.md#1-create-a-feature)) |
 | `spec` | `spec <feature id or title> [work]` | Creates spec branches, `plan.md`, spec changes and spec PRs, and adds them to the feature | After confirming the work list |
-| `orchestrate` | `orchestrate [work \| all]` | Implements via implementer → tester → reviewer, raises issues via issuer, then reports the PRs to merge | After merging spec PRs |
+| `implement` | `implement [work \| all]` | Implements via implementer → tester → reviewer, raises issues via issuer, then reports the PRs to merge | After merging spec PRs |
 | `github-comments` | `github-comments <PR or issue number>` | Answers your comments. On a PR it applies fixes; on an issue it turns the confirmed decision into a follow-up spec PR. The AI tells PRs and issues apart from the number alone | After commenting on a PR or issue ([chapter 06](06-review-issues.md#review-issues)) |
 | `feature-close` | `feature-close <feature id or title>` | Shows the decisions the AI made, cleans up what you confirmed, leaves a summary in the Project and closes the Milestone | When finishing a feature ([chapter 06](06-review-issues.md#check-the-decisions-the-ai-made)) |
 | `github-setup` | `github-setup` | Checks and fixes the GitHub settings this workflow needs | Once, at the start ([chapter 01](01-setup.md#set-up-github)) |
 | `write-docs` | Ask in words, e.g. "fix the README" | Discusses changes to README, docs, rules, skills, agents and settings, and once confirmed applies them on a `docs/<work>` branch and opens a PR | When you want to change docs or rules ([chapter 04](04-branches.md#when-changing-docs-and-rules)) |
 
-`feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close` and `github-setup` change branches, PRs, issues or repository settings. So the AI is blocked from running them on its own based on the conversation. You must run them yourself by name.
+`feature-open`, `spec`, `implement`, `github-comments`, `feature-close` and `github-setup` change branches, PRs, issues or repository settings. So the AI is blocked from running them on its own based on the conversation. You must run them yourself by name.
 
 The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-review-issues.md).
 
@@ -25,13 +25,13 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 
 | Tool | Run directly | Blocking automatic invocation |
 |---|---|---|
-| Claude Code | Write the name and arguments after `/`, e.g. `/orchestrate all` | `disable-model-invocation: true`. The AI does not see these skills in its list |
+| Claude Code | Write the name and arguments after `/`, e.g. `/implement all` | `disable-model-invocation: true`. The AI does not see these skills in its list |
 | Codex | Ask with the skill name and arguments | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` |
 | Gemini CLI | Ask with the skill name and arguments | The skill description says "Use only when the maintainer runs it directly" |
 
 ## Agents
 
-`orchestrate` runs the agents. The implementer, tester and reviewer run for every work item; the issuer runs after all work items are done. You never call them directly.
+`implement` runs the agents. The implementer, tester and reviewer run for every work item; the issuer runs after all work items are done. You never call them directly.
 
 | Agent | What it does |
 |---|---|

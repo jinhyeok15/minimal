@@ -11,13 +11,13 @@
 | `prepare-spec` | "작업 정리해 줘"처럼 말로 요청 | 할 일을 작업 단위로 나누고 확정해요. 파일을 만들지 않아요 | 할 일 문서를 올린 뒤 |
 | `feature-open` | `feature-open <feature 제목> [목표]` | feature를 Milestone으로 만들고 제목과 id(Milestone 번호)를 알려 줘요 | 새 작업 묶음을 시작할 때([05장](05-new-feature.md#1-feature-만들기)) |
 | `spec` | `spec <feature id 또는 제목> [작업]` | 스펙 브랜치, `plan.md`, 명세 변경, 스펙 PR을 만들어 feature에 넣어요 | 작업 목록을 확정한 뒤 |
-| `orchestrate` | `orchestrate [작업 \| all]` | implementer → tester → reviewer로 구현하고, issuer로 이슈를 올린 뒤 머지할 PR을 보고해요 | 스펙 PR을 머지한 뒤 |
+| `implement` | `implement [작업 \| all]` | implementer → tester → reviewer로 구현하고, issuer로 이슈를 올린 뒤 머지할 PR을 보고해요 | 스펙 PR을 머지한 뒤 |
 | `github-comments` | `github-comments <PR 또는 이슈 번호>` | 내 코멘트에 답해요. PR이면 수정을 반영하고, 이슈면 확정한 결정을 후속 스펙 PR로 만들어요. 번호만 넘기면 PR인지 이슈인지 AI가 구분해요 | PR이나 이슈에 코멘트를 남긴 뒤([06장](06-review-issues.md#이슈-확인하기)) |
 | `feature-close` | `feature-close <feature id 또는 제목>` | AI가 정한 사항을 보여 주고, 확인한 것을 정리한 뒤 Project에 마무리 요약을 남기고 Milestone을 닫아요 | feature를 끝낼 때([06장](06-review-issues.md#ai가-정한-사항-확인하기)) |
 | `github-setup` | `github-setup` | 이 워크플로우에 필요한 GitHub 설정을 확인하고 맞춰요 | 처음 한 번([01장](01-setup.md#github-설정-맞추기)) |
 | `write-docs` | "README 고쳐 줘"처럼 말로 요청 | README, docs, 규칙, 스킬, 에이전트, 설정을 바꿀 내용을 논의하고, 확정되면 `docs/<작업>` 브랜치에서 반영해 PR을 열어요 | 문서나 규칙을 바꾸고 싶을 때([04장](04-branches.md#문서와-규칙을-바꿀-때)) |
 
-`feature-open`, `spec`, `orchestrate`, `github-comments`, `feature-close`, `github-setup`은 브랜치, PR, 이슈, 저장소 설정을 바꾸는 스킬이에요. 그래서 AI가 대화 내용을 보고 스스로 실행하지 못하게 막아 두었어요. 내가 이름으로 직접 실행해야 해요.
+`feature-open`, `spec`, `implement`, `github-comments`, `feature-close`, `github-setup`은 브랜치, PR, 이슈, 저장소 설정을 바꾸는 스킬이에요. 그래서 AI가 대화 내용을 보고 스스로 실행하지 못하게 막아 두었어요. 내가 이름으로 직접 실행해야 해요.
 
 사용 순서는 [05장](05-new-feature.md)과 [06장](06-review-issues.md)에 있어요.
 
@@ -25,13 +25,13 @@
 
 | 실행 환경 | 직접 실행 | 자동 실행을 막는 방법 |
 |---|---|---|
-| Claude Code | `/orchestrate all`처럼 `/` 뒤에 이름과 인자를 써요 | `disable-model-invocation: true`. AI는 이 스킬을 목록에서 보지 못해요 |
+| Claude Code | `/implement all`처럼 `/` 뒤에 이름과 인자를 써요 | `disable-model-invocation: true`. AI는 이 스킬을 목록에서 보지 못해요 |
 | Codex | 스킬 이름과 인자를 넣어 요청해요 | `agents/openai.yaml`의 `policy.allow_implicit_invocation: false` |
 | Gemini CLI | 스킬 이름과 인자를 넣어 요청해요 | 스킬 설명에 "Use only when the maintainer runs it directly"라고 적혀 있어요 |
 
 ## 에이전트
 
-에이전트는 `orchestrate`가 실행해요. implementer, tester, reviewer는 작업마다, issuer는 모든 작업이 끝난 뒤 실행해요. 직접 부를 일은 없어요.
+에이전트는 `implement`가 실행해요. implementer, tester, reviewer는 작업마다, issuer는 모든 작업이 끝난 뒤 실행해요. 직접 부를 일은 없어요.
 
 | 에이전트 | 하는 일 |
 |---|---|

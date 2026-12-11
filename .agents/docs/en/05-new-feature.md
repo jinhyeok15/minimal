@@ -2,7 +2,7 @@
 
 # 05. How do I build a new feature?
 
-Create a feature, upload a to-do document, then run three skills in order: plan the work with `prepare-spec`, create the specs with `spec`, and hand over the implementation with `orchestrate`.
+Create a feature, upload a to-do document, then run three skills in order: plan the work with `prepare-spec`, create the specs with `spec`, and hand over the implementation with `implement`.
 
 ## 1. Create a feature
 
@@ -38,13 +38,13 @@ If a value or behaviour needs deciding while writing the spec, the AI stops and 
 
 ## 4. Hand over the implementation
 
-Prepare the verification environment (as described in the project rules), then run `orchestrate`.
+Prepare the verification environment (as described in the project rules), then run `implement`.
 
 | Command | Target |
 |---|---|
-| `orchestrate` | The latest spec. For stacked work, the whole stack |
-| `orchestrate <work>` | The given work item |
-| `orchestrate all` | All remaining specs, oldest first |
+| `implement` | The latest spec. For stacked work, the whole stack |
+| `implement <work>` | The given work item |
+| `implement all` | All remaining specs, oldest first |
 
 Each work item goes through these steps. The order is defined in [.agents/workflows/task-pipeline.md](../../workflows/task-pipeline.md).
 
