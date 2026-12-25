@@ -9,10 +9,9 @@ Each work item uses two branches: a `spec/<work>` branch for writing the spec an
 | Branch | Purpose | Who merges |
 |---|---|---|
 | `main` | Release baseline | You |
-| `stage` | QA baseline. Merged from `dev`, and merged into `main` after passing QA. The project decides how to run QA | You |
 | `dev` | Integration baseline. Every work branch starts here | You |
 
-Changes flow `dev` → `stage` → `main`.
+Changes flow `dev` → `main`.
 
 ## Branch names
 

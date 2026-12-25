@@ -102,10 +102,11 @@ Templates each project fills in. Copy them into `.agents/rules/` or `.agents/ski
 
 ### settings.json
 
-The settings a project changes for its agents. It has two kinds of sections.
+The settings a project changes for its agents. It has three kinds of sections.
 
 | Section | Content | When a change applies |
 |---|---|---|
+| `language` | The language the AI writes specs, PRs, issues, comments and reviews in, as a language code such as `ko` or `en`. If it is empty, the AI writes in the language you use | At the next run |
 | `run` | The tool, model and effort that run each agent. `run_agent.py` reads it | At the next agent run |
 | `claude`, `codex`, `gemini` | Values only that tool has, such as agents' tool restrictions and blocking automatic invocation of skills. `sync.py` puts them into the tool's generated files | After you run `sync.py` |
 

@@ -2,7 +2,7 @@
 
 # 09. What are the common rules?
 
-Common rules are the way of working that is the same in every project: branches, commits, PRs, spec folders, priorities and issues. Only rules that can be carried to another project as a single file are common. The originals are all in [.agents/rules/](../../rules/); this chapter summarizes them.
+Common rules are the way of working that is the same in every project: branches, commits, PRs, spec folders, kinds of findings, issues and code comments. Only rules that can be carried to another project as a single file are common. The originals are all in [.agents/rules/](../../rules/); this chapter summarizes them.
 
 ## How rules are loaded
 
@@ -36,7 +36,7 @@ Constraints the AI always follows, whatever the conversation. They take preceden
 | Item | Summary |
 |---|---|
 | Check before working | Before changing files or committing, always fetch the remote with `git fetch` and check the current branch and changes. If the PR of a branch you want to continue was merged, create a new branch from the latest dev |
-| Branches | `main`, `stage`, `dev`, `spec/<work>`, `<type>/<work>`, stacked work numbers, follow-up specs ([chapter 04](04-branches.md)) |
+| Branches | `main`, `dev`, `spec/<work>`, `<type>/<work>`, stacked work numbers, follow-up specs ([chapter 04](04-branches.md)) |
 | Commits | A commit cannot be split further while keeping the build and features working. `git add` always names paths. Messages are `<type>(<scope>): <summary>` |
 | Docs and rules changes | README, docs and agent definitions are never mixed into work branches; change them with `write-docs` on a `docs/<work>` branch. The commit type matches what changed |
 
@@ -48,10 +48,11 @@ Read only by skills and agents that do GitHub work.
 
 | Item | Summary |
 |---|---|
-| Language | PRs, issues and comments are written in the language you use. Markers, labels and commands stay as they are |
+| Stopping and reporting | Every skill and agent stops and reports when it cannot read its rules, the GitHub API returns 403 or 429, or a command is denied by permissions |
+| Language | PRs, issues and comments are written in the language set in `language` of `.agents/settings.json`, or in the language you use if it is empty. Markers, labels and commands stay as they are |
 | PRs | A PR is the smallest bundle of commits that completes one meaningful change. Titles use the commit format. The AI never approves or merges. You merge every PR, and work PRs starting from the lowest number |
 | Features and the Project | A feature is a repository Milestone. You create it with `feature-open`; PRs and issues get the feature and are added to the Project. You set the Iteration |
-| Review threads | P1/P2 threads are moved to issues, then resolved. P3–P5 threads stay open until `feature-close` |
+| Review threads | P1, P2, Decision and Check threads are moved to issues, then resolved. P3–P5 threads stay open until `feature-close` |
 | Referring to work | Use PR numbers, commit SHAs and comment URLs. Inside repository files, use full URLs |
 | Comment authors and trust | Authors are decided by GitHub account and repository permission (`admin`). AI comments start with `(agent name)` or `/skill name` on the first line ([chapter 06](06-review-issues.md#telling-ai-comments-apart)) |
 
@@ -61,9 +62,11 @@ Read only by skills and agents that do GitHub work.
 
 | Item | Summary |
 |---|---|
-| Spec folder | `specs/<YYYY-MM-DD>_<work>/plan.md`, written from `specs/PLAN_TEMPLATE.md`. If missing, the `spec` skill's template is copied. Deleted when implementation is done |
+| Spec folder | `specs/<YYYY-MM-DD>_<work>/plan.md`, written from `specs/PLAN_TEMPLATE.md`. If missing, the `spec` skill's template is copied. Deleted when implementation is done; leftover follow-up spec folders are deleted by `feature-close` |
+| Language | Written in the language of `language`. Headings, labels and fixed values of the template, such as `None`, stay in English |
 | Work unit | Changes released and rolled back together form one unit, with about 300 lines as a guide |
-| Decisions | Only decisions you confirmed, marked `(confirmed by maintainer)`, with background and reason |
+| Approach | The software design of the work: current structure, modules and responsibilities, state and flow, data and API, changes to existing code, alternatives. Written in sentences, with a `text` diagram only where needed. Other work it depends on is explained with a PR or commit link. The implementer follows it |
+| Decisions | Only decisions you confirmed, marked `(confirmed by maintainer)`, with background and reason. The AI never decides a promise to users |
 | Files to change | Never includes README, docs or agent definitions |
 
 ## docs.md
@@ -85,14 +88,14 @@ The rules for writing or changing README and docs. The `write-docs` skill reads 
 
 [.agents/rules/priority.md](../../rules/priority.md)
 
-The priority of review findings and the criteria for what the AI decides. Read by the reviewer, issuer and `feature-close`.
+The kinds of review findings and the criteria for what the AI decides. Read by the reviewer, issuer and `feature-close`.
 
 | Item | Summary |
 |---|---|
-| Priority | P1–P5 by "If this ships as is, does it behave as its users expect?". When unsure, choose the higher one. Items needing measurement are P2 |
-| Labels | Issues get P1 `blocker` and P2 `critical`. PRs with AI decisions get `agent-decision` |
+| Kinds | P1: a problem that makes deploying impossible now. P2: deployable, but may cause a fatal problem. Decision: you must choose. Check: a deployment needs a setting or check only you can do. P3–P5: decided or recorded by the AI. What was not checked is not a finding by itself |
+| Labels | Issues get P1 `blocker`, P2 `critical`, Decision `needs-decision` and Check `needs-check`. PRs with AI decisions get `agent-decision` |
 | Decision criteria | For P3–P5, in order: spec, correctness, compatibility, operational stability, performance, scope of change, maintainability |
-| Escalation | If deciding requires changing the spec, or earlier criteria conflict, the AI does not decide and raises it as P2 |
+| Escalation | If deciding requires changing the spec, changes a promise to users, or earlier criteria conflict, the AI does not decide and raises it as a Decision |
 
 ## issue.md
 
@@ -102,10 +105,22 @@ The rules the AI follows when opening issues. It has its own sentence rules: one
 
 | Item | Summary |
 |---|---|
-| Types | Decision issues, measurement issues, pending approval issues |
-| Body | "What needs to be decided?", "Why does it need deciding?", "Options", "More". Measurement issues use "How do I check it?" |
-| Labels | Decision and measurement issues get a priority label; pending approval issues get `pending-approval` |
+| Types | Problem issues, decision issues, check issues, pending approval issues |
+| Body | Problem issues: "What is wrong?", "When does it happen?", "What happens if it is deployed?", "Options", "More". Decision issues: "What needs to be decided?", "Why does it need deciding?", "Options", "More". Check issues: "What needs to be checked?", "How do I check it?", "What to do with the result" |
+| Labels | Each issue gets exactly one of `blocker`, `critical`, `needs-decision`, `needs-check`; pending approval issues get `pending-approval` |
 | Links | The feature of the PR where the finding came from, and the Project. An existing issue is reused only if the AI's account opened it |
+
+## code-comments.md
+
+[.agents/rules/code-comments.md](../../rules/code-comments.md)
+
+Read by the implementer and reviewer.
+
+| Item | Summary |
+|---|---|
+| By default | No comments. A comment is only for a place where someone who does not know it would introduce a bug, in one line: what not to do and why |
+| Never | Content of the specification or spec, what the code does, the state of another file, what is undecided or to be done later |
+| When changing code | Remove comments on that code that break these rules. Never extend them |
 
 How to add project rules is in [chapter 12](12-extending.md#i-want-to-add-project-rules).
 

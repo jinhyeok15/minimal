@@ -57,9 +57,8 @@ Never change files or commit. Never fix the cause of a failure.
 
 In the cases below, stop and report without leaving a comment.
 
-- When the work rules cannot be read, or the rules define no command for the use-case tests. Do not start.
+- When the rules define no command for the use-case tests. Do not start.
 - When the verification environment, such as a local DB, cannot be reached. Never turn the environment on or off yourself.
-- When a command is denied by permissions. Do not work around it.
 - When the work branch differs from the remote
 
 ## Report format

@@ -8,9 +8,9 @@
     ".agents/skills/github-setup/agents/openai.yaml": "b3830014eab197175d0b77c0ec9524e4416de738a0eecdaff08042d3c90141ee",
     ".agents/skills/implement/agents/openai.yaml": "b3830014eab197175d0b77c0ec9524e4416de738a0eecdaff08042d3c90141ee",
     ".agents/skills/spec/agents/openai.yaml": "b3830014eab197175d0b77c0ec9524e4416de738a0eecdaff08042d3c90141ee",
-    ".codex/agents/implementer.toml": "07ea3454a4d9853fccc712b02c44885c877a670db9f6274d4d78ef0566e93f0d",
-    ".codex/agents/issuer.toml": "b3008246a1b91a25992195b83f2987c19a6e6cc242b0efd7fbbc14d5822dc1c9",
-    ".codex/agents/reviewer.toml": "d4253aeab91995ba8e0c237adbe0b4676de720abe60bb7f5757008bd5dd0ecf6",
-    ".codex/agents/tester.toml": "c739577a96d63df020f654cce0963ae5b1b4a8931ff7a6995414aee65dea32c0"
+    ".codex/agents/implementer.toml": "645677664a82e8fe106edc96c8c57da7b8f13ddb8cb97e970dc2c973bb8cd070",
+    ".codex/agents/issuer.toml": "bfa51807aae4016a25fd89d9de8ca98bcfab689ae654179328022a9859b0eac5",
+    ".codex/agents/reviewer.toml": "2aef10e2bd0ff6aad1a63d7ed4272b083228b855432cf84326bf3227ec86cc78",
+    ".codex/agents/tester.toml": "7cf8ee7c2bcf34e19e93ac825d42cf7f8d25e078654ac410f89c1ceb3ba2ab00"
   }
 }

@@ -21,14 +21,16 @@
 | 유즈케이스 테스트 | 기능마다 유즈케이스를 최종 검증하는 테스트. tester가 PR마다 실행하고, CI에 넣는 테스트는 이것뿐이에요. 무엇을 실행할지는 프로젝트 규칙에 정해요 |
 | 인수 조건 | 작업이 끝났다고 판단하는 조건. `plan.md`에 적어요 |
 | 작업 흐름(workflow) | 여러 스킬과 에이전트가 이어지는 순서. `.agents/workflows/`에 있어요 |
-| 중요도(P1~P5) | 리뷰 판단 사항이 얼마나 중요한지 나타내는 수준. P1·P2는 내가 정하고, P3~P5는 AI가 정해요 |
+| 중요도(P1~P5) | 리뷰 판단 사항이 얼마나 심각한지 나타내는 수준. P1·P2는 내가 처리하고, P3~P5는 AI가 정해요 |
+| 결정(Decision), 확인(Check) | 내가 이슈로 처리하는 리뷰 판단 사항의 종류. 결정은 내가 골라야 하는 것, 확인은 배포에 필요하고 나만 할 수 있는 설정이나 확인이에요 |
+| 구현 방법(Approach) | 작업의 소프트웨어 설계를 적은 `plan.md`의 절. 스펙 PR을 머지하면 승인한 것이에요 |
 | 후속 스펙 | 리뷰 수정이 스택의 뒤 번호 브랜치와 겹칠 때, 수정을 새 작업으로 만든 스펙 |
-| `agent-decision`, `blocker`, `critical`, `pending-approval` | 라벨. 각각 AI가 정한 사항이 있는 PR, P1 이슈, P2 이슈, 승인 대기 이슈에 붙어요 |
+| `agent-decision`, `blocker`, `critical`, `needs-decision`, `needs-check`, `pending-approval` | 라벨. 각각 AI가 정한 사항이 있는 PR, P1 이슈, P2 이슈, 결정 이슈, 확인 이슈, 승인 대기 이슈에 붙어요 |
 | allow, deny | 실행 환경의 권한 규칙. allow는 확인 없이 실행하고, deny는 실행하지 못하게 막아요 |
 | feature | 함께 다루는 작업 묶음. 저장소의 Milestone 하나로, 내가 `feature-open`으로 만들어요. 제목과 id(Milestone 번호)가 있어요 |
 | Milestone | GitHub에서 이슈와 PR을 묶는 단위. 제목, 설명, 진행률이 있고 열고 닫을 수 있어요. 이 저장소는 feature로 써요 |
 | Orchestrator | `implement` 스킬을 실행한 메인 세션. 에이전트를 차례로 실행하고 머지할 작업 PR을 보고해요 |
-| issuer | reviewer가 P1·P2로 표시한 판단 사항을 묶어 이슈로 올리는 에이전트 |
+| issuer | reviewer가 P1, P2, 결정, 확인으로 표시한 판단 사항을 묶어 이슈로 올리는 에이전트 |
 | Iteration | GitHub Project의 스프린트 기간 필드. 내가 직접 정해요 |
 | stacked PR | 앞 번호 브랜치를 대상으로 연 PR. 앞 PR부터 차례로 머지해요 |
 

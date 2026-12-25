@@ -25,7 +25,14 @@ specs/
 - The name is `<YYYY-MM-DD>_<work>`. The date is the date the spec was written. `<work>` is the same as in the branch rules of `git.md`.
 - `plan.md` is required and is the first document to read when starting work. Write it from `specs/PLAN_TEMPLATE.md`.
 - More reference documents needed for the work may be placed in the same folder. List reference documents under "References" in `plan.md`.
-- When the work is done, delete its spec folder on the work branch. A spec folder that remains is work not implemented yet.
+- When the work is done, delete its spec folder on the work branch. A spec folder that remains is work not implemented yet, except that of a follow-up spec: its deletion does not reach dev when the work PR is merged, so `feature-close` deletes it.
+
+## Language of a spec
+
+Write `plan.md` in the language set in `language` of `.agents/settings.json`. If the value is empty or missing, write in the language the maintainer uses. In Korean, use the 해요체 style.
+
+- Keep the headings, labels and fixed values of `specs/PLAN_TEMPLATE.md` in English in every language, so that rules, skills and agents find the sections by the same names in every spec: headings such as `## Approach`, labels such as `Work branch:`, the mark `(confirmed by maintainer)` and the value `None`.
+- Write everything else in that language. Do not translate the title (`<work>`), code, branch names or file paths.
 
 ## Work units
 
@@ -33,6 +40,33 @@ specs/
 - If the expected size of change is around 300 lines and there is one concern, it is one work item. 300 lines is only a guide. Which files are excluded from the size (generated code, etc.) follows project rules.
 - Work that depends on the result of earlier work is stacked work (`git.md`, work branches).
 - Do not put the docs and rules change targets of `git.md` (README, `.agents/docs/`, agent definitions) in "Files to change" of `plan.md`. Those files are changed separately through the docs and rules change procedure.
+
+## Approach in plan.md
+
+"Approach" is the software design of the work: how the code of this repository will change, and why. The maintainer approves it by merging the spec PR, before any code is written.
+
+- Read the specification and the current code before writing it. Start from the code as it is now.
+- Do not summarize the specification. What the work does for its users stays in the specification; mention it only where it explains a design choice.
+- Explain the design: what each module is responsible for and what it does not know about, the direction of dependencies, where state lives and what changes it, how data and failures pass between modules, what is shared or extracted, and what else uses the code that changes.
+- Name the files and the existing features, functions and components that change, and say how each one changes. Do not write implementation code. Names of new functions and variables are up to the implementer.
+- Give the reason for each design choice, and the alternatives that were not chosen.
+- Write in sentences. Do not use tables in "Approach" and "Files to change": they shorten the content too much.
+- Add a diagram only when three or more modules are connected, a state changes, or a request passes through several modules. Leave it out of simple work.
+  - Sentences that explain it always follow. Never end with the diagram alone.
+  - Draw it in a `text` code block, not Mermaid, whose syntax shows as it is in terminals and editors. Keep the text inside short so that the lines stay aligned.
+- When what this spec says depends on other work, treat that work as a reference: this work uses or changes its code, starts from the state it leaves, or leaves a part to it. If there is no such work, write nothing.
+  - Write two things for every reference:
+    1. What that work changes, in which file and how, so that it is understood from this spec alone
+    2. A link to its PR or commit
+  - Link the PR by default. Link a commit merged into `dev` when only a part of the PR is meant or there is no PR. Never link a branch or a spec folder: they are removed later. If the PR is not open yet, add the link once it is.
+  - Stacked work starts "Current structure" with the work whose code it starts from.
+  - Bad: "02 handles it."
+  - Good: "`02-user-signup` (PR link) adds the duplicate email check to `users/service.ts` and returns 409 for it, so this work only calls that check from the new handler."
+- "Approach" does not replace the specification. The implementer and the reviewer start from `plan.md` and read the specification and the code with it.
+- What the specification does not define comes up here, not during the implementation. Collect it and present it to the maintainer before opening the spec PR.
+  - A promise to users, or a result users experience: never decide or propose it as decided. Present the situation; the maintainer confirms a value or takes it to whoever owns the specification. Write what the maintainer confirms under "Decisions", and leave out of the work what is not confirmed.
+  - Anything else the approach needs: present the options and their impact, and write the answer under "Decisions".
+- The implementer follows the merged approach. A change to it needs the maintainer's approval first.
 
 ## Decisions in plan.md
 

@@ -39,9 +39,9 @@ For the rest, run the `github-setup` skill. The AI checks the settings and, afte
 |---|---|
 | Project | See features, issues and PRs in one place |
 | Iteration field | Sets sprint periods. You enter the periods on GitHub yourself |
-| Labels | `blocker`, `critical`, `agent-decision`, `pending-approval` |
+| Labels | `blocker`, `critical`, `needs-decision`, `needs-check`, `agent-decision`, `pending-approval` |
 
-If there are no `stage` and `dev` branches, create them from `main`. Every work branch starts from `dev` ([chapter 04](04-branches.md)).
+If there is no `dev` branch, create it from `main`. Every work branch starts from `dev` ([chapter 04](04-branches.md)).
 
 ```bash
 git switch -c dev && git push -u origin dev
