@@ -21,14 +21,16 @@ The terms used in the documentation.
 | Use-case test | The test that finally verifies each feature's use cases. The tester runs it for every PR, and it is the only test in CI. What to run is defined in the project rules |
 | Acceptance criteria | The conditions for calling a work item done, written in `plan.md` |
 | Workflow | An order in which several skills and agents follow one another, in `.agents/workflows/` |
-| Priority (P1–P5) | How important a review finding is. You decide P1/P2; the AI decides P3–P5 |
+| Priority (P1–P5) | How serious a review finding is. You handle P1/P2; the AI decides P3–P5 |
+| Decision, Check | Kinds of review findings you handle as issues. A Decision needs your choice; a Check is a setting or check a deployment needs that only you can do |
+| Approach | The section of `plan.md` with the software design of the work. You approve it by merging the spec PR |
 | Follow-up spec | A spec that turns a review fix into a new work item when the fix overlaps later branches of a stack |
-| `agent-decision`, `blocker`, `critical`, `pending-approval` | Labels for PRs with AI decisions, P1 issues, P2 issues and pending approval issues |
+| `agent-decision`, `blocker`, `critical`, `needs-decision`, `needs-check`, `pending-approval` | Labels for PRs with AI decisions, P1 issues, P2 issues, decision issues, check issues and pending approval issues |
 | allow, deny | A tool's permission rules. allow runs without a prompt; deny blocks |
 | feature | A bundle of work handled together. One repository Milestone, created by you with `feature-open`. It has a title and an id (Milestone number) |
 | Milestone | A GitHub unit that groups issues and PRs, with a title, description and progress, and can be opened or closed. Used as a feature here |
 | Orchestrator | The main session that ran the `implement` skill. It runs the agents in turn and reports the work PRs to merge |
-| issuer | The agent that groups findings the reviewer marked P1/P2 into issues |
+| issuer | The agent that groups findings the reviewer marked P1, P2, Decision or Check into issues |
 | Iteration | The sprint period field of a GitHub Project. You set it yourself |
 | stacked PR | A PR that targets the previous number's branch. Merged in order, starting from the first |
 

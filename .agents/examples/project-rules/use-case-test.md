@@ -25,5 +25,5 @@ Use-case tests are the final verification of each feature. They connect to a rea
 
 - One test verifies only one situation.
 - Directly above every test, write four lines: `Situation:`, `Verifies:`, `Input:`, `Result:`. Do not write internal implementation names; write the names and values of the specification.
-- Keep only the assertions the use case needs. Leave out concerns of other layers and extreme cases without a basis in the specification; extreme cases are for QA.
+- Keep only the assertions the use case needs. Leave out concerns of other layers and extreme cases without a basis in the specification.
 - If a test must create data, create it so it can be reverted (transaction rollback, etc.). Never change prepared data.

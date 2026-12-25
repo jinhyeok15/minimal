@@ -33,9 +33,9 @@ Three tools are supported: Claude Code, OpenAI Codex and Gemini CLI. All three u
 - Claude Code ignores `permissions.allow` of a folder you have not trusted yet. Run Claude Code in the repository once and accept the trust dialog.
 - Project-only permissions, such as the use-case test command or dangerous cleanup commands, are added in the project ([chapter 12](12-extending.md#i-want-to-add-project-rules)).
 
-### Protecting stage and main
+### Protecting main
 
-Protect `stage` and `main` yourself on GitHub with branch protection or rulesets.
+Protect `main` yourself on GitHub with branch protection or rulesets.
 
 ## OpenAI Codex
 

@@ -1,38 +1,42 @@
 # Priority and decision rules
 
-The priority of decision items raised in reviews, and the criteria for choosing what the agent decides. The same criteria are used in every project.
+The kinds of decision items raised in reviews, the labels of their issues, and the criteria for choosing what the agent decides. The same criteria are used in every project.
 
-Decide the priority with the question below.
+How serious a problem is and who must handle an item are two separate questions. Never give an item a priority only because the maintainer must decide or check it.
 
-> If this change ships as is, does it behave as its users expect?
+## Kinds
 
-Who the users are differs by project: clients that call an API, users of a screen, developers who call a library, operators who run a tool, and so on.
+Ask the questions in this order and take the first that is yes.
 
-## Priority
-
-| Level | Criterion | Decided by | Handling |
+| Question | Kind | Marker | Handling |
 |---|---|---|---|
-| P1 | It does not work correctly if shipped. A function fails or hangs, a wrong result is shown as if correct, data is lost or corrupted, a security problem | Maintainer | Issue |
-| P2 | It works, but the maintainer must decide. A behaviour or format users see was decided without a basis, specs disagree and one must be chosen, a decision hard to reverse, an item that needs verification or measurement | Maintainer | Issue |
-| P3 | An internal decision invisible to users. Duplication, names, structural exceptions, test gaps, log formats | Agent | Decided by the decision criteria |
-| P4 | An improvement suggestion. No deadline | Agent | Recorded |
-| P5 | Recorded only. Differences in document notation, things already resolved | Agent | Recorded |
+| Is there a problem now, on `dev` or in this PR, that makes it impossible to deploy? | P1 | `[P1]` | Issue |
+| Can it be deployed, but may deploying it cause a fatal problem: a function fails, a wrong result is shown as if correct, data is lost or corrupted, a security or privacy problem? | P2 | `[P2]` | Issue |
+| Must the maintainer choose? | Decision | `[Decision]` | Issue |
+| Does a deployment need a setting or a check that only the maintainer can do? | Check | `[Check]` | Issue |
+| Is it an internal decision that changes nothing users experience and nothing in the approach of the spec, such as duplication, names and structure? | P3 | `[P3]` | The agent decides by the decision criteria |
+| Is it an improvement suggestion with no deadline? | P4 | `[P4]` | The agent records it |
+| Is it for the record only: differences in document notation, things already resolved? | P5 | `[P5]` | The agent records it |
 
-- When unsure between two levels, choose the higher one.
-- Attach P1 only when there is a reproduction condition (the input or situation in which it fails).
-- An item that needs verification or measurement is P2. Work does not stop even if it cannot be measured.
+- P1 and P2 are only for problems. Write the condition in which the problem happens (the input or situation). Without one, it is not P1 or P2.
+- A problem that can be fixed within the PR's files to change is a required fix, not a decision item. P1 and P2 are for problems the PR cannot fix.
+- Decision: specs disagree, the work needs a different plan, a promise to users or a result users experience that neither the specification nor the spec defines, or a choice hard to reverse. There are options to choose from.
+- Check: nothing to choose, only something a deployment needs, such as a setting in the hosting account or a look at the deployed environment. If the check finds a problem, open a new P1 or P2 issue for it.
+- Something that was not checked is not an item by itself. The implementer writes it in the PR body.
+- Work does not stop for a Decision or a Check.
 - An implementation that disagrees with the spec or with what the maintainer confirmed is not a decision item but a required fix.
 
 ## Labels
 
-Issues get a priority label.
-
-| Level | Label |
+| Issue | Label |
 |---|---|
 | P1 | `blocker` |
 | P2 | `critical` |
+| Decision | `needs-decision` |
+| Check | `needs-check` |
 
-P3–P5 do not open issues, so they have no priority label. A PR with at least one P3–P5 decision item gets the `agent-decision` label.
+- An issue gets exactly one of these four labels.
+- P3–P5 do not open issues. A PR with at least one P3–P5 decision item gets the `agent-decision` label.
 
 ## Decision criteria
 
@@ -52,8 +56,9 @@ When recording a decision, write the number and name of the criterion you applie
 
 ## When to escalate
 
-Even for P3–P5, do not decide and raise it to P2 in these cases.
+Even for P3–P5, do not decide and raise it as a Decision in these cases.
 
 - Deciding requires changing the spec or what the maintainer confirmed.
+- It changes a promise to users or a result users experience.
 - Two of decision criteria 1–3 conflict with each other.
 - Reversing it requires a change on the users' side.

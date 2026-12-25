@@ -1,8 +1,8 @@
 ---
 name: feature-close
-description: Wraps up one feature. Checks that the feature's PRs are merged and its P1/P2 issues are handled, shows the remaining P3–P5 decision items to the maintainer, resolves the threads they confirm, leaves the wrap-up as a Project status update, then closes the Milestone. Use only when the maintainer runs it directly. The argument is <feature id or title>.
+description: Wraps up one feature. Checks that the feature's PRs are merged and its P1/P2 issues are handled, shows the open decision and check issues and the remaining P3–P5 decision items to the maintainer, resolves the threads they confirm, removes leftover spec folders, leaves the wrap-up as a Project status update, then closes the Milestone. Use only when the maintainer runs it directly. The argument is <feature id or title>.
 metadata:
-  rules: "github.md priority.md"
+  rules: "git.md github.md priority.md spec-folder.md"
 ---
 
 # Wrapping up a feature
@@ -19,9 +19,11 @@ Collect the feature's items with the command in `github.md` that lists the issue
 
 - All PRs of the feature (spec PRs, work PRs, and the follow-up spec and work PRs of issues) are merged or closed.
 - All `blocker` and `critical` issues of the feature are closed.
-- No unresolved `[P1]`/`[P2]` thread whose first comment is an agent comment of the rules remains on the feature's PRs.
+- No unresolved `[P1]`, `[P2]`, `[Decision]` or `[Check]` thread whose first comment is an agent comment of the rules remains on the feature's PRs.
 
-If anything remains, report only the remaining PRs and issues and stop. If `pending-approval` issues are open, mention them too.
+If anything remains, report only the remaining PRs and issues and stop.
+
+Open `needs-decision`, `needs-check` and `pending-approval` issues do not stop the wrap-up by themselves. List them with their labels, and ask the maintainer whether to handle them first or leave them open in this feature. Continue only after the answer.
 
 ## 2. Collect the remaining decisions
 
@@ -45,6 +47,17 @@ In this conversation, the maintainer confirms each item or instructs what to cha
 
 When all P3–P5 threads of a PR collected in step 2 are resolved, remove the `agent-decision` label. When the label is removed from every PR, leave a summary in the Project as a status update and close the feature (Milestone). Do not set the status value (`status`), because it is shown for the whole Project.
 
+Before closing the feature, delete the spec folders of this feature that remain on dev although their work PR is merged (`spec-folder.md`, spec folders). Find the work PR by the work branch in the overview of `plan.md`. Leave every other spec folder as it is and name it in the report. If no folder is to be deleted, skip this PR.
+
+```bash
+git switch dev && git pull --ff-only
+git switch -c chore/remove-specs-<feature id>
+git rm -r specs/<YYYY-MM-DD>_<work>
+git commit -m "chore(spec): remove implemented specs of <feature title>"
+git push -u origin chore/remove-specs-<feature id>
+gh pr create --base dev --title "chore(spec): remove implemented specs of <feature title>" --body-file <body file>
+```
+
 Resolve threads with the resolve command of the rules.
 
 ```bash
@@ -61,6 +74,7 @@ Summary:
 /feature-close
 Feature wrapped up: <feature title> (<feature id>)
 - Merged PRs: #<number>, ...
+- Spec folder removal PR: <PR URL / none>
 - Issues: #<number>, ...
 - Confirmed decisions: <N>
 - Follow-up work: <none / content>
@@ -68,4 +82,4 @@ Feature wrapped up: <feature title> (<feature id>)
 
 ## 5. Report
 
-Report briefly only the feature title, the Milestone URL, the URL of the Project with the status update, the number of confirmed decisions, and the follow-up work.
+Report briefly only the feature title, the Milestone URL, the URL of the Project with the status update, the number of confirmed decisions, the spec folder removal PR and the spec folders left as they are, and the follow-up work.

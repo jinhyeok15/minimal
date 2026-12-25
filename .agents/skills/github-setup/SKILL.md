@@ -39,7 +39,7 @@ Compare the lookup results with the targets below, show only the items to change
 |---|---|
 | Project | One Project is linked to the repository. If none, create one with the repository name and link it |
 | Iteration field | The Project has one Iteration field. The maintainer sets the periods and values |
-| Labels | `blocker`, `critical`, `agent-decision` of `priority.md` and `pending-approval` of `issue.md` exist |
+| Labels | `blocker`, `critical`, `needs-decision`, `needs-check`, `agent-decision` of `priority.md` and `pending-approval` of `issue.md` exist |
 
 ## 4. Set up
 

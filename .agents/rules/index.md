@@ -16,10 +16,11 @@ metadata:
 | File | Scope | Content |
 |---|---|---|
 | `git.md` | Common | Branches, commits, docs and rules changes |
-| `github.md` | GitHub | PRs, features and the Project, review threads, referring to work, comment authors and trust |
-| `spec-folder.md` | Common | Spec folders, work units, decisions in plan.md |
-| `priority.md` | Common | Priority of decision items (P1–P5), labels, decision criteria |
-| `issue.md` | GitHub | Writing issues (decision, measurement and pending approval issues) |
+| `github.md` | GitHub | Stopping and reporting, language of text, PRs, features and the Project, review threads, referring to work, comment authors and trust |
+| `spec-folder.md` | Common | Spec folders, language of a spec, work units, approach and decisions in plan.md |
+| `priority.md` | Common | Kinds of decision items (P1–P5, Decision, Check), labels, decision criteria |
+| `issue.md` | GitHub | Writing issues (problem, decision, check and pending approval issues) |
+| `code-comments.md` | Common | When to write code comments, and what never to write in them |
 | `docs.md` | Common | Writing README and `.agents/docs/`: languages, reader, sentences, titles, translation |
 
 - Common: rules used in any project.

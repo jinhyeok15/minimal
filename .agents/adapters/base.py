@@ -393,6 +393,7 @@ class Merge:
 
 SETTINGS = ".agents/settings.json"
 RUN_SECTION = "run"
+LANGUAGE_SECTION = "language"   # the language of GitHub text (github.md) and specs (spec-folder.md); a language code, or "" for the maintainer's language
 
 
 def load_settings(root: Path) -> Dict[str, Any]:
@@ -453,8 +454,12 @@ def settings_problems(settings: Dict[str, Any], repo: Repo, adapters: Dict[str, 
     for key, section in settings.items():
         if key == RUN_SECTION:
             continue
+        if key == LANGUAGE_SECTION:
+            if not isinstance(section, str):
+                out.append(f"{LANGUAGE_SECTION}: must be a language code such as 'ko' or 'en', or empty")
+            continue
         if key not in adapters:
-            out.append(f"unknown section '{key}' (expected '{RUN_SECTION}' or one of: {', '.join(sorted(adapters))})")
+            out.append(f"unknown section '{key}' (expected '{RUN_SECTION}', '{LANGUAGE_SECTION}' or one of: {', '.join(sorted(adapters))})")
             continue
         if not isinstance(section, dict):
             out.append(f"{key}: must be an object")

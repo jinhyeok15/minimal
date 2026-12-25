@@ -33,9 +33,9 @@
 - Claude Code는 아직 신뢰하지 않은 폴더의 `permissions.allow`를 무시해요. 저장소에서 Claude Code를 한 번 실행해 신뢰 확인 창에서 허용해요.
 - 유즈케이스 테스트 명령이나 위험한 정리 명령처럼 프로젝트에만 필요한 권한은 프로젝트에서 더해요([12장](12-extending.md#프로젝트-규칙을-더하고-싶어요)).
 
-### stage와 main 보호하기
+### main 보호하기
 
-`stage`와 `main`은 GitHub의 branch protection이나 ruleset으로 내가 직접 보호해요.
+`main`은 GitHub의 branch protection이나 ruleset으로 내가 직접 보호해요.
 
 ## OpenAI Codex
 

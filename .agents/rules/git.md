@@ -16,10 +16,9 @@ Before changing files or committing or pushing, always check where you are and t
 | Branch | Purpose | Who merges |
 |---|---|---|
 | `main` | Release baseline | Maintainer |
-| `stage` | QA baseline. Merged from dev; merged into main after passing QA. The project decides how to run QA | Maintainer |
 | `dev` | Integration baseline. The branch origin and PR target of every work branch | Maintainer |
 
-Changes flow dev → stage → main.
+Changes flow dev → main.
 
 ## Work branches
 
