@@ -1,27 +1,48 @@
 # Issue writing rules
 
-Apply when an agent opens a GitHub issue. There are three kinds of issues: decision issues, measurement issues and pending approval issues.
+Apply when an agent opens a GitHub issue. There are four kinds of issues: problem issues, decision issues, check issues and pending approval issues.
 
 ## Reader and sentences
 
 The reader is a developer new to the project. The language of the text follows the language of text in `github.md`.
 
-- Write so that the issue alone tells what must be decided or approved.
+- Write so that the issue alone tells what is wrong, or what must be decided, checked or approved.
 - Explain technical terms the first time they appear.
 - Put one message in one sentence. Write conditions and numbers instead of vague expressions such as "in some cases".
 - Never invent numbers, names or locations you have not checked.
-- When writing in Korean, use the 해요체 style.
 - Do not write conclusions or recommendations. Write only the options and their impact.
 
 ## Title
 
-Write what must be decided or approved in one line. Do not put the priority in the title; attach it as a label.
+Write what is wrong, or what must be decided, checked or approved, in one line. Do not put the priority or kind in the title; attach it as a label.
 
 ## Body
 
-The first line is the author marker (`github.md`, author marker). Group decision items on the same topic into one issue, and write them as a checklist under "What needs to be decided?".
+The first line is the author marker (`github.md`, author marker). Group decision items of the same kind on the same topic into one issue, and write them as a checklist under the first heading.
 
-Decision issue (P1, P2):
+Problem issue (P1, P2):
+
+```markdown
+(<author>)
+## What is wrong?
+<The problem in 2–3 sentences. Explain terms so that a first-time reader understands>
+
+## When does it happen?
+<The input or situation in which it happens>
+
+## What happens if it is deployed?
+<Write it with conditions and numbers>
+
+## Options
+| Option | What changes | Impact |
+|---|---|---|
+
+## More
+- Related PR: #<number>
+- Review thread: <URL>
+```
+
+Decision issue (Decision):
 
 ```markdown
 (<author>)
@@ -40,14 +61,22 @@ Decision issue (P1, P2):
 - Review thread: <URL>
 ```
 
-Measurement issue (P2, an item that needs verification or measurement): write the two sections below instead of "Options".
+Check issue (Check):
 
 ```markdown
+(<author>)
+## What needs to be checked?
+<What to set or look at, and why the deployment needs it>
+
 ## How do I check it?
 <The command or procedure to run, and where to look in the result>
 
-## What to decide from the result
-<The ways you can choose if a problem shows up, and their impact>
+## What to do with the result
+<What counts as fine, and what counts as a problem. A problem becomes a new P1 or P2 issue>
+
+## More
+- Related PR: #<number>
+- Review thread: <URL>
 ```
 
 Pending approval issue (an execution task whose lack of approval blocks later work):
@@ -68,8 +97,13 @@ Pending approval issue (an execution task whose lack of approval blocks later wo
 
 | Kind | Labels |
 |---|---|
-| Decision issue, measurement issue | The priority label of `priority.md`, and type labels that exist in the repository |
-| Pending approval issue | `pending-approval`. Do not attach a priority label |
+| Problem issue | `blocker` (P1) or `critical` (P2) |
+| Decision issue | `needs-decision` |
+| Check issue | `needs-check` |
+| Pending approval issue | `pending-approval` |
+
+- Never attach a priority label to a decision, check or pending approval issue.
+- Type labels that exist in the repository may be added by the meaning in their description.
 
 ## Links
 

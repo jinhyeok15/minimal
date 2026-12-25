@@ -10,10 +10,10 @@ A skill is a procedure you run; an agent is an AI worker a skill delegates to. T
 |---|---|---|---|
 | `prepare-spec` | Ask in words, e.g. "plan the work" | Splits the work into work units and confirms them. Creates no files | After uploading a to-do document |
 | `feature-open` | `feature-open <feature title> [goal]` | Creates the feature as a Milestone and tells you its title and id (Milestone number) | When starting a new bundle of work ([chapter 05](05-new-feature.md#1-create-a-feature)) |
-| `spec` | `spec <feature id or title> [work]` | Creates spec branches, `plan.md`, spec changes and spec PRs, and adds them to the feature | After confirming the work list |
+| `spec` | `spec <feature id or title> [work]` | Creates spec branches, `plan.md` with the approach, spec changes and spec PRs, and adds them to the feature | After confirming the work list |
 | `implement` | `implement [work \| all]` | Implements via implementer → tester → reviewer, raises issues via issuer, then reports the PRs to merge | After merging spec PRs |
 | `github-comments` | `github-comments <PR or issue number>` | Answers your comments. On a PR it applies fixes; on an issue it turns the confirmed decision into a follow-up spec PR. The AI tells PRs and issues apart from the number alone | After commenting on a PR or issue ([chapter 06](06-review-issues.md#review-issues)) |
-| `feature-close` | `feature-close <feature id or title>` | Shows the decisions the AI made, cleans up what you confirmed, leaves a summary in the Project and closes the Milestone | When finishing a feature ([chapter 06](06-review-issues.md#check-the-decisions-the-ai-made)) |
+| `feature-close` | `feature-close <feature id or title>` | Shows the open decision and check issues and the decisions the AI made, cleans up what you confirmed, opens a PR that removes leftover spec folders, leaves a summary in the Project and closes the Milestone | When finishing a feature ([chapter 06](06-review-issues.md#check-the-decisions-the-ai-made)) |
 | `github-setup` | `github-setup` | Checks and fixes the GitHub settings this workflow needs | Once, at the start ([chapter 01](01-setup.md#set-up-github)) |
 | `write-docs` | Ask in words, e.g. "fix the README" | Discusses changes to README, docs, rules, skills, agents and settings, and once confirmed applies them on a `docs/<work>` branch and opens a PR | When you want to change docs or rules ([chapter 04](04-branches.md#when-changing-docs-and-rules)) |
 
@@ -35,10 +35,10 @@ The order of use is in [chapter 05](05-new-feature.md) and [chapter 06](06-revie
 
 | Agent | What it does |
 |---|---|
-| implementer | Implements one spec work item in the rules' implementation order, then commits, pushes and opens a PR |
+| implementer | Implements one spec work item in the rules' implementation order, following the approach of `plan.md`, then commits, pushes and opens a PR |
 | tester | Runs the use-case tests and leaves the result as a PR comment |
-| reviewer | Reviews against the spec, acceptance criteria and rules, and leaves a verdict. Gives each finding a priority and decides P3–P5 itself in replies |
-| issuer | Groups findings the reviewer marked P1/P2 into issues of the same feature |
+| reviewer | Reviews against the spec, the approach, acceptance criteria and rules, and leaves a verdict. Does not run tests or checks. Gives each finding a kind and decides P3–P5 itself in replies |
+| issuer | Groups findings the reviewer marked P1, P2, Decision or Check into issues of the same feature |
 
 The rules each agent reads at start are in `metadata.rules` of its definition in `.agents/agents/`. Sync turns that list into a "Rules" section of every generated agent file, so agents read the same rules in every tool. The list of all rules is [.agents/rules/index.md](../../rules/index.md).
 

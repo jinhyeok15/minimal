@@ -9,10 +9,10 @@ The agent collaboration flow that turns one spec into a mergeable PR. The `imple
 | Orchestrator | The main session (`implement` skill) | The maintainer's request to run | Final report |
 | implementer | `.agents/agents/implementer.md` | Work branch, PR target branch, spec folder path. For a fix request, the PR number and what to fix | PR URL, unit test results, size of change, items for the maintainer to decide |
 | tester | `.agents/agents/tester.md` | PR number, work branch | Verdict (pass, fail, stopped), counts, comment URL |
-| reviewer | `.agents/agents/reviewer.md` | PR number, spec folder path | Verdict, number of required fixes, number of decision items by priority, P1/P2 thread URLs |
-| issuer | `.agents/agents/issuer.md` | Feature title and id, list of work PR numbers, list of P1/P2 thread URLs the reviewer reported | Opened issues, items added to existing issues, threads not handled |
+| reviewer | `.agents/agents/reviewer.md` | PR number, spec folder path | Verdict, number of required fixes, number of decision items by kind, issue thread URLs (P1, P2, Decision and Check) |
+| issuer | `.agents/agents/issuer.md` | Feature title and id, list of work PR numbers, list of issue thread URLs the reviewer reported | Opened issues, items added to existing issues, threads not handled |
 
-- Agents are started fresh for each work item. Do not hand over the whole conversation; pass only what they "receive".
+- Agents are started fresh for each work item. Do not hand over the whole conversation; pass only what they "receive" and the limits of the environment, such as what must not be touched. Never add checks that the spec and the rules do not have.
 - The reviewer never reuses the agent used for implementation, because it must review with a fresh context.
 - Send fix requests to the same implementer. If the environment cannot reuse an agent that has finished, or the work was resumed, pass a new implementer what it "receives" plus the PR number and what to fix.
 
@@ -93,9 +93,9 @@ The cases below are exceptions. Whether a single work item or a full run, do not
 
 - When the verification environment, such as a local DB, is off or unreachable. Do not turn it on yourself; ask for it to be started.
 - When a pending approval item must be run before the next work item can proceed
-- When a command is denied by permissions, or the GitHub API returns 403 or 429. Do not work around it or keep requesting again.
+- When a command is denied by permissions, or the GitHub API returns 403 or 429 (`github.md`, stopping and reporting).
 
 ## Human approval
 
-- Agents never approve or merge PRs. The maintainer merges the work PRs listed in the final report (`github.md`, PRs).
+- The maintainer merges the work PRs listed in the final report (`github.md`, PRs).
 - Work with nothing to decide that cannot run without the maintainer's approval (publishing externally, deleting data, etc.) is gathered as pending approval in the final report.

@@ -65,8 +65,7 @@ In the conversation, write briefly only the PR or issue link, the link of the su
 
 ## Rules
 
-- Never approve or merge PRs.
 - Do not put attribution text in commits and comments. The author marker (`/github-comments`) is written only on the first line, to tell agent comments apart.
 - Never edit or delete the maintainer's comments. Never resolve a thread the maintainer left without making the change.
-- If a permission denial, a stopped verification environment or a push failure occurs, do not handle that comment; report it in the conversation.
+- If a stopped verification environment or a push failure occurs, do not handle that comment; report it in the conversation.
 - Do not handle a comment whose author account or permission could not be checked; report it in the conversation.

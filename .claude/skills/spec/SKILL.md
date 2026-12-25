@@ -43,7 +43,7 @@ Repeat for each work item in the confirmed order. Do stacked work in number orde
    ```
 2. **Spec folder**: create `specs/<YYYY-MM-DD>_<work>/`. The date is the writing date; use the same date within one run.
 3. **Move the uploaded files**: move the files that match this work item into the spec folder. If needed, edit or split their content, and create new reference documents.
-4. **plan.md**: write it from `specs/PLAN_TEMPLATE.md`. Write only what is confirmed; put decided values and behaviours under "Decisions" and reference documents under "References". Under "Decisions", write only decisions the maintainer confirmed, as the rules say, with background and reason. If a value or behaviour needs deciding while writing, stop, present the options and their impact to the maintainer, get it confirmed, then continue. If the work rewrites logic in existing code that the rules mark for extraction (duplicate logic extraction in the rules), put the extraction in this work item's "Scope" and "Files to change".
+4. **plan.md**: write it from `specs/PLAN_TEMPLATE.md`. Write only what is confirmed; put decided values and behaviours under "Decisions" and reference documents under "References". Under "Approach", write the software design of the change, as the rules say (approach in plan.md), after reading the specification and the current code. Under "Decisions", write only decisions the maintainer confirmed, as the rules say, with background and reason. If a value or behaviour needs deciding while writing, collect it over all work items, stop before opening any spec PR, present the options and their impact to the maintainer at once, get it confirmed, then continue. A promise to users or a result users experience is never decided by the agent (approach in plan.md). If the work rewrites logic in existing code that the rules mark for extraction (duplicate logic extraction in the rules), put the extraction in this work item's "Scope" and "Files to change".
 5. **Specification**: in a project with a specification, if the work changes the specification, add or change the target items and the parts they refer to. Follow the rules for writing it. If open questions remain, check with the maintainer.
 6. **Commit and PR**: an independent work item targets `dev`; stacked work targets the previous number's spec branch.
    ```bash
@@ -52,7 +52,7 @@ Repeat for each work item in the confirmed order. Do stacked work in number orde
    git push -u origin spec/<work>
    gh pr create --base <PR target> --title "docs(spec): <summary of the spec>" --body-file <body file>
    ```
-   In the PR body, write the spec folder path, the goal of the work, a summary of the specification changes and the stack order. Set the feature from step 2 on the PR and add it to the Project.
+   In the PR body, write the spec folder path, the goal of the work, a short summary of the approach, a summary of the specification changes and the stack order. Set the feature from step 2 on the PR and add it to the Project.
 
 ## 4. Report
 

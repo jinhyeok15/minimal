@@ -6,9 +6,13 @@ Apply to GitHub work such as PRs, issues, reviews, comments, Milestones and the 
 
 If there is a branch you intend to continue, check with `gh pr view <branch>` that its PR is open.
 
+## Stopping and reporting
+
+Every skill and agent that follows these rules stops and reports, without working around it, when the rules it must read cannot be read (do not start), the GitHub API returns 403 or 429 (do not request again), or a command is denied by permissions.
+
 ## Language of text
 
-Write the text of PRs, issues, comments and reviews in the language the maintainer uses. Translate the headings and sentences of the templates in rules and skills into that language. Do not translate author markers, markers such as `[P1]`, labels, commands or file paths; write them as they are.
+Write the text of PRs, issues, comments and reviews in the language set in `language` of `.agents/settings.json`, a language code such as `ko` or `en`. If the value is empty or missing, write in the language the maintainer uses. Translate the headings and sentences of the templates in rules and skills into that language. Do not translate author markers, markers such as `[P1]` and `[Decision]`, labels, commands or file paths; write them as they are. In Korean, use the 해요체 style. The language of specs follows `spec-folder.md` (language of a spec).
 
 ## PRs
 
@@ -53,7 +57,7 @@ gh project item-add <Project number> --owner <owner> --url <issue or PR URL>
 
 The reviewer's decision items remain as line comment threads (`priority.md`).
 
-- P1/P2 threads: after creating an issue, reply to the thread with the issue number and resolve it.
+- P1, P2, Decision and Check threads: after creating an issue, reply to the thread with the issue number and resolve it.
 - P3–P5 threads: do not resolve them. The maintainer checks them in `feature-close`, and then they are resolved.
 - Never resolve a thread the maintainer left without making the change.
 

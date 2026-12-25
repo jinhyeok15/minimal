@@ -39,9 +39,9 @@ gh auth refresh -s project
 |---|---|
 | Project | feature, 이슈, PR을 한곳에서 봐요 |
 | Iteration 필드 | 스프린트 기간을 정해요. 기간은 내가 GitHub에서 직접 넣어요 |
-| 라벨 | `blocker`, `critical`, `agent-decision`, `pending-approval` |
+| 라벨 | `blocker`, `critical`, `needs-decision`, `needs-check`, `agent-decision`, `pending-approval` |
 
-`stage`, `dev` 브랜치가 없으면 `main`에서 만들어 두세요. 작업 브랜치는 모두 `dev`에서 시작해요([04장](04-branches.md)).
+`dev` 브랜치가 없으면 `main`에서 만들어 두세요. 작업 브랜치는 모두 `dev`에서 시작해요([04장](04-branches.md)).
 
 ```bash
 git switch -c dev && git push -u origin dev

@@ -1,5 +1,6 @@
 {
-  "$comment": "Agent settings of this project. run: the tool, model and effort that run each agent, read by .agents/scripts/run_agent.py at run time. claude, codex, gemini: values only that tool has, put into its generated files by .agents/scripts/sync.py; run sync after changing them.",
+  "$comment": "Agent settings of this project. language: the language agents write specs, PRs, issues, comments and reviews in, as a language code such as ko or en; empty means the language the maintainer uses; agents read it when they run, so no sync is needed. run: the tool, model and effort that run each agent, read by .agents/scripts/run_agent.py at run time. claude, codex, gemini: values only that tool has, put into its generated files by .agents/scripts/sync.py; run sync after changing them.",
+  "language": "",
   "run": {
     "default": { "tool": "claude" },
     "agents": {}

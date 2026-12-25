@@ -7,7 +7,7 @@ paths:
 
 > An example template. Copy it into `.agents/rules/`, replace `<...>` for your project, and add it to the rules table of `index.md` and to `metadata.rules` of `.agents/agents/implementer.md`.
 
-The order followed when implementing one work item of a spec. Do not follow this order in the spec step (writing plan.md).
+The order followed when implementing one work item of a spec, by "Approach" of its `plan.md`. Do not follow this order in the spec step (writing plan.md).
 
 Each commit keeps the build and features working (`git.md`, commits). Do not commit failing tests on their own.
 

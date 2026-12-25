@@ -2,19 +2,24 @@
 
 # 06. How do I review issues raised by AI?
 
-You do not need to review every PR. The reviewer assigns a priority to each finding, and only what you must decide is raised as an issue. The AI decides the rest by the rules' criteria, records it, and you check it all at once when wrapping up the feature.
+You do not need to review every PR. The reviewer gives each finding a kind, and only problems and what you must decide or check are raised as issues. The AI decides the rest by the rules' criteria, records it, and you check it all at once when wrapping up the feature.
 
-## Priorities
+## Kinds of findings
 
-Priority is decided by asking: "If this ships as is, does it behave as its users expect?" The original criteria are in [.agents/rules/priority.md](../../rules/priority.md).
+How serious a problem is and whether you must handle it are separate questions. So a finding gets a priority (P1–P5) only by how serious it is, and what you must decide or check gets its own kind. The original criteria are in [.agents/rules/priority.md](../../rules/priority.md).
 
-| Priority | Meaning | Who decides | Where it goes |
+| Kind | Meaning | Who handles it | Where it goes |
 |---|---|---|---|
-| P1 | It does not work correctly if shipped | You | `blocker` issue |
-| P2 | It works, but you must decide. Items that need measurement are also here | You | `critical` issue |
-| P3 | An internal decision invisible to users | AI | PR thread |
+| P1 | A problem that makes deploying impossible now | You | `blocker` issue |
+| P2 | It can be deployed, but deploying it may cause a fatal problem | You | `critical` issue |
+| Decision | You must choose among options | You | `needs-decision` issue |
+| Check | A deployment needs a setting or check only you can do | You | `needs-check` issue |
+| P3 | An internal decision that changes nothing users experience | AI | PR thread |
 | P4 | An improvement suggestion with no deadline | AI | PR thread |
 | P5 | Recorded only | AI | PR thread |
+
+- P1 and P2 always come with the condition in which the problem happens.
+- A criterion the implementer could not check stays in the PR body. It does not become an issue for that reason alone.
 
 ## Telling AI comments apart
 
@@ -27,8 +32,8 @@ The AI decides who wrote a comment by the GitHub account, not by the text. The r
 | First line | Author | Content |
 |---|---|---|
 | `(tester)` | tester | Use-case test results |
-| `(reviewer)` | reviewer | Verdict, required fixes, prioritized findings, decisions the AI made |
-| `(issuer)` | issuer | Issues for you to decide, "To be discussed in issue #N" replies in threads |
+| `(reviewer)` | reviewer | Verdict, required fixes, findings with their kinds, decisions the AI made |
+| `(issuer)` | issuer | Issues for you to handle, "To be discussed in issue #N" replies in threads |
 | `/implement` | `implement` skill | Pending approval issues |
 | `/github-comments`, `/feature-close` | Each skill | Replies to your comments, wrap-up summaries |
 | Anything else, from an `admin` account | You | |
@@ -37,13 +42,13 @@ If your comment points to other content, such as "apply the suggestion above", t
 
 ## Review issues
 
-1. Open the feature's Milestone page and look at its issues. Start with `blocker`.
-2. Each issue has the sections "What needs to be decided?", "Why does it need deciding?", "Options" and "More", written in the language you use.
+1. Open the feature's Milestone page and look at its issues. Start with `blocker`, then `critical`.
+2. A problem issue has the sections "What is wrong?", "When does it happen?", "What happens if it is deployed?", "Options" and "More". A decision issue has "What needs to be decided?", "Why does it need deciding?", "Options" and "More". They are written in the language set in `language` of `.agents/settings.json`, or in the language you use if it is empty.
 3. Leave your decision as an issue comment and run `github-comments <issue number>`.
 4. The AI replies with the work it will do. Once you approve, it creates a follow-up spec PR in the same feature as the issue.
 5. After you merge the spec PR, run `github-comments` again and the AI closes the issue.
 
-Measurement issues have "How do I check it?" instead of options. Follow that procedure yourself.
+Check issues have "What needs to be checked?", "How do I check it?" and "What to do with the result" instead of options. Follow that procedure yourself. If you find a problem, the AI opens it as a new P1 or P2 issue.
 
 ## Answer pending approvals
 
@@ -58,6 +63,8 @@ The reviewer decides P3–P5 findings itself and replies in the thread with the 
 
 - Such PRs get the `agent-decision` label. Filter them in the Project with `is:merged label:agent-decision`.
 - When finishing a feature, run `feature-close <feature id or title>`. The AI shows the remaining decisions in a table.
+- If `needs-decision`, `needs-check` or `pending-approval` issues are still open, the AI lists them and asks whether to handle them first or leave them open in this feature.
+- If spec folders of the feature remain on `dev` although their work PR is merged, the AI opens a PR that removes them. This happens with follow-up specs, whose folder deletion does not reach `dev` when the work PR is merged.
 - For decisions you confirm, the AI resolves the threads. For decisions you want changed, leave an instruction and it lists them as follow-up work.
 - When no decisions remain, the AI leaves a wrap-up summary as a Project status update and closes the Milestone.
 
