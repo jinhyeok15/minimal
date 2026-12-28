@@ -14,6 +14,7 @@ specs/
   PLAN_TEMPLATE.md              # plan.md template
   <YYYY-MM-DD>_<work>/          # spec folder of a work item
     plan.md                     # required
+    assets/                     # optional, SVG images shown in plan.md
     (reference documents)       # optional
 ```
 
@@ -60,9 +61,13 @@ Write `plan.md` in the language set in `language` of `.agents/settings.json`. If
   - Bad: "It checks whether someone already uses the email, and refuses if so."
   - Good: "`POST /users` returns 409 when the `INSERT` violates the unique constraint on `users.email`."
 - Write in sentences. Do not use tables in "Approach" and "Files to change": they shorten the content too much.
-- Add a diagram only when three or more modules are connected, a state changes, or a request passes through several modules. Leave it out of simple work.
-  - Sentences that explain it always follow. Never end with the diagram alone.
-  - Draw it in a `text` code block, not Mermaid, whose syntax shows as it is in terminals and editors. Keep the text inside short so that the lines stay aligned.
+- Show as an image what is easier to see than to read. Leave images out of simple work.
+  - A diagram, when three or more modules are connected, a state changes, or a request passes through several modules
+  - A drawing of a part of a screen, when the work changes its layout or its states
+  - Write the image as an SVG file in `assets/` of the spec folder, and show it in `plan.md` by its relative path, with alternative text that says what it shows. Do not draw in `text` code blocks or Mermaid.
+    - Example: `![Order of a signup request](assets/signup-request.svg)`
+  - Fill the background, so that the image is readable in dark mode too. Do not use scripts, external images or external fonts: GitHub does not load them. Write the text inside in the language of the spec, except names from the code.
+  - Sentences that explain it always follow. Never leave a design choice only in the image: terminals do not show it.
 - When what this spec says depends on other work, treat that work as a reference: this work uses or changes its code, starts from the state it leaves, or leaves a part to it. If there is no such work, write nothing.
   - Write two things for every reference:
     1. What that work changes, in which file and how, so that it is understood from this spec alone

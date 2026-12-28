@@ -22,7 +22,7 @@ Write what is done and why, in 2–3 sentences.
 
 ## Approach
 
-The software design of the work: how the code of this repository changes, and why ("Approach in plan.md" of `.agents/rules/spec-folder.md`). Not a summary of the specification. Write in sentences, not tables, and add a diagram where the rules call for one.
+The software design of the work: how the code of this repository changes, and why ("Approach in plan.md" of `.agents/rules/spec-folder.md`). Not a summary of the specification. Write in sentences, not tables, and add an SVG image from `assets/` of the spec folder where the rules call for one.
 
 Start with a summary of one short paragraph in plain sentences: how it is now, what the work changes, what becomes a problem and why, and what is fixed. Then add subheadings for what a reviewer asks after reading the summary, and explain the changes there down to the code. The subheadings are not fixed.
 
