@@ -32,7 +32,7 @@ specs/
 Write `plan.md` in the language set in `language` of `.agents/settings.json`. If the value is empty or missing, write in the language the maintainer uses. In Korean, use the 해요체 style.
 
 - Keep the headings, labels and fixed values of `specs/PLAN_TEMPLATE.md` in English in every language, so that rules, skills and agents find the sections by the same names in every spec: headings such as `## Approach`, labels such as `Work branch:`, the mark `(confirmed by maintainer)` and the value `None`.
-- Write everything else in that language. Do not translate the title (`<work>`), code, branch names or file paths.
+- Write everything else in that language, including the subheadings of "Approach", which are not in the template. Do not translate the title (`<work>`), code, branch names or file paths.
 
 ## Work units
 
@@ -45,11 +45,20 @@ Write `plan.md` in the language set in `language` of `.agents/settings.json`. If
 
 "Approach" is the software design of the work: how the code of this repository will change, and why. The maintainer approves it by merging the spec PR, before any code is written.
 
+- Start with a summary of one short paragraph, before any subheading. Say in plain sentences how it is now, what the work changes, what becomes a problem and why, and what is fixed. Leave functions, conditions and values to the subheadings.
+  - Example: "Only an administrator can create users now, and this work lets people sign up themselves. Two things in user creation then become a problem: the same email can be registered twice, because only the administrator screen checks for duplicates, and a failed welcome email cancels the whole signup. So the duplicate check and the sending of the email are both fixed."
+- Only the heading "Approach" is fixed. Take the subheadings from the summary: what a reviewer asks after reading it, in the order the questions come up.
+  - Example: for the summary above, the subheadings are how users are created now and why that breaks with signup, where duplicate emails are checked, and what happens when the welcome email fails.
+  - Explain every change in the summary under a subheading, down to the code: the files, functions, conditions and values that are there now, what causes the problem, and what changes.
+  - Give the reason and the alternatives of a change where the change is explained.
 - Read the specification and the current code before writing it. Start from the code as it is now.
 - Do not summarize the specification. What the work does for its users stays in the specification; mention it only where it explains a design choice.
 - Explain the design: what each module is responsible for and what it does not know about, the direction of dependencies, where state lives and what changes it, how data and failures pass between modules, what is shared or extracted, and what else uses the code that changes.
 - Name the files and the existing features, functions and components that change, and say how each one changes. Do not write implementation code. Names of new functions and variables are up to the implementer.
 - Give the reason for each design choice, and the alternatives that were not chosen.
+- Under the subheadings, write for a developer. Use the usual development terms and the real names of functions, APIs, events, states and fields. Do not replace them with everyday words or explain them. The style guides of `docs.md` do not apply here.
+  - Bad: "It checks whether someone already uses the email, and refuses if so."
+  - Good: "`POST /users` returns 409 when the `INSERT` violates the unique constraint on `users.email`."
 - Write in sentences. Do not use tables in "Approach" and "Files to change": they shorten the content too much.
 - Add a diagram only when three or more modules are connected, a state changes, or a request passes through several modules. Leave it out of simple work.
   - Sentences that explain it always follow. Never end with the diagram alone.
@@ -59,7 +68,7 @@ Write `plan.md` in the language set in `language` of `.agents/settings.json`. If
     1. What that work changes, in which file and how, so that it is understood from this spec alone
     2. A link to its PR or commit
   - Link the PR by default. Link a commit merged into `dev` when only a part of the PR is meant or there is no PR. Never link a branch or a spec folder: they are removed later. If the PR is not open yet, add the link once it is.
-  - Stacked work starts "Current structure" with the work whose code it starts from.
+  - Stacked work names the work whose code it starts from right after the summary.
   - Bad: "02 handles it."
   - Good: "`02-user-signup` (PR link) adds the duplicate email check to `users/service.ts` and returns 409 for it, so this work only calls that check from the new handler."
 - "Approach" does not replace the specification. The implementer and the reviewer start from `plan.md` and read the specification and the code with it.

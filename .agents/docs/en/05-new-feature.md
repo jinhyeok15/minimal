@@ -34,7 +34,7 @@ Run `spec <feature id or title>`. For each work item the AI creates the followin
 
 `plan.md` is written from `specs/PLAN_TEMPLATE.md`. If that file does not exist, the AI copies [assets/PLAN_TEMPLATE.md](../../skills/spec/assets/PLAN_TEMPLATE.md) of the `spec` skill into `specs/`.
 
-`plan.md` has an "Approach" section: the software design of the work, meaning which files and modules change, how and why. Merging the spec PR approves this design, and the implementer follows it.
+`plan.md` has an "Approach" section: the software design of the work, meaning which files and modules change, how and why. It starts with a short summary in plain sentences: how it is now, what becomes a problem and why, and what is fixed. The subheadings are not fixed. They answer what you would ask after reading the summary, down to the code. Merging the spec PR approves this design, and the implementer follows it.
 
 If a value or behaviour needs deciding while writing the spec, the AI gathers them over all work items and shows you the options at once before opening any spec PR. The AI never decides a promise to users or a result users experience. The decisions you made go into "Decisions" of `plan.md`. Check the approach, the decisions and the spec changes in the spec PR, then merge it.
 

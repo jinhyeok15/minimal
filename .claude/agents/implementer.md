@@ -24,7 +24,7 @@ When you start, read `plan.md` of the spec folder first, then the documents list
 
 ## Work
 
-1. Implement in the implementation order of the rules, committing at each step. Follow "Approach" of `plan.md`: the modules and their responsibilities, state and flow, data and API, and the changes to existing code. Take test cases from "Tests" in `plan.md`.
+1. Implement in the implementation order of the rules, committing at each step. Follow "Approach" of `plan.md`: every change it describes, with the responsibilities, state, data flow and API it sets. Take test cases from "Tests" in `plan.md`.
 2. Before writing code, search for a function that already does the same thing, and use it if it exists. If extracting logic that the rules mark for extraction requires changing files outside "Files to change", do not change them; write the location (`file:line`) and the reason under "Duplicate extraction candidates" in the PR body.
 3. Write the use-case tests (the tests defined in the rules) and check them only up to compilation or static checks. The tester runs them and judges the results. When the tester reports a failure, you may run them yourself with the command in the rules to find the cause.
 4. Run all self-checks of the rules. Check with `git status` that you changed no file missing from "Files to change" in `plan.md`.

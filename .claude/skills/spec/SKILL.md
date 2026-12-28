@@ -52,7 +52,7 @@ Repeat for each work item in the confirmed order. Do stacked work in number orde
    git push -u origin spec/<work>
    gh pr create --base <PR target> --title "docs(spec): <summary of the spec>" --body-file <body file>
    ```
-   In the PR body, write the spec folder path, the goal of the work, a short summary of the approach, a summary of the specification changes and the stack order. Set the feature from step 2 on the PR and add it to the Project.
+   In the PR body, write the spec folder path, the goal of the work, the summary at the start of the approach, a summary of the specification changes and the stack order. Set the feature from step 2 on the PR and add it to the Project.
 
 ## 4. Report
 
