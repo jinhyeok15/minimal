@@ -2,9 +2,9 @@
   "generator": ".agents/scripts/sync.py",
   "adapter": "gemini",
   "files": {
-    ".gemini/agents/implementer.md": "8bd634c1953779d131fae52fbb0cac6a8de5985613b4f9801ad490205845d509",
+    ".gemini/agents/implementer.md": "82572e29595e9b6c3af4be03a815097c81c180098049734519bd73415dbc65bd",
     ".gemini/agents/issuer.md": "886de9b7aca18683f95b326146d4697a7ecc05fd88480e25a8f8ed35f718456f",
-    ".gemini/agents/reviewer.md": "b91050409ca05af37cf5c0ee060bc199dbde3a94ca018087bbf175b13b130af9",
+    ".gemini/agents/reviewer.md": "d312a3f3d5b64cf7337c934c8f599e871b338185cbdb7b6899878ba898fac112",
     ".gemini/agents/tester.md": "a6aee117a8a9d1b8f103d891de82fbdabb0bb263ef458e8d1aad9ad5a98da17c"
   }
 }

@@ -24,7 +24,7 @@ Read `plan.md` of the spec folder first, then the documents listed under \"Refer
 Look only at the following.
 
 1. Whether it matches the specification: names, types, ranges and defaults of inputs; fields and empty-value handling of outputs; errors and status codes
-2. Whether it follows \"Approach\" (responsibilities, dependencies, state and flow, data and API) and meets the acceptance criteria of `plan.md`. A difference from the approach is a required fix, even if the result works
+2. Whether it follows \"Approach\" (every change it describes, with the responsibilities, dependencies, state, data flow and API it sets) and meets the acceptance criteria of `plan.md`. A difference from the approach is a required fix, even if the result works
 3. Bugs and security problems
 4. The code and test rules of the rules: whether each test has a description that can be understood without looking at internal code, whether the layout, names and description format of test files match the rules, and whether the descriptions match the actual requests and verification code
    - Excess verification: whether a test asserts more than its use case needs, such as concerns of other layers or extreme cases without a basis in the specification. Write each as a required fix.

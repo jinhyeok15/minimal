@@ -2,12 +2,12 @@
   "generator": ".agents/scripts/sync.py",
   "adapter": "claude",
   "files": {
-    ".claude/agents/implementer.md": "382f39503a3d863ce6d5ea0abe7a40d109c6c592ee9a93474f8ce12070657848",
+    ".claude/agents/implementer.md": "6349a6c1c11b3b52a77dfd649c7b90b81a2e5cc483edf9554710d2481899f871",
     ".claude/agents/issuer.md": "d0398f0f367511ac2ecc2a2dea6105d17a320e45773c4fadd66881b67771acbe",
-    ".claude/agents/reviewer.md": "bd1c191b659e78bb275fe8cb04a2f7df1d823f4e779657d39a777e41b0026d55",
+    ".claude/agents/reviewer.md": "22e36d1b4336e24be0854138d9988af8baf58930ef3ee5a598e8796c1a2ae073",
     ".claude/agents/tester.md": "91bb2cd44b634ea08780234c6bbf3def5baf22420e4f2852783fdba56c61cc08",
     ".claude/rules/docs.md": "25e054d202ece1b0c2b2c4f4c2a1c97177d1a01cb44b68529cc8ecc8ed0b91ae",
-    ".claude/rules/spec-folder.md": "03001155912cf5a2abaed5b06151c9785ba996c5f3149d8cdd223496215d6d15",
+    ".claude/rules/spec-folder.md": "f88bf25c9a27e31a92afc95e69120101c7870d52ea1cabbfc9eb2a7f36de75fb",
     ".claude/skills/feature-close/SKILL.md": "a9dbb8af9d9b10d04f64b0c65a9394090c7152aa10485a641e9f71ba944ebe15",
     ".claude/skills/feature-open/SKILL.md": "7857f5d8e79e291721a3643155e995d41ba28ab3bce49f33ffe96f83024ba198",
     ".claude/skills/github-comments/SKILL.md": "527cf800cfb93993930884de053a56ef34377f8582b7a883d3e7420e34015762",
@@ -16,8 +16,8 @@
     ".claude/skills/github-setup/SKILL.md": "b9a44da7e971c0a70af40aef93b6203539a18f7ebbefc8ffc496e55be27313af",
     ".claude/skills/implement/SKILL.md": "009dfee7d0bdfeb57ac129ad0f76bfd53caf9139104c893e91f913e2c2aa6a58",
     ".claude/skills/prepare-spec/SKILL.md": "3230a6e44b341e7c1d1231163631e8a03e5632fa582f7bb987f1cef6c687ed8c",
-    ".claude/skills/spec/SKILL.md": "254849ad868301071d8865a26251e120217932f095bc410b04a9e18126ca3fa5",
-    ".claude/skills/spec/assets/PLAN_TEMPLATE.md": "b11a60151e4b36a556a4f1da3c2b0906386fbeed32db034e68c61eda0cd09d8e",
+    ".claude/skills/spec/SKILL.md": "eef4b36a87a5061674dd4d5db2ea7bfb58a487f247e449a2ae1a185332d33301",
+    ".claude/skills/spec/assets/PLAN_TEMPLATE.md": "13fbaab8add5857653b0dba98adc2fa58ed405b14d3306c61b87e03698517cac",
     ".claude/skills/write-docs/SKILL.md": "c6e441dbe4c1879df8e606e15d6f7d2ab12bb665942086e6a7075064a3a2e5c4"
   }
 }
